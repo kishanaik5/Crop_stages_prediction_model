@@ -2,6 +2,8 @@ from pydantic import BaseModel
 
 from .generateApiKeyModels import *
 from .healthCheckModels import *
+from .predictionModels import *
+from .subscriptionModel import *
 
 
 class ListResponse[ModelType: BaseModel](BaseModel):
