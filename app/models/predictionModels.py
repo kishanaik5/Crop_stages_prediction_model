@@ -5,6 +5,30 @@ from pydantic import BaseModel
 class PredictionRequest(BaseModel):
     user_id: str
     farm_id: str
+    years: int = 3      # years of AgroMonitoring data to fetch (1–10)
+
+
+class JobStartResponse(BaseModel):
+    uid: str
+    farm_id: str
+    user_id: str
+    status: str         # always "processing" on first return
+
+
+class CropPreferenceRequest(BaseModel):
+    farm_id: str
+    crop_name: str
+
+
+class StagePreferenceRequest(BaseModel):
+    farm_id: str
+    sub_stage_name: str
+    day_in_stage: int   # which day the farmer is currently on within that sub-stage
+
+
+class LanguagePreferenceRequest(BaseModel):
+    farm_id: str
+    language_code: str  # e.g. "hi", "gu", "ta", "te", "kn", "mr", "pa", "bn", "ml", "or", "en"
 
 
 # ── /analyze response ─────────────────────────────────────────────────────────
@@ -88,6 +112,8 @@ class PestDashboard(BaseModel):
     contributing_factors: list[ContributingFactor] = []
     climatic_triggers: Optional[str] = None
     management_practices: Optional[ManagementPractices] = None
+    language: Optional[str] = None
+    localized_content: Optional[str] = None
 
 
 # ── /disease response ─────────────────────────────────────────────────────────
@@ -103,10 +129,44 @@ class DiseaseDashboard(BaseModel):
     contributing_factors: list[ContributingFactor] = []
     climatic_triggers: Optional[str] = None
     management_practices: Optional[ManagementPractices] = None
+    language: Optional[str] = None
+    localized_content: Optional[str] = None
+
+
+# ── /environment response ─────────────────────────────────────────────────────
+
+class EnvConditions(BaseModel):
+    irrigation_mm: Optional[str] = None
+    temp_min_c: Optional[str] = None
+    temp_max_c: Optional[str] = None
+    optimal_temp_c: Optional[str] = None
+    avg_yield_kg_ha: Optional[str] = None
+    soil_moisture_pct: Optional[str] = None
+    rel_humidity_pct: Optional[str] = None
+    uv_index: Optional[str] = None
+    soil_temp_c: Optional[str] = None
+    photoperiod: Optional[str] = None
+    harvest_index_pct: Optional[str] = None
+
+
+class EnvironmentDashboard(BaseModel):
+    farm_id: str
+    crop: Optional[str] = None
+    current_sub_stage: Optional[str] = None
+    phase: Optional[str] = None
+    duration: Optional[str] = None
+    knowledge_source: Optional[str] = None
+    env_conditions: EnvConditions = EnvConditions()
+    language: Optional[str] = None
+    localized_content: Optional[str] = None
 
 
 __all__ = [
     "PredictionRequest",
+    "JobStartResponse",
+    "CropPreferenceRequest",
+    "StagePreferenceRequest",
+    "LanguagePreferenceRequest",
     "StageDetail",
     "PredictionResponse",
     "SubStageEntry",
@@ -117,13 +177,6 @@ __all__ = [
     "ManagementPractices",
     "PestDashboard",
     "DiseaseDashboard",
+    "EnvConditions",
+    "EnvironmentDashboard",
 ]
-from pydantic import BaseModel
-    
-class PredictionRequest(BaseModel):
-    user_uid: str
-    farm_id: str
-    n_years: int = 3
-
-
-__all__ = ["PredictionRequest"]
