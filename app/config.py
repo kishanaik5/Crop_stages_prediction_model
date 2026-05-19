@@ -9,9 +9,11 @@ from sqlalchemy.ext.asyncio import create_async_engine
 basedir = Path(__file__).parents[1]
 load_dotenv(basedir / ".env")
 
+_DEFAULT_DASHBOARD = str(Path(__file__).parent / "assets" / "crop_dashboard.csv")
+
 
 class Settings(BaseSettings):
-    name: str = os.getenv("SERVICE_NAME", "template-backend-service")
+    name: str = os.getenv("SERVICE_NAME", "kissan-harvest-prediction")
     version: str = "0.1.0"
     commit: str = os.getenv("COMMIT", "unknown")
     branch: str = os.getenv("BRANCH", "unknown")
@@ -30,8 +32,22 @@ class Settings(BaseSettings):
         else "sqlite+aiosqlite:///:memory:"
     )
     supports_schema = bool(int(os.getenv("DB_SUPPORTS_SCHEMA", "0")))
+    # DB_SCHEMA overrides SERVICE_NAME for schema routing (kissan_agro_dev)
+    db_schema: str = os.getenv("DB_SCHEMA", "") or os.getenv("SERVICE_NAME", "kissan-harvest-prediction")
     master_api_key: str = os.getenv("MASTER_API_KEY", "12345678-unsafe-master-key")
 
+    # Public S3 base URL for satellite CSV data
+    s3_base_url: str = os.getenv(
+        "S3_BASE_URL",
+        "https://kissansampurna-public.s3.ap-south-1.amazonaws.com/predictions"
+    )
+
+    # Crop recommendation dashboard CSV path
+    crop_dashboard_path: str = os.getenv("CROP_DASHBOARD_PATH", _DEFAULT_DASHBOARD)
+
+    # Gemini API – used to fill missing pest/disease data via LLM
+    gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
     aws_access_key_id: str = os.getenv("AWS_ACCESS_KEY_ID", "")
     aws_secret_access_key: str = os.getenv("AWS_SECRET_ACCESS_KEY", "")
     region_name: str = os.getenv("REGION_NAME", "ap-south-1")

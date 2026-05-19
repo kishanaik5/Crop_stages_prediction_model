@@ -1,0 +1,144 @@
+
+╔══════════════════════════════════════════════════════════════════════════════════╗
+║           KISSAN HARVEST PREDICTION — FULL SYSTEM DIAGRAM                      ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+  ┌──────────────────────────────────────────────────────────────────────────────┐
+  │  CLIENT  (Mobile App / Dashboard)                                            │
+  │                                                                              │
+  │  POST /api/v1/prediction/analyze                                             │
+  │  {                                                                           │
+  │    "farm_id": "farm_abc123",                                                 │
+  │    "crop_name": "Rice"                          ← optional, for recs         │
+  │  }                                                                           │
+  └──────────────────────────────┬───────────────────────────────────────────────┘
+                                 │  HTTPS
+                                 ▼
+  ┌──────────────────────────────────────────────────────────────────────────────┐
+  │  FASTAPI APP   (uvicorn / gunicorn)                                          │
+  │                                                                              │
+  │  ┌──────────────────────────────────────────────────────────────────────┐   │
+  │  │  MIDDLEWARES                                                          │   │
+  │  │  ┌─────────────────┐  ┌────────────────────┐  ┌──────────────────┐  │   │
+  │  │  │  EntityMiddleware│  │   SDKMiddleware     │  │  CORSMiddleware  │  │   │
+  │  │  │  (tenant ctx)   │  │   (API key auth)    │  │                  │  │   │
+  │  │  └─────────────────┘  └────────────────────┘  └──────────────────┘  │   │
+  │  └──────────────────────────────────────────────────────────────────────┘   │
+  │                                                                              │
+  │  ┌──────────────────────────────────────────────────────────────────────┐   │
+  │  │  ROUTERS                                                              │   │
+  │  │                                                                       │   │
+  │  │  /admin/*          /api/v1/health-check     /api/v1/prediction/*     │   │
+  │  │  ┌─────────────┐   ┌─────────────────────┐  ┌─────────────────────┐  │   │
+  │  │  │health-check │   │  Service status     │  │  analyze  (POST)    │  │   │
+  │  │  │gen-api-key  │   │                     │  │  supported-crops    │  │   │
+  │  │  │revoke-key   │   └─────────────────────┘  │       (GET)         │  │   │
+  │  │  └─────────────┘                             └──────────┬──────────┘  │   │
+  │  └────────────────────────────────────────────────────────┼──────────────┘   │
+  │                                                            │                  │
+  └────────────────────────────────────────────────────────────┼──────────────────┘
+                                                               │
+                          ┌────────────────────────────────────┘
+                          │
+                          ▼  STEP 1 — Fetch satellite data
+  ┌───────────────────────────────────────────────────────────┐
+  │  S3FarmDataService                                        │
+  │  s3://{bucket}/satellite-data/{farm_id}.csv               │
+  │                                                           │
+  │  Columns: date, cloud_coverage, ndvi_mean, evi_mean,      │
+  │           evi2_mean, ndwi_mean ...                        │
+  │                                                           │
+  │  ──────────────────────────────────────────────────────── │
+  │  5 years × ~360 observations per year = ~1800 rows        │
+  └───────────────────────────┬───────────────────────────────┘
+                              │  pd.DataFrame
+                              ▼  STEP 2 — Run phenology engine
+  ┌───────────────────────────────────────────────────────────┐
+  │  VegetationIntelligenceEngine          (thread pool)      │
+  │                                                           │
+  │  a. Filter cloud_coverage > 50%                          │
+  │  b. Resample → 5-day intervals                           │
+  │  c. Interpolate gaps (limit=6)                           │
+  │  d. Savitzky-Golay smoothing (window=15)                 │
+  │  e. Z-score normalise each vegetation index              │
+  │  f. CVGI = mean(ndvi_z, evi_z, evi2_z, ndmi_z)          │
+  │  g. Peak detection per year (scipy.find_peaks)           │
+  │  h. Cycle boundary detection (left/right valley walk)    │
+  │  i. Farm type classification                             │
+  │  j. Weighted DOY averaging → predict stage dates         │
+  │  k. Current stage from today vs predicted windows        │
+  └───────────────────────────┬───────────────────────────────┘
+                              │  insight dict
+                              ▼  STEP 3 — Enrich with recommendations
+  ┌───────────────────────────────────────────────────────────┐
+  │  CropRecommendationLookup                                 │
+  │  app/assets/crop_dashboard.csv  (26 crops)               │
+  │                                                           │
+  │  (crop_name="Rice", stage="vegetative")                   │
+  │           ↓ keyword match on stage text                   │
+  │  → pest_susceptibility, pest_management                   │
+  │  → disease_susceptibility, disease_management             │
+  └───────────────────────────┬───────────────────────────────┘
+                              │
+                              ▼  STEP 4 — Return to client
+  ┌───────────────────────────────────────────────────────────┐
+  │  PredictionResponse                                       │
+  │  {                                                        │
+  │    farm_id, farm_type, current_stage,                    │
+  │    stage_windows: {                                       │
+  │      sowing, emergence, vegetative_start,                │
+  │      flowering, grain_fill, harvest,                     │
+  │      windows: { each ± 7-day window }                    │
+  │    },                                                     │
+  │    multi_cycle_predictions: { kharif: {...}, rabi:{...} },│
+  │    detected_cycles: [ {start,peak,end,duration,amp} ],   │
+  │    missing_years: [2022],                                 │
+  │    recommendations: {                                     │
+  │      pest_susceptibility,  pest_management,              │
+  │      disease_susceptibility, disease_management          │
+  │    },                                                     │
+  │    analyzed_at                                            │
+  │  }                                                        │
+  └───────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════
+  CROP STAGE TIMELINE  (predicted from weighted historical DOY)
+═══════════════════════════════════════════════════════════════
+
+  Sowing  Emergence  Vegetative  Flowering  GrainFill  Harvest
+    A         B          C           D           E         F
+    │         │          │           │           │         │
+    ▼         ▼          ▼           ▼           ▼         ▼
+────●─────────●──────────●───────────●───────────●─────────●────▶ time
+    │←8%→│←─18%──→│←────47%────→│←17%→│←13%→│
+    │                                                       │
+    └──────────────── total cycle duration ─────────────────┘
+             (typically 80–200 days, crop-dependent)
+
+  CVGI signal shape:
+        ╭────╮
+       ╱      ╲
+      ╱    D    ╲
+     ╱  C       E╲
+    ╱              ╲
+───╱ B               ╲── F ──────
+  A
+
+  A = Sowing (CVGI starts rising)        D = Flowering (CVGI peak)
+  B = Emergence (CVGI climbing)          E = Grain Filling (CVGI declining)
+  C = Vegetative (CVGI rapid rise)       F = Harvest Ready (CVGI low again)
+
+
+═══════════════════════════════════════════════════════════════
+  FUTURE EXTENSIONS
+═══════════════════════════════════════════════════════════════
+
+  ┌───────────────────────────────────────────────────────────┐
+  │  PLANNED                           POSSIBLE LATER         │
+  │  ─────────────────────────         ──────────────────────  │
+  │  • DB caching (TTL 24h)            • Weather + CVGI fusion │
+  │  • Batch endpoint (N farms)        • Auto crop detection   │
+  │  • Push notifications              • Yield estimation      │
+  │  • History endpoint                • Advisory SMS / push   │
+  └───────────────────────────────────────────────────────────┘
