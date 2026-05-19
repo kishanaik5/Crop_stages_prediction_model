@@ -10,7 +10,7 @@ from config import get_settings, get_engine
 from routers import admin_router, v1_router
 
 settings = get_settings()
-engine = get_engine(settings.name)
+engine = get_engine(settings.db_schema)
 
 
 @asynccontextmanager
