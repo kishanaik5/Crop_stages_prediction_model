@@ -1,0 +1,130 @@
+{
+    "family": "kissan-harvest-dev",
+    "containerDefinitions": [
+        {
+            "name": "kissan-harvest",
+            "image": "<ECR_REPOSITORY>:<IMAGE_TAG>",
+            "cpu": 0,
+            "portMappings": [
+                {
+                    "name": "kissan-harvest-dev-8000-tcp",
+                    "containerPort": 8000,
+                    "hostPort": 8000,
+                    "protocol": "tcp",
+                    "appProtocol": "http"
+                }
+            ],
+            "essential": true,
+            "environment": [],
+            "mountPoints": [],
+            "volumesFrom": [],
+            "secrets": [
+                {
+                    "name": "SERVICE_NAME",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/SERVICE_NAME"
+                },
+                {
+                    "name": "DB_NAME",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_NAME"
+                },
+                {
+                    "name": "DB_PORT",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_PORT"
+                },
+                {
+                    "name": "DB_HOST",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_HOST"
+                },
+                {
+                    "name": "DB_PASSWORD",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_PASSWORD"
+                },
+                {
+                    "name": "DB_USER",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_USER"
+                },
+                {
+                    "name": "DB_DIALECT",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_DIALECT"
+                },
+                {
+                    "name": "DB_DRIVER",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_DRIVER"
+                },
+                {
+                    "name": "DB_SUPPORTS_SCHEMA",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DB_SUPPORTS_SCHEMA"
+                },
+                {
+                    "name": "DEBUG",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/DEBUG"
+                },
+                {
+                    "name": "AGROMONITORING_API_KEY",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/AGROMONITORING_API_KEY"
+                },
+                {
+                    "name": "AGROMONITORING_BASE_URL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/AGROMONITORING_BASE_URL"
+                },
+                {
+                    "name": "MASTER_API_KEY",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/MASTER_API_KEY"
+                },
+                {
+                    "name": "SUBSCRIPTION_BASE_URL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/SUBSCRIPTION_BASE_URL"
+                },
+                {
+                    "name": "SUBSCRIPTION_API_KEY",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/SUBSCRIPTION_API_KEY"
+                },
+                {
+                    "name": "AWS_REGION",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/AWS_REGION"
+                },
+                {
+                    "name": "S3_BUCKET_NAME",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/S3_BUCKET_NAME"
+                },
+                {
+                    "name": "KISSAN_SAMPURNA_ORC_URL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/KISSAN_SAMPURNA_ORC_URL"
+                },
+                {
+                    "name": "GEMINI_API_KEY",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/GEMINI_API_KEY"
+                },
+                {
+                    "name": "GEMINI_MODEL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/GEMINI_MODEL"
+                }
+            ],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/kissan-harvest-dev",
+                    "awslogs-create-group": "true",
+                    "awslogs-region": "ap-south-1",
+                    "awslogs-stream-prefix": "ecs"
+                },
+                "secretOptions": []
+            },
+            "systemControls": []
+        }
+    ],
+    "taskRoleArn": "arn:aws:iam::400115659362:role/ecsExecutionRole-kissan-harvest-dev",
+    "executionRoleArn": "arn:aws:iam::400115659362:role/ecsExecutionRole-kissan-harvest-dev",
+    "networkMode": "awsvpc",
+    "volumes": [],
+    "placementConstraints": [],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "<CPU>",
+    "memory": "<MEMORY>",
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
+    }
+}

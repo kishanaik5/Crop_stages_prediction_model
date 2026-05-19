@@ -17,7 +17,9 @@ engine = get_engine(settings.db_schema)
 async def lifespan(_: FastAPI):
     async with engine.begin() as conn:
         if settings.supports_schema:
-            await conn.execute(db.text(f'CREATE SCHEMA IF NOT EXISTS "{settings.name}"'))
+            await conn.execute(
+                db.text(f'CREATE SCHEMA IF NOT EXISTS "{settings.name}"')
+            )
         await conn.run_sync(BaseSchema.metadata.create_all)
     yield
 
@@ -46,7 +48,7 @@ app.add_middleware(
     entity_manager=entity_manager,
 )
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("app:app", host="localhost", port=8080, reload=True)
+    uvicorn.run("app:app", host="localhost", port=8000, reload=True)

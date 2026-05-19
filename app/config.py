@@ -26,8 +26,11 @@ class Settings(BaseSettings):
     allowed_origins: tuple[str] = tuple(os.getenv("CORS_ORIGINS", "*").split(","))
 
     engine_url = f"{os.getenv('DB_USER')}:{os.getenv('DB_PASSWORD')}@{os.getenv('DB_HOST')}:{os.getenv('DB_PORT')}/{os.getenv('DB_NAME')}"
-    engine_str: str = f"{os.getenv('DB_DIALECT')}+{os.getenv('DB_DRIVER')}://{engine_url}" \
-        if os.getenv("DB_HOST") else "sqlite+aiosqlite:///:memory:"
+    engine_str: str = (
+        f"{os.getenv('DB_DIALECT')}+{os.getenv('DB_DRIVER')}://{engine_url}"
+        if os.getenv("DB_HOST")
+        else "sqlite+aiosqlite:///:memory:"
+    )
     supports_schema = bool(int(os.getenv("DB_SUPPORTS_SCHEMA", "0")))
     # DB_SCHEMA overrides SERVICE_NAME for schema routing (kissan_agro_dev)
     db_schema: str = os.getenv("DB_SCHEMA", "") or os.getenv("SERVICE_NAME", "kissan-harvest-prediction")
@@ -45,6 +48,27 @@ class Settings(BaseSettings):
     # Gemini API – used to fill missing pest/disease data via LLM
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
     gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+    aws_access_key_id: str = os.getenv("AWS_ACCESS_KEY_ID", "")
+    aws_secret_access_key: str = os.getenv("AWS_SECRET_ACCESS_KEY", "")
+    region_name: str = os.getenv("REGION_NAME", "ap-south-1")
+    s3_bucket_name: str = os.getenv("S3_BUCKET_NAME", "")
+
+    subscription_api_key: str = os.getenv("SUBSCRIPTION_API_KEY", "")
+    subscription_base_url: str = os.getenv("SUBSCRIPTION_BASE_URL", "")
+
+    jwt_secret: str = os.getenv("JWT_SECRET", "12345678-unsafe-jwt-secret")
+
+    agromonitoring_api_key: str = os.getenv(
+        "AGROMONITORING_API_KEY", "12345678-unsafe-agromonitoring-api-key"
+    )
+    agromonitoring_base_url: str = os.getenv(
+        "AGROMONITORING_BASE_URL", "http://api.agromonitoring.com/agro/1.0"
+    )
+
+    kissan_sampurna_orc_url: str = os.getenv(
+        "KISSAN_SAMPURNA_ORC_URL", "https://dev-orchestrator.kissansampurna.com"
+    )
+    users_read_api_key: str = os.getenv("USERS_READ_API_KEY", "")
 
     class subservices:  # noqa
         pass
@@ -61,7 +85,7 @@ def get_engine(schema: str):
     if settings.supports_schema:
         engine = create_async_engine(
             settings.engine_str,
-            execution_options={"schema_translate_map": {None: schema}}
+            execution_options={"schema_translate_map": {None: schema}},
         )
     else:
         engine = create_async_engine(settings.engine_str)
