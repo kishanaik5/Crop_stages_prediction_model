@@ -90,6 +90,14 @@
                 {
                     "name": "KISSAN_SAMPURNA_ORC_URL",
                     "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/KISSAN_SAMPURNA_ORC_URL"
+                },
+                {
+                    "name": "GEMINI_API_KEY",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/GEMINI_API_KEY"
+                },
+                {
+                    "name": "GEMINI_MODEL",
+                    "valueFrom": "arn:aws:ssm:ap-south-1:400115659362:parameter/ECS-kissan-harvest-dev/GEMINI_MODEL"
                 }
             ],
             "logConfiguration": {
