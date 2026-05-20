@@ -330,6 +330,9 @@ async def fetch_data(payload: PredictionRequest, background_tasks: BackgroundTas
             detail="Farm has no AgroMonitoring polygon ID configured.",
         )
 
+    if payload.language:
+        await _farm_repo.update_farm_language(payload.farm_id, payload.language)
+
     job_uid = await _farm_repo.create_prediction_job(user_uid, payload.farm_id)
     background_tasks.add_task(
         _run_data_fetch, job_uid, user_uid, payload.farm_id, polygon_id, payload.years
@@ -349,7 +352,7 @@ async def fetch_data(payload: PredictionRequest, background_tasks: BackgroundTas
 async def get_job_status(
     user_id: str = Query(..., description="User ID"),
     farm_id: str = Query(..., description="Farm ID"),
-    lang:    Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+    lang:    str = Query(..., description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
     """
     Poll the latest fetch-data job for a farm.
