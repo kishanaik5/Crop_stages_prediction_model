@@ -108,9 +108,7 @@ class FarmRepository:
                     "SELECT uid, status, s3_csv_url, result, created_at "
                     "FROM prediction_jobs "
                     "WHERE farm_id = :farm_id "
-                    "  AND created_at = ("
-                    "      SELECT MAX(created_at) FROM prediction_jobs WHERE farm_id = :farm_id"
-                    "  ) "
+                    "ORDER BY created_at DESC "
                     "LIMIT 1"
                 ),
                 {"farm_id": farm_id},

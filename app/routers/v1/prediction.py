@@ -221,12 +221,14 @@ async def _run_data_fetch(
         end_ts   = int(datetime.now(timezone.utc).timestamp())
         start_ts = end_ts - years * 365 * 24 * 3600
 
-        logger.info("Fetching AgroMonitoring data farm=%s polygon=%s years=%s",
-                    farm_id, polygon_id, years)
+        # ── Step 1: fetch satellite imagery ───────────────────────────────────
+        logger.info("[job=%s] [1/5] Fetching satellite data | farm=%s polygon=%s years=%s",
+                    job_uid, farm_id, polygon_id, years)
         records = await agro.get_satellite_imagery_with_stats(polygon_id, start_ts, end_ts)
 
         if not records:
-            logger.warning("No satellite records for farm %s", farm_id)
+            logger.warning("[job=%s] No satellite records returned for farm=%s — marking failed",
+                           job_uid, farm_id)
             await _farm_repo.update_job_status(job_uid, "failed")
             return
 
@@ -234,39 +236,58 @@ async def _run_data_fetch(
         if "cloud_coverage" in df.columns:
             df["cloud_coverage"] = pd.to_numeric(df["cloud_coverage"], errors="coerce").fillna(0)
 
+        logger.info("[job=%s] [1/5] Satellite data fetched | %d image records | farm=%s",
+                    job_uid, len(records), farm_id)
+
+        # ── Step 2: upload CSV to S3 ──────────────────────────────────────────
+        logger.info("[job=%s] [2/5] Uploading CSV to S3 | farm=%s", job_uid, farm_id)
         csv_str = df.to_csv(index=False)
         s3_url  = await _s3.upload_csv(csv_str, user_uid, farm_id)
+        logger.info("[job=%s] [2/5] CSV uploaded to S3 | url=%s", job_uid, s3_url)
 
-        # Run VIE so total_days and sowing_date are available immediately
-        loop = asyncio.get_event_loop()
+        # ── Step 3: run VegetationIntelligenceEngine ──────────────────────────
+        logger.info("[job=%s] [3/5] VegetationIntelligenceEngine started | farm=%s", job_uid, farm_id)
+        loop    = asyncio.get_event_loop()
         insight = None
         try:
             veg     = await loop.run_in_executor(None, lambda: VegetationIntelligenceEngine(df))
             insight = await loop.run_in_executor(None, veg.generate_insight)
+            logger.info("[job=%s] [3/5] VIE complete | farm_type=%s current_stage=%s",
+                        job_uid,
+                        insight.get("farm_type", "unknown"),
+                        insight.get("current_stage", "unknown"))
         except Exception as vie_exc:
-            logger.warning("VIE failed for farm %s: %s", farm_id, vie_exc)
+            logger.warning("[job=%s] [3/5] VIE failed (non-fatal) | farm=%s | reason=%s",
+                           job_uid, farm_id, vie_exc)
 
-        stage_windows  = insight.get("stage_windows") if insight else None
-        farm_type      = insight.get("farm_type", "unknown") if insight else "unknown"
-        total_days     = 0
+        stage_windows   = insight.get("stage_windows") if insight else None
+        farm_type       = insight.get("farm_type", "unknown") if insight else "unknown"
+        total_days      = 0
         sowing_date_str = None
 
         if stage_windows:
             windows = stage_windows.get("windows", {})
             try:
-                sowing_start   = date.fromisoformat(windows["sowing"]["start"])
-                harvest_end    = date.fromisoformat(windows["harvest"]["end"])
-                total_days     = (harvest_end - sowing_start).days
+                sowing_start    = date.fromisoformat(windows["sowing"]["start"])
+                harvest_end     = date.fromisoformat(windows["harvest"]["end"])
+                total_days      = (harvest_end - sowing_start).days
                 sowing_date_str = sowing_start.isoformat()
+                logger.info("[job=%s] [3/5] Stage windows computed | sowing=%s harvest=%s total_days=%s",
+                            job_uid, sowing_date_str, windows["harvest"]["end"], total_days)
             except (KeyError, TypeError, ValueError):
-                pass
+                logger.warning("[job=%s] [3/5] Could not extract sowing/harvest dates from stage_windows",
+                               job_uid)
 
         # Persist VIE sowing_date only if user hasn't manually overridden it
         if sowing_date_str:
             farm = await _farm_repo.get_farm(farm_id)
             if not farm.get("sowing_date"):
                 await _farm_repo.update_farm_sowing_date(farm_id, sowing_date_str)
+                logger.info("[job=%s] sowing_date=%s saved to farms | farm=%s",
+                            job_uid, sowing_date_str, farm_id)
 
+        # ── Step 4: save result to prediction_jobs ────────────────────────────
+        logger.info("[job=%s] [4/5] Saving result to prediction_jobs | farm=%s", job_uid, farm_id)
         result = {
             "s3_csv_url":    s3_url,
             "farm_type":     farm_type,
@@ -274,12 +295,20 @@ async def _run_data_fetch(
             "total_days":    total_days,
             "sowing_date":   sowing_date_str,
         }
-
         await _farm_repo.save_fetch_result(job_uid, s3_url, result)
-        logger.info("Fetch+VIE complete farm=%s job=%s total_days=%s", farm_id, job_uid, total_days)
+        logger.info("[job=%s] [4/5] Result appended to prediction_jobs.result | farm=%s",
+                    job_uid, farm_id)
+
+        # ── Step 5: done ──────────────────────────────────────────────────────
+        logger.info(
+            "[job=%s] [5/5] Pipeline complete | farm=%s | farm_type=%s | "
+            "total_days=%s | sowing=%s | s3=%s",
+            job_uid, farm_id, farm_type, total_days, sowing_date_str, s3_url,
+        )
 
     except Exception as exc:
-        logger.error("Data fetch failed job=%s: %s", job_uid, exc, exc_info=True)
+        logger.error("[job=%s] Pipeline failed | farm=%s | error=%s",
+                     job_uid, farm_id, exc, exc_info=True)
         await _farm_repo.update_job_status(job_uid, "failed")
 
 
