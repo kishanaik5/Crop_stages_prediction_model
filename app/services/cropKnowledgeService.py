@@ -8,8 +8,8 @@ from uuid import uuid4
 
 from managers.cropKnowledgeRepository import CropKnowledgeRepository
 from services.llmService import (
+    generate_all_crop_knowledge,
     generate_env_conditions,
-    generate_stage_knowledge,
     translate_stage_knowledge,
 )
 
@@ -118,29 +118,77 @@ class CropKnowledgeService:
     async def _generate_and_store(
         self, *, crop_name, main_stage, sub_stage_name, start_day, end_day
     ) -> dict:
-        logger.info("crop_stage_knowledge | cache miss → calling Gemini | crop=%s stage=%s day=%s-%s",
-                    crop_name, sub_stage_name, start_day, end_day)
-        llm = await generate_stage_knowledge(
-            crop_name=crop_name, main_stage=main_stage,
-            sub_stage_name=sub_stage_name, start_day=start_day, end_day=end_day,
-            api_key=self._api_key, model=self._model,
+        """
+        On any cache miss: generate ALL sub-stages for the crop in one Gemini call,
+        bulk-insert them all, then return the specific stage that was requested.
+        """
+        from utils.crop_recommendations import get_crop_stages
+        import os
+        dashboard_path = os.environ.get(
+            "CROP_DASHBOARD_PATH",
+            str(__import__("pathlib").Path(__file__).parents[1] / "assets" / "crop_dashboard.csv"),
         )
-        new_row = {
-            "uid":                f"csk_{uuid4()}",
-            "crop_name":          crop_name,
-            "main_stage":         main_stage,
-            "sub_stage_name":     sub_stage_name,
-            "start_day":          start_day,
-            "end_day":            end_day,
-            "data_source":        "llm",
-            "env_conditions":     None,
-            **llm,
-        }
+
+        stages_info = get_crop_stages(crop_name, dashboard_path)
+        if stages_info:
+            stages_input = [
+                {
+                    "main_stage":     phase["phase_name"],
+                    "sub_stage_name": sub["name"],
+                    "start_day":      sub["start_day"],
+                    "end_day":        sub["end_day"],
+                }
+                for phase in stages_info["phases"]
+                for sub in phase["sub_stages"]
+            ]
+        else:
+            stages_input = [{
+                "main_stage": main_stage, "sub_stage_name": sub_stage_name,
+                "start_day": start_day, "end_day": end_day,
+            }]
+
+        logger.info("crop_stage_knowledge | cache miss → bulk Gemini call | crop=%s | %d stages",
+                    crop_name, len(stages_input))
+
+        all_stages = await generate_all_crop_knowledge(
+            crop_name=crop_name,
+            stages=stages_input,
+            api_key=self._api_key,
+            model=self._model,
+        )
+
+        rows = [
+            {
+                "uid":            f"csk_{uuid4()}",
+                "crop_name":      crop_name,
+                "main_stage":     s["main_stage"],
+                "sub_stage_name": s["sub_stage_name"],
+                "start_day":      s["start_day"],
+                "end_day":        s["end_day"],
+                "data_source":    "llm",
+                **{k: s.get(k) for k in (
+                    "susceptible_pests", "pest_risk_factors", "pest_management",
+                    "susceptible_diseases", "disease_risk_factors", "disease_management",
+                )},
+            }
+            for s in all_stages
+        ]
+
         try:
-            await self._repo.upsert(new_row)
-            logger.info("crop_stage_knowledge | row added/updated | crop=%s stage=%s uid=%s",
-                        crop_name, sub_stage_name, new_row["uid"])
+            await self._repo.bulk_upsert(rows)
+            logger.info("crop_stage_knowledge | bulk inserted %d rows | crop=%s", len(rows), crop_name)
         except Exception as exc:
-            logger.warning("crop_stage_knowledge | could not persist | crop=%s stage=%s | error=%s",
-                           crop_name, sub_stage_name, exc)
-        return new_row
+            logger.warning("crop_stage_knowledge | bulk upsert failed | crop=%s | error=%s", crop_name, exc)
+
+        # Return the specific stage that was originally requested
+        target = next(
+            (r for r in rows
+             if r["sub_stage_name"].lower() == sub_stage_name.lower()
+             and r["start_day"] == start_day and r["end_day"] == end_day),
+            rows[0] if rows else {
+                "uid": f"csk_{uuid4()}", "crop_name": crop_name,
+                "main_stage": main_stage, "sub_stage_name": sub_stage_name,
+                "start_day": start_day, "end_day": end_day, "data_source": "llm",
+            },
+        )
+        return target
