@@ -63,6 +63,24 @@ def _effective_lang(farm: dict, lang_param: str | None) -> str:
     return lang_param or farm.get("preferred_language") or "en"
 
 
+def _parse_date(raw) -> date | None:
+    """Parse a date from a Python date, plain ISO date string, or full ISO datetime string."""
+    if not raw:
+        return None
+    if isinstance(raw, datetime):
+        return raw.date()
+    if isinstance(raw, date):
+        return raw
+    s = str(raw)
+    # Strip time component if present: '2026-02-16T09:08:35.609Z' → '2026-02-16'
+    if "T" in s:
+        s = s.split("T")[0]
+    try:
+        return date.fromisoformat(s)
+    except ValueError:
+        return None
+
+
 def _sowing_from_windows(stage_windows: dict | None) -> date | None:
     if not stage_windows:
         return None
@@ -196,7 +214,7 @@ def _resolve_flat_stages(farm: dict) -> list[dict] | None:
     if not raw_sd:
         return None
 
-    sowing_date = raw_sd if isinstance(raw_sd, date) else date.fromisoformat(str(raw_sd))
+    sowing_date = _parse_date(raw_sd)
     tl = get_stage_timeline(
         crop_name=crop,
         sowing_date=sowing_date,
@@ -423,11 +441,8 @@ async def get_job_status(
 
     # sowing_date: manual farm override wins over VIE computed value
     raw_sd = farm.get("sowing_date") or result.get("sowing_date")
-    sowing_date = None
-    current_day = 0
-    if raw_sd:
-        sowing_date = raw_sd if isinstance(raw_sd, date) else date.fromisoformat(str(raw_sd))
-        current_day = max(0, (today - sowing_date).days)
+    sowing_date = _parse_date(raw_sd)
+    current_day = max(0, (today - sowing_date).days) if sowing_date else 0
 
     # Stage info from crop knowledge CSV (fast — no VIE)
     stage_name         = None
@@ -520,7 +535,7 @@ async def farm_stages(farm_id: str):
     # Determine sowing date: manual farm override wins over VIE prediction
     raw_sd = farm.get("sowing_date")
     if raw_sd:
-        sowing_date = raw_sd if isinstance(raw_sd, date) else date.fromisoformat(str(raw_sd))
+        sowing_date = _parse_date(raw_sd)
     else:
         sowing_date = _sowing_from_windows(stage_windows)
         if sowing_date:
