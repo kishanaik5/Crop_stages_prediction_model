@@ -107,15 +107,17 @@ class CropKnowledgeRepository:
         async with self.engine.connect() as conn:
             row = (await conn.execute(
                 text(
-                    "SELECT data FROM crop_stage_translations "
+                    "SELECT crop_name_local, phase_name_local, stage_name_local, "
+                    "       pest_data_local, disease_data_local, env_data_local "
+                    "FROM crop_stage_translations "
                     "WHERE knowledge_uid = :uid AND language_code = :lang LIMIT 1"
                 ),
                 {"uid": knowledge_uid, "lang": language_code},
             )).fetchone()
-        if not row or not row[0]:
+        if not row:
             return None
-        val = row[0]
-        return val if isinstance(val, dict) else json.loads(val)
+        d = dict(row._mapping)
+        return d if any(v for v in d.values()) else None
 
     async def upsert_translation(
         self, knowledge_uid: str, language_code: str, data: dict
@@ -125,15 +127,29 @@ class CropKnowledgeRepository:
             await conn.execute(
                 text(
                     "INSERT INTO crop_stage_translations "
-                    "  (uid, knowledge_uid, language_code, data, created_at, updated_at) "
-                    "VALUES (:uid, :k_uid, :lang, :data, now(), now()) "
+                    "  (uid, knowledge_uid, language_code, "
+                    "   crop_name_local, phase_name_local, stage_name_local, "
+                    "   pest_data_local, disease_data_local, env_data_local, created_at) "
+                    "VALUES (:uid, :k_uid, :lang, "
+                    "   :crop_name_local, :phase_name_local, :stage_name_local, "
+                    "   :pest_data_local, :disease_data_local, :env_data_local, now()) "
                     "ON CONFLICT (knowledge_uid, language_code) DO UPDATE SET "
-                    "  data = EXCLUDED.data, updated_at = now()"
+                    "  crop_name_local   = EXCLUDED.crop_name_local, "
+                    "  phase_name_local  = EXCLUDED.phase_name_local, "
+                    "  stage_name_local  = EXCLUDED.stage_name_local, "
+                    "  pest_data_local   = EXCLUDED.pest_data_local, "
+                    "  disease_data_local = EXCLUDED.disease_data_local, "
+                    "  env_data_local    = EXCLUDED.env_data_local"
                 ),
                 {
-                    "uid": t_uid,
-                    "k_uid": knowledge_uid,
-                    "lang": language_code,
-                    "data": json.dumps(data),
+                    "uid":               t_uid,
+                    "k_uid":             knowledge_uid,
+                    "lang":              language_code,
+                    "crop_name_local":   data.get("crop_name_local"),
+                    "phase_name_local":  data.get("phase_name_local"),
+                    "stage_name_local":  data.get("stage_name_local"),
+                    "pest_data_local":   data.get("pest_data_local"),
+                    "disease_data_local": data.get("disease_data_local"),
+                    "env_data_local":    data.get("env_data_local"),
                 },
             )
