@@ -20,7 +20,46 @@ _SYSTEM = (
     "Return ONLY a valid JSON object — no prose, no markdown fences."
 )
 
-# ── pest / disease knowledge ──────────────────────────────────────────────────
+# ── bulk crop knowledge (all stages in one call) ──────────────────────────────
+
+_BULK_PROMPT = """\
+Crop: {crop_name}
+
+You are an expert agronomist specialising in Indian crop production.
+For each growth stage listed below, provide pest and disease knowledge
+specific to {crop_name} in Indian agricultural conditions.
+
+Return a JSON object with a single key "stages" — an array where EACH element
+matches one stage below IN THE SAME ORDER, with exactly these fields:
+
+{{
+  "stages": [
+    {{
+      "main_stage":           "<phase name — exactly as given below>",
+      "sub_stage_name":       "<sub-stage name — exactly as given below>",
+      "start_day":            <integer>,
+      "end_day":              <integer>,
+      "susceptible_pests":    "<comma-separated list of major pests>",
+      "pest_risk_factors":    "<comma-separated agronomic and climatic risk conditions>",
+      "pest_management":      "Cultural: <practices>. Biological: <practices>. Chemical: <practices>.",
+      "susceptible_diseases": "<comma-separated list of major diseases>",
+      "disease_risk_factors": "<comma-separated conditions that promote disease>",
+      "disease_management":   "Cultural: <practices>. Biological: <practices>. Chemical: <practices>."
+    }},
+    ...
+  ]
+}}
+
+Stages to fill (do NOT change main_stage, sub_stage_name, start_day, end_day values):
+{stages_list}
+"""
+
+_STAGE_FALLBACK_KEYS = (
+    "susceptible_pests", "pest_risk_factors", "pest_management",
+    "susceptible_diseases", "disease_risk_factors", "disease_management",
+)
+
+# ── single-stage pest / disease (kept as fallback) ────────────────────────────
 
 _PROMPT = """\
 Crop      : {crop_name}
@@ -189,6 +228,76 @@ async def generate_env_conditions(
         sub_stage_name=sub_stage_name, start_day=start_day, end_day=end_day,
     )
     return await _call_gemini(prompt, _ENV_FALLBACK, api_key, model)
+
+
+async def generate_all_crop_knowledge(
+    *, crop_name: str, stages: list[dict], api_key: str, model: str,
+) -> list[dict]:
+    """
+    Single Gemini call → pest/disease data for ALL sub-stages of a crop.
+
+    `stages` is a list of dicts with keys: main_stage, sub_stage_name, start_day, end_day
+    Returns a list in the same order, each dict augmented with the six knowledge fields.
+    Falls back to per-stage empty dicts on parse failure.
+    """
+    stages_list = "\n".join(
+        f"- main_stage: \"{s['main_stage']}\", sub_stage_name: \"{s['sub_stage_name']}\","
+        f" start_day: {s['start_day']}, end_day: {s['end_day']}"
+        for s in stages
+    )
+    prompt = _BULK_PROMPT.format(crop_name=crop_name, stages_list=stages_list)
+
+    if not api_key:
+        logger.warning("GEMINI_API_KEY not set — skipping bulk LLM call for %s", crop_name)
+        return [
+            {**s, **{k: None for k in _STAGE_FALLBACK_KEYS}} for s in stages
+        ]
+
+    payload = {
+        "system_instruction": {"parts": [{"text": _SYSTEM}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": 8192,
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=120) as client:
+            resp = await client.post(
+                _API_URL.format(model=model, api_key=api_key),
+                json=payload,
+                headers={"content-type": "application/json"},
+            )
+            resp.raise_for_status()
+    except (httpx.HTTPStatusError, httpx.RequestError) as e:
+        logger.error("Gemini bulk call failed for %s: %s", crop_name, e)
+        return [{**s, **{k: None for k in _STAGE_FALLBACK_KEYS}} for s in stages]
+
+    try:
+        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        returned_stages = json.loads(raw).get("stages", [])
+    except (KeyError, IndexError, json.JSONDecodeError) as e:
+        logger.error("Failed to parse Gemini bulk response for %s: %s", crop_name, e)
+        return [{**s, **{k: None for k in _STAGE_FALLBACK_KEYS}} for s in stages]
+
+    # Merge returned data back onto original stage dicts (by position)
+    result = []
+    for i, orig in enumerate(stages):
+        merged = {**orig, **{k: None for k in _STAGE_FALLBACK_KEYS}}
+        if i < len(returned_stages):
+            ret = returned_stages[i]
+            for k in _STAGE_FALLBACK_KEYS:
+                merged[k] = ret.get(k) or None
+        result.append(merged)
+
+    logger.info("generate_all_crop_knowledge | crop=%s | %d stages returned", crop_name, len(returned_stages))
+    return result
 
 
 async def translate_stage_knowledge(

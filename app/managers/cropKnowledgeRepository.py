@@ -77,6 +77,35 @@ class CropKnowledgeRepository:
                 row,
             )
 
+    async def bulk_upsert(self, rows: list[dict]) -> None:
+        """Insert/update multiple crop_stage_knowledge rows in one transaction."""
+        async with self.engine.begin() as conn:
+            for row in rows:
+                await conn.execute(
+                    text(
+                        "INSERT INTO crop_stage_knowledge "
+                        "  (uid, crop_name, main_stage, sub_stage_name, start_day, end_day, "
+                        "   susceptible_pests, pest_risk_factors, pest_management, "
+                        "   susceptible_diseases, disease_risk_factors, disease_management, "
+                        "   data_source, created_at, updated_at) "
+                        "VALUES "
+                        "  (:uid, :crop_name, :main_stage, :sub_stage_name, :start_day, :end_day, "
+                        "   :susceptible_pests, :pest_risk_factors, :pest_management, "
+                        "   :susceptible_diseases, :disease_risk_factors, :disease_management, "
+                        "   :data_source, now(), now()) "
+                        "ON CONFLICT (crop_name, sub_stage_name, start_day, end_day) DO UPDATE SET "
+                        "  susceptible_pests    = EXCLUDED.susceptible_pests, "
+                        "  pest_risk_factors    = EXCLUDED.pest_risk_factors, "
+                        "  pest_management      = EXCLUDED.pest_management, "
+                        "  susceptible_diseases = EXCLUDED.susceptible_diseases, "
+                        "  disease_risk_factors = EXCLUDED.disease_risk_factors, "
+                        "  disease_management   = EXCLUDED.disease_management, "
+                        "  data_source          = EXCLUDED.data_source, "
+                        "  updated_at           = now()"
+                    ),
+                    row,
+                )
+
     # ── env_conditions ────────────────────────────────────────────────────────
 
     async def get_env_conditions(self, uid: str) -> dict | None:
