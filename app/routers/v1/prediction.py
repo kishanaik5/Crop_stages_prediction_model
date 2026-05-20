@@ -305,8 +305,9 @@ async def _run_data_fetch(
         # ── Step 4: stage info + crop knowledge ──────────────────────────────
         farm = await _farm_repo.get_farm(farm_id)
         crop = farm.get("crop")
-        logger.info("[job=%s] [4/5] Computing stage info | farm=%s crop=%s sowing=%s",
-                    job_uid, farm_id, crop, sowing_date_str)
+        preferred_lang = farm.get("preferred_language") or "en"
+        logger.info("[job=%s] [4/5] Computing stage info | farm=%s crop=%s sowing=%s lang=%s",
+                    job_uid, farm_id, crop, sowing_date_str, preferred_lang)
 
         stage_name         = None
         sub_stage_name_val = None
@@ -347,6 +348,7 @@ async def _run_data_fetch(
                             sub_stage_name=sub_stage_name_val,
                             start_day=stage_start_day,
                             end_day=stage_end_day,
+                            language_code=preferred_lang,
                         )
                         if k_row:
                             pest_alert    = k_row.get("susceptible_pests")
@@ -554,6 +556,7 @@ async def get_job_status(
                     sub_stage_name=current["stage_name"],
                     start_day=current["start_day"],
                     end_day=current["end_day"],
+                    language_code=effective_lang,
                 )
                 pest_alert    = knowledge_row.get("susceptible_pests")    if knowledge_row else None
                 disease_alert = knowledge_row.get("susceptible_diseases") if knowledge_row else None
@@ -574,6 +577,7 @@ async def get_job_status(
                         sub_stage_name=cur["stage_name"],
                         start_day=cur["start_day"],
                         end_day=cur["end_day"],
+                        language_code=effective_lang,
                     )
         if knowledge_row:
             translated    = await _knowledge_svc.get_translation(knowledge_row, effective_lang)
@@ -765,6 +769,7 @@ async def farm_pest(
         crop_name=crop, main_stage=current["main_stage"],
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
+        language_code=effective_lang,
     )
     if effective_lang != "en":
         row = await _knowledge_svc.get_translation(row, effective_lang)
@@ -809,6 +814,7 @@ async def farm_disease(
         crop_name=crop, main_stage=current["main_stage"],
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
+        language_code=effective_lang,
     )
     if effective_lang != "en":
         row = await _knowledge_svc.get_translation(row, effective_lang)
@@ -858,6 +864,7 @@ async def farm_environment(
         crop_name=crop, main_stage=current["main_stage"],
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
+        language_code=effective_lang,
     )
     env = await _knowledge_svc.get_env_conditions(
         crop_name=crop, main_stage=current["main_stage"],

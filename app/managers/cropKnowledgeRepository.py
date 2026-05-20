@@ -132,6 +132,43 @@ class CropKnowledgeRepository:
 
     # ── translations ──────────────────────────────────────────────────────────
 
+    async def bulk_upsert_translations(
+        self, language_code: str, translations: list[dict]
+    ) -> None:
+        """Insert/update translations for multiple stages in one transaction."""
+        async with self.engine.begin() as conn:
+            for t in translations:
+                t_uid = f"cst_{uuid4()}"
+                await conn.execute(
+                    text(
+                        "INSERT INTO crop_stage_translations "
+                        "  (uid, knowledge_uid, language_code, "
+                        "   crop_name_local, phase_name_local, stage_name_local, "
+                        "   pest_data_local, disease_data_local, env_data_local, created_at) "
+                        "VALUES (:uid, :k_uid, :lang, "
+                        "   :crop_name_local, :phase_name_local, :stage_name_local, "
+                        "   :pest_data_local, :disease_data_local, :env_data_local, now()) "
+                        "ON CONFLICT (knowledge_uid, language_code) DO UPDATE SET "
+                        "  crop_name_local    = EXCLUDED.crop_name_local, "
+                        "  phase_name_local   = EXCLUDED.phase_name_local, "
+                        "  stage_name_local   = EXCLUDED.stage_name_local, "
+                        "  pest_data_local    = EXCLUDED.pest_data_local, "
+                        "  disease_data_local = EXCLUDED.disease_data_local, "
+                        "  env_data_local     = EXCLUDED.env_data_local"
+                    ),
+                    {
+                        "uid":               t_uid,
+                        "k_uid":             t.get("knowledge_uid", ""),
+                        "lang":              language_code,
+                        "crop_name_local":   t.get("crop_name_local"),
+                        "phase_name_local":  t.get("phase_name_local"),
+                        "stage_name_local":  t.get("stage_name_local"),
+                        "pest_data_local":   t.get("pest_data_local"),
+                        "disease_data_local": t.get("disease_data_local"),
+                        "env_data_local":    t.get("env_data_local"),
+                    },
+                )
+
     async def get_translation(self, knowledge_uid: str, language_code: str) -> dict | None:
         async with self.engine.connect() as conn:
             row = (await conn.execute(

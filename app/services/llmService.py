@@ -157,6 +157,32 @@ _TRANSLATE_FALLBACK = {
     "pest_data_local": None, "disease_data_local": None, "env_data_local": None,
 }
 
+# ── bulk translation (all stages in one call) ─────────────────────────────────
+
+_BULK_TRANSLATE_PROMPT = """\
+Translate all the following crop advisory stages into {language_name} ({language_code}).
+Keep technical agricultural terms accurate. Preserve the knowledge_uid exactly.
+
+Return ONLY a JSON object:
+{{
+  "stages": [
+    {{
+      "knowledge_uid":    "<exact uid from input — do not change>",
+      "crop_name_local":    "<crop name in {language_name}>",
+      "phase_name_local":   "<phase name in {language_name}>",
+      "stage_name_local":   "<sub-stage name in {language_name}>",
+      "pest_data_local":    "<full pest info (susceptibility + management) in {language_name}>",
+      "disease_data_local": "<full disease info (susceptibility + management) in {language_name}>",
+      "env_data_local":     "<environmental conditions summary in {language_name}, or null>"
+    }},
+    ...
+  ]
+}}
+
+Stages to translate ({n} total):
+{stages_json}
+"""
+
 
 # ── shared Gemini caller ──────────────────────────────────────────────────────
 
@@ -298,6 +324,85 @@ async def generate_all_crop_knowledge(
 
     logger.info("generate_all_crop_knowledge | crop=%s | %d stages returned", crop_name, len(returned_stages))
     return result
+
+
+async def generate_all_translations(
+    *, crop_name: str, rows: list[dict], language_code: str, api_key: str, model: str,
+) -> list[dict]:
+    """
+    Single Gemini call → translations for ALL stages of a crop in one language.
+
+    `rows` must have keys: uid, main_stage, sub_stage_name,
+                           susceptible_pests, pest_management,
+                           susceptible_diseases, disease_management
+    Returns list of dicts with knowledge_uid + the six local-text fields.
+    """
+    if language_code == "en":
+        return []
+
+    lang_name = _LANGUAGE_NAMES.get(language_code, language_code)
+
+    stages_input = [
+        {
+            "knowledge_uid":      row["uid"],
+            "main_stage":         row.get("main_stage", ""),
+            "sub_stage_name":     row.get("sub_stage_name", ""),
+            "crop_name":          crop_name,
+            "susceptible_pests":  row.get("susceptible_pests") or "",
+            "pest_management":    row.get("pest_management") or "",
+            "susceptible_diseases": row.get("susceptible_diseases") or "",
+            "disease_management": row.get("disease_management") or "",
+        }
+        for row in rows
+    ]
+
+    prompt = _BULK_TRANSLATE_PROMPT.format(
+        language_name=lang_name,
+        language_code=language_code,
+        n=len(stages_input),
+        stages_json=json.dumps(stages_input, ensure_ascii=False, indent=2),
+    )
+
+    if not api_key:
+        logger.warning("GEMINI_API_KEY not set — skipping bulk translation for %s", language_code)
+        return []
+
+    payload = {
+        "system_instruction": {"parts": [{"text": _SYSTEM}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": 8192,
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=120) as client:
+            resp = await client.post(
+                _API_URL.format(model=model, api_key=api_key),
+                json=payload,
+                headers={"content-type": "application/json"},
+            )
+            resp.raise_for_status()
+    except (httpx.HTTPStatusError, httpx.RequestError) as e:
+        logger.error("Gemini bulk translation failed for %s lang=%s: %s", crop_name, language_code, e)
+        return []
+
+    try:
+        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        returned = json.loads(raw).get("stages", [])
+    except (KeyError, IndexError, json.JSONDecodeError) as e:
+        logger.error("Failed to parse Gemini bulk translation for %s lang=%s: %s", crop_name, language_code, e)
+        return []
+
+    logger.info("generate_all_translations | crop=%s lang=%s | %d stages translated",
+                crop_name, language_code, len(returned))
+    return returned
 
 
 async def translate_stage_knowledge(
