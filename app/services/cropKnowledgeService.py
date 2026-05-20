@@ -9,6 +9,7 @@ from uuid import uuid4
 from managers.cropKnowledgeRepository import CropKnowledgeRepository
 from services.llmService import (
     generate_all_crop_knowledge,
+    generate_all_translations,
     generate_env_conditions,
     translate_stage_knowledge,
 )
@@ -26,14 +27,16 @@ class CropKnowledgeService:
     async def get_by_window(
         self, *, crop_name: str, main_stage: str,
         sub_stage_name: str, start_day: int, end_day: int,
+        language_code: str = "en",
     ) -> dict:
-        """Return knowledge row, calling Gemini if not cached."""
+        """Return knowledge row; on cache miss generates ALL stages + translations at once."""
         row = await self._repo.get_by_window(crop_name, sub_stage_name, start_day, end_day)
         if row:
             return row
         return await self._generate_and_store(
             crop_name=crop_name, main_stage=main_stage,
             sub_stage_name=sub_stage_name, start_day=start_day, end_day=end_day,
+            language_code=language_code,
         )
 
     async def get_by_stage_name(self, *, crop_name: str, stage_name: str) -> dict | None:
@@ -116,7 +119,8 @@ class CropKnowledgeService:
     # ── private ───────────────────────────────────────────────────────────────
 
     async def _generate_and_store(
-        self, *, crop_name, main_stage, sub_stage_name, start_day, end_day
+        self, *, crop_name, main_stage, sub_stage_name, start_day, end_day,
+        language_code: str = "en",
     ) -> dict:
         """
         On any cache miss: generate ALL sub-stages for the crop in one Gemini call,
@@ -179,6 +183,28 @@ class CropKnowledgeService:
             logger.info("crop_stage_knowledge | bulk inserted %d rows | crop=%s", len(rows), crop_name)
         except Exception as exc:
             logger.warning("crop_stage_knowledge | bulk upsert failed | crop=%s | error=%s", crop_name, exc)
+
+        # Preemptively generate all translations for the requested language
+        if language_code and language_code != "en":
+            try:
+                all_translations = await generate_all_translations(
+                    crop_name=crop_name,
+                    rows=rows,
+                    language_code=language_code,
+                    api_key=self._api_key,
+                    model=self._model,
+                )
+                if all_translations:
+                    await self._repo.bulk_upsert_translations(language_code, all_translations)
+                    logger.info(
+                        "crop_stage_translations | bulk inserted %d translations | crop=%s lang=%s",
+                        len(all_translations), crop_name, language_code,
+                    )
+            except Exception as exc:
+                logger.warning(
+                    "crop_stage_translations | bulk upsert failed | crop=%s lang=%s | error=%s",
+                    crop_name, language_code, exc,
+                )
 
         # Return the specific stage that was originally requested
         target = next(
