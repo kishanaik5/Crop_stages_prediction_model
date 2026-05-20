@@ -101,12 +101,17 @@ class FarmRepository:
         return dict(row._mapping) if row else None
 
     async def get_latest_job_with_result(self, farm_id: str) -> dict | None:
-        """Most recent prediction_job including result JSON, for the /jobs polling endpoint."""
+        """Most recent prediction_job (by created_at DESC) including result JSON."""
         async with self.engine.connect() as conn:
             row = (await conn.execute(
                 text(
-                    "SELECT uid, status, s3_csv_url, result, created_at FROM prediction_jobs "
-                    "WHERE farm_id = :farm_id ORDER BY created_at DESC LIMIT 1"
+                    "SELECT uid, status, s3_csv_url, result, created_at "
+                    "FROM prediction_jobs "
+                    "WHERE farm_id = :farm_id "
+                    "  AND created_at = ("
+                    "      SELECT MAX(created_at) FROM prediction_jobs WHERE farm_id = :farm_id"
+                    "  ) "
+                    "LIMIT 1"
                 ),
                 {"farm_id": farm_id},
             )).fetchone()

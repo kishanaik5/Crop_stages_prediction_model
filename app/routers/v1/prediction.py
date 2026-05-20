@@ -216,7 +216,7 @@ async def _run_data_fetch(
     years: int,
 ) -> None:
     try:
-        from services.agroMonitoringService import AgromonitoringService  # inside try — import errors are caught
+        from services.agromonitoringService import AgromonitoringService  # inside try — import errors are caught
         agro     = AgromonitoringService()
         end_ts   = int(datetime.now(timezone.utc).timestamp())
         start_ts = end_ts - years * 365 * 24 * 3600
