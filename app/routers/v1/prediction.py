@@ -218,32 +218,69 @@ async def _run_data_fetch(
     from services.agroMonitoringService import AgromonitoringService
 
     try:
-        agro    = AgromonitoringService()
-        end_ts  = int(datetime.now(timezone.utc).timestamp())
+        agro     = AgromonitoringService()
+        end_ts   = int(datetime.now(timezone.utc).timestamp())
         start_ts = end_ts - years * 365 * 24 * 3600
 
-        logger.info("Fetching AgroMonitoring data for farm=%s polygon=%s years=%s",
+        logger.info("Fetching AgroMonitoring data farm=%s polygon=%s years=%s",
                     farm_id, polygon_id, years)
         records = await agro.get_satellite_imagery_with_stats(polygon_id, start_ts, end_ts)
 
         if not records:
-            logger.warning("No satellite records returned for farm %s", farm_id)
+            logger.warning("No satellite records for farm %s", farm_id)
             await _farm_repo.update_job_status(job_uid, "failed")
             return
 
         df = pd.DataFrame(records)
-
-        # Normalise cloud_coverage to numeric (source: 'cl' field, 0-100)
         if "cloud_coverage" in df.columns:
             df["cloud_coverage"] = pd.to_numeric(df["cloud_coverage"], errors="coerce").fillna(0)
 
         csv_str = df.to_csv(index=False)
         s3_url  = await _s3.upload_csv(csv_str, user_uid, farm_id)
-        await _farm_repo.complete_fetch_job(job_uid, s3_url)
-        logger.info("Data fetch complete for farm=%s job=%s", farm_id, job_uid)
+
+        # Run VIE so total_days and sowing_date are available immediately
+        loop = asyncio.get_event_loop()
+        insight = None
+        try:
+            veg     = await loop.run_in_executor(None, lambda: VegetationIntelligenceEngine(df))
+            insight = await loop.run_in_executor(None, veg.generate_insight)
+        except Exception as vie_exc:
+            logger.warning("VIE failed for farm %s: %s", farm_id, vie_exc)
+
+        stage_windows  = insight.get("stage_windows") if insight else None
+        farm_type      = insight.get("farm_type", "unknown") if insight else "unknown"
+        total_days     = 0
+        sowing_date_str = None
+
+        if stage_windows:
+            windows = stage_windows.get("windows", {})
+            try:
+                sowing_start   = date.fromisoformat(windows["sowing"]["start"])
+                harvest_end    = date.fromisoformat(windows["harvest"]["end"])
+                total_days     = (harvest_end - sowing_start).days
+                sowing_date_str = sowing_start.isoformat()
+            except (KeyError, TypeError, ValueError):
+                pass
+
+        # Persist VIE sowing_date only if user hasn't manually overridden it
+        if sowing_date_str:
+            farm = await _farm_repo.get_farm(farm_id)
+            if not farm.get("sowing_date"):
+                await _farm_repo.update_farm_sowing_date(farm_id, sowing_date_str)
+
+        result = {
+            "s3_csv_url":    s3_url,
+            "farm_type":     farm_type,
+            "stage_windows": stage_windows,
+            "total_days":    total_days,
+            "sowing_date":   sowing_date_str,
+        }
+
+        await _farm_repo.save_fetch_result(job_uid, s3_url, result)
+        logger.info("Fetch+VIE complete farm=%s job=%s total_days=%s", farm_id, job_uid, total_days)
 
     except Exception as exc:
-        logger.error("Data fetch failed for job %s: %s", job_uid, exc, exc_info=True)
+        logger.error("Data fetch failed job=%s: %s", job_uid, exc, exc_info=True)
         await _farm_repo.update_job_status(job_uid, "failed")
 
 
@@ -278,21 +315,110 @@ async def fetch_data(payload: PredictionRequest, background_tasks: BackgroundTas
     )
 
 
-# ── GET /prediction/jobs/{job_id} ─────────────────────────────────────────────
+# ── GET /prediction/jobs ──────────────────────────────────────────────────────
 
-@router.get("/jobs/{job_id}")
-async def get_job_status(job_id: str):
-    """Poll fetch-data job status."""
-    job = await _farm_repo.get_job(job_id)
+@router.get("/jobs")
+async def get_job_status(
+    user_id: str = Query(..., description="User ID"),
+    farm_id: str = Query(..., description="Farm ID"),
+    lang:    Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+):
+    """
+    Poll the latest fetch-data job for a farm.
+    - processing → job is still running
+    - failed     → retry with POST /fetch-data
+    - success    → full stage + susceptibility snapshot
+    """
+    farm = await _farm_repo.get_farm(farm_id)
+    effective_lang = _effective_lang(farm, lang)
+
+    job = await _farm_repo.get_latest_job_with_result(farm_id)
     if not job:
-        raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+        raise HTTPException(
+            status_code=404,
+            detail="No job found for this farm. Call POST /prediction/fetch-data first.",
+        )
 
     status = job["status"]
+
     if status == "processing":
-        return {"uid": job_id, "status": "processing"}
-    if status == "success":
-        return {"uid": job_id, "status": "success", "s3_csv_url": job.get("s3_csv_url")}
-    return {"uid": job_id, "status": status, "error": "Data fetch failed. Try POST /fetch-data again."}
+        return {"uid": job["uid"], "farm_id": farm_id, "status": "processing"}
+
+    if status != "success":
+        return {
+            "uid":     job["uid"],
+            "farm_id": farm_id,
+            "status":  status,
+            "message": "Data fetch failed. Call POST /prediction/fetch-data to retry.",
+        }
+
+    # ── success: build rich response ──────────────────────────────────────────
+    result    = job.get("result") or {}
+    crop      = farm.get("crop")
+    today     = datetime.now(timezone.utc).date()
+
+    # sowing_date: manual farm override wins over VIE computed value
+    raw_sd = farm.get("sowing_date") or result.get("sowing_date")
+    sowing_date = None
+    current_day = 0
+    if raw_sd:
+        sowing_date = raw_sd if isinstance(raw_sd, date) else date.fromisoformat(str(raw_sd))
+        current_day = max(0, (today - sowing_date).days)
+
+    # Stage info from crop knowledge CSV (fast — no VIE)
+    stage_name         = None
+    stage_number       = 1
+    total_stage_number = 1
+    knowledge_row      = None
+
+    if crop and sowing_date:
+        tl = get_stage_timeline(crop, sowing_date, today, settings.crop_dashboard_path)
+        if tl:
+            current = _current_sub_stage(tl["stages"])
+            if current:
+                stage_name = current["main_stage"]
+
+                phases_info = get_crop_stages(crop, settings.crop_dashboard_path)
+                if phases_info:
+                    phase_names        = [p["phase_name"] for p in phases_info["phases"]]
+                    total_stage_number = len(phase_names)
+                    try:
+                        stage_number = phase_names.index(stage_name) + 1
+                    except ValueError:
+                        stage_number = 1
+
+                knowledge_row = await _knowledge_svc.get_by_window(
+                    crop_name=crop,
+                    main_stage=current["main_stage"],
+                    sub_stage_name=current["stage_name"],
+                    start_day=current["start_day"],
+                    end_day=current["end_day"],
+                )
+
+    # Susceptibility — translate if needed
+    pest_alert    = knowledge_row.get("susceptible_pests")    if knowledge_row else None
+    disease_alert = knowledge_row.get("susceptible_diseases") if knowledge_row else None
+
+    if knowledge_row and effective_lang != "en":
+        translated    = await _knowledge_svc.get_translation(knowledge_row, effective_lang)
+        pest_alert    = translated.get("pest_data_local")    or pest_alert
+        disease_alert = translated.get("disease_data_local") or disease_alert
+
+    return {
+        "uid":               job["uid"],
+        "farm_id":           farm_id,
+        "status":            "success",
+        "total_days":        result.get("total_days", 0),
+        "current_day":       current_day,
+        "stage_name":        stage_name,
+        "stage_number":      stage_number,
+        "total_stage_number": total_stage_number,
+        "stage_susceptibility": {
+            "pest_alert":    pest_alert,
+            "disease_alert": disease_alert,
+        },
+        "language": effective_lang,
+    }
 
 
 # ── GET /prediction/{farm_id}/stages ─────────────────────────────────────────

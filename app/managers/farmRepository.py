@@ -100,6 +100,40 @@ class FarmRepository:
             )).fetchone()
         return dict(row._mapping) if row else None
 
+    async def get_latest_job_with_result(self, farm_id: str) -> dict | None:
+        """Most recent prediction_job including result JSON, for the /jobs polling endpoint."""
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
+                text(
+                    "SELECT uid, status, s3_csv_url, result FROM prediction_jobs "
+                    "WHERE farm_id = :farm_id ORDER BY created_at DESC LIMIT 1"
+                ),
+                {"farm_id": farm_id},
+            )).fetchone()
+        if not row:
+            return None
+        d = dict(row._mapping)
+        if d.get("result") and not isinstance(d["result"], dict):
+            d["result"] = json.loads(d["result"])
+        return d
+
+    async def save_fetch_result(
+        self, job_uid: str, s3_csv_url: str, result: dict
+    ) -> None:
+        """Single call to mark fetch job complete with s3_csv_url and full result."""
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text(
+                    "UPDATE prediction_jobs "
+                    "SET status = 'success', "
+                    "    s3_csv_url = :url, "
+                    "    result = cast(:result AS json), "
+                    "    updated_at = now() "
+                    "WHERE uid = :uid"
+                ),
+                {"url": s3_csv_url, "result": json.dumps(result), "uid": job_uid},
+            )
+
     async def get_latest_completed_job(self, farm_id: str) -> dict | None:
         """Most recent successful data-fetch job (has a valid s3_csv_url)."""
         async with self.engine.connect() as conn:
