@@ -6,6 +6,7 @@ class PredictionRequest(BaseModel):
     user_id: str
     farm_id: str
     years: int = 3      # years of AgroMonitoring data to fetch (1–10)
+    language: Optional[str] = None  # e.g. "hi", "gu", "ta" — saved to farm preferred_language
 
 
 class JobStartResponse(BaseModel):

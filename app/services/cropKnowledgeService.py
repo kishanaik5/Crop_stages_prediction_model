@@ -49,7 +49,8 @@ class CropKnowledgeService:
             cached = row["env_conditions"]
             return cached if isinstance(cached, dict) else {}
 
-        logger.info("Env miss → Gemini: %s / %s", crop_name, sub_stage_name)
+        logger.info("crop_stage_knowledge | env_conditions miss → calling Gemini | crop=%s stage=%s",
+                    crop_name, sub_stage_name)
         env = await generate_env_conditions(
             crop_name=crop_name, main_stage=main_stage,
             sub_stage_name=sub_stage_name, start_day=start_day, end_day=end_day,
@@ -59,8 +60,10 @@ class CropKnowledgeService:
         if row and row.get("uid"):
             try:
                 await self._repo.upsert_env_conditions(row["uid"], env)
+                logger.info("crop_stage_knowledge | env_conditions saved | uid=%s crop=%s stage=%s",
+                            row["uid"], crop_name, sub_stage_name)
             except Exception as exc:
-                logger.warning("Could not cache env_conditions: %s", exc)
+                logger.warning("crop_stage_knowledge | could not save env_conditions | error=%s", exc)
 
         return env
 
@@ -79,7 +82,7 @@ class CropKnowledgeService:
             if cached:
                 return {**row, **cached}
 
-        logger.info("Translation miss → Gemini: %s / %s → %s",
+        logger.info("crop_stage_translations | miss → calling Gemini | crop=%s stage=%s lang=%s",
                     row.get("crop_name"), row.get("sub_stage_name"), language_code)
 
         pest_text    = f"{row.get('susceptible_pests', '')} | {row.get('pest_management', '')}"
@@ -102,8 +105,11 @@ class CropKnowledgeService:
         if uid:
             try:
                 await self._repo.upsert_translation(uid, language_code, translation)
+                logger.info("crop_stage_translations | translation saved | knowledge_uid=%s lang=%s crop=%s stage=%s",
+                            uid, language_code, row.get("crop_name"), row.get("sub_stage_name"))
             except Exception as exc:
-                logger.warning("Could not cache translation: %s", exc)
+                logger.warning("crop_stage_translations | could not save | knowledge_uid=%s lang=%s | error=%s",
+                               uid, language_code, exc)
 
         return {**row, **translation}
 
@@ -112,7 +118,7 @@ class CropKnowledgeService:
     async def _generate_and_store(
         self, *, crop_name, main_stage, sub_stage_name, start_day, end_day
     ) -> dict:
-        logger.info("LLM miss → Gemini: %s / %s (day %s-%s)",
+        logger.info("crop_stage_knowledge | cache miss → calling Gemini | crop=%s stage=%s day=%s-%s",
                     crop_name, sub_stage_name, start_day, end_day)
         llm = await generate_stage_knowledge(
             crop_name=crop_name, main_stage=main_stage,
@@ -132,6 +138,9 @@ class CropKnowledgeService:
         }
         try:
             await self._repo.upsert(new_row)
+            logger.info("crop_stage_knowledge | row added/updated | crop=%s stage=%s uid=%s",
+                        crop_name, sub_stage_name, new_row["uid"])
         except Exception as exc:
-            logger.warning("Could not persist LLM knowledge: %s", exc)
+            logger.warning("crop_stage_knowledge | could not persist | crop=%s stage=%s | error=%s",
+                           crop_name, sub_stage_name, exc)
         return new_row
