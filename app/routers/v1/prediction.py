@@ -296,13 +296,11 @@ async def _run_data_fetch(
                 logger.warning("[job=%s] [3/5] Could not extract sowing/harvest dates from stage_windows",
                                job_uid)
 
-        # Persist VIE sowing_date only if user hasn't manually overridden it
+        # Always persist VIE-computed sowing_date — overwrites old system timestamps
         if sowing_date_str:
-            farm = await _farm_repo.get_farm(farm_id)
-            if not farm.get("sowing_date"):
-                await _farm_repo.update_farm_sowing_date(farm_id, sowing_date_str)
-                logger.info("[job=%s] sowing_date=%s saved to farms | farm=%s",
-                            job_uid, sowing_date_str, farm_id)
+            await _farm_repo.update_farm_sowing_date(farm_id, sowing_date_str)
+            logger.info("[job=%s] sowing_date=%s saved to farms | farm=%s",
+                        job_uid, sowing_date_str, farm_id)
 
         # ── Step 4: save result to prediction_jobs ────────────────────────────
         logger.info("[job=%s] [4/5] Saving result to prediction_jobs | farm=%s", job_uid, farm_id)
@@ -425,8 +423,10 @@ async def get_job_status(
 
     # ── success: build rich response ──────────────────────────────────────────
     result = job.get("result") or {}
-    crop   = farm.get("crop")
+    crop   = farm.get("crop")          # falls back to farms.crop column automatically
     today  = datetime.now(timezone.utc).date()
+
+    logger.info("GET /jobs | farm=%s crop=%s job=%s", farm_id, crop, job["uid"])
 
     # Compute total_days from stage_windows when not pre-stored (old result format)
     total_days = result.get("total_days", 0)
@@ -439,10 +439,14 @@ async def get_job_status(
         except (KeyError, TypeError, ValueError):
             total_days = 0
 
-    # sowing_date: manual farm override wins over VIE computed value
+    # farms.sowing_date wins (set by VIE after fetch-data, or by user via /preference/stage)
+    # fallback to result.sowing_date for jobs created before VIE saved to farms
     raw_sd = farm.get("sowing_date") or result.get("sowing_date")
     sowing_date = _parse_date(raw_sd)
     current_day = max(0, (today - sowing_date).days) if sowing_date else 0
+
+    logger.info("GET /jobs | sowing_date=%s current_day=%s total_days=%s | farm=%s",
+                sowing_date, current_day, total_days, farm_id)
 
     # Stage info from crop knowledge CSV (fast — no VIE)
     stage_name         = None
@@ -456,6 +460,10 @@ async def get_job_status(
             current = _current_sub_stage(tl["stages"])
             if current:
                 stage_name = current["main_stage"]
+
+                logger.info("GET /jobs | stage=%s sub_stage=%s day=%s-%s | farm=%s",
+                            current["main_stage"], current["stage_name"],
+                            current["start_day"], current["end_day"], farm_id)
 
                 phases_info = get_crop_stages(crop, settings.crop_dashboard_path)
                 if phases_info:
@@ -473,6 +481,9 @@ async def get_job_status(
                     start_day=current["start_day"],
                     end_day=current["end_day"],
                 )
+    else:
+        logger.warning("GET /jobs | crop=%s sowing_date=%s — cannot compute stage | farm=%s",
+                       crop, sowing_date, farm_id)
 
     # Susceptibility — translate if needed
     pest_alert    = knowledge_row.get("susceptible_pests")    if knowledge_row else None
