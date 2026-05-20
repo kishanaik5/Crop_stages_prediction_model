@@ -105,7 +105,7 @@ class FarmRepository:
         async with self.engine.connect() as conn:
             row = (await conn.execute(
                 text(
-                    "SELECT uid, status, s3_csv_url, result FROM prediction_jobs "
+                    "SELECT uid, status, s3_csv_url, result, created_at FROM prediction_jobs "
                     "WHERE farm_id = :farm_id ORDER BY created_at DESC LIMIT 1"
                 ),
                 {"farm_id": farm_id},

@@ -215,9 +215,8 @@ async def _run_data_fetch(
     polygon_id: str,
     years: int,
 ) -> None:
-    from services.agroMonitoringService import AgromonitoringService
-
     try:
+        from services.agroMonitoringService import AgromonitoringService  # inside try — import errors are caught
         agro     = AgromonitoringService()
         end_ts   = int(datetime.now(timezone.utc).timestamp())
         start_ts = end_ts - years * 365 * 24 * 3600
@@ -342,7 +341,29 @@ async def get_job_status(
     status = job["status"]
 
     if status == "processing":
-        return {"uid": job["uid"], "farm_id": farm_id, "status": "processing"}
+        # If stuck (no update after 30 min) fall back to the last successful job
+        from datetime import timedelta
+        created_at = job.get("created_at")
+        is_stale = False
+        if created_at:
+            if not created_at.tzinfo:
+                from datetime import timezone as _tz
+                created_at = created_at.replace(tzinfo=_tz.utc)
+            is_stale = (datetime.now(timezone.utc) - created_at) > timedelta(minutes=30)
+
+        if is_stale:
+            # Fall back to last successful job
+            success_job = await _farm_repo.get_latest_completed_job(farm_id)
+            if success_job:
+                job = await _farm_repo.get_job(success_job["uid"])
+                status = "success"
+            else:
+                return {
+                    "uid": job["uid"], "farm_id": farm_id, "status": "failed",
+                    "message": "Fetch timed out. Call POST /prediction/fetch-data to retry.",
+                }
+        else:
+            return {"uid": job["uid"], "farm_id": farm_id, "status": "processing"}
 
     if status != "success":
         return {
@@ -353,9 +374,20 @@ async def get_job_status(
         }
 
     # ── success: build rich response ──────────────────────────────────────────
-    result    = job.get("result") or {}
-    crop      = farm.get("crop")
-    today     = datetime.now(timezone.utc).date()
+    result = job.get("result") or {}
+    crop   = farm.get("crop")
+    today  = datetime.now(timezone.utc).date()
+
+    # Compute total_days from stage_windows when not pre-stored (old result format)
+    total_days = result.get("total_days", 0)
+    if not total_days:
+        try:
+            windows    = result.get("stage_windows", {}).get("windows", {})
+            sow_start  = date.fromisoformat(windows["sowing"]["start"])
+            harv_end   = date.fromisoformat(windows["harvest"]["end"])
+            total_days = (harv_end - sow_start).days
+        except (KeyError, TypeError, ValueError):
+            total_days = 0
 
     # sowing_date: manual farm override wins over VIE computed value
     raw_sd = farm.get("sowing_date") or result.get("sowing_date")
@@ -408,7 +440,7 @@ async def get_job_status(
         "uid":               job["uid"],
         "farm_id":           farm_id,
         "status":            "success",
-        "total_days":        result.get("total_days", 0),
+        "total_days":        total_days,
         "current_day":       current_day,
         "stage_name":        stage_name,
         "stage_number":      stage_number,
