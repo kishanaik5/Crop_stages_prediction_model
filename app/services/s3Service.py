@@ -26,11 +26,22 @@ class S3FarmDataService:
         aws_secret_access_key: str = "",
         aws_region: str = "ap-south-1",
     ):
-        self._base_url            = base_url.rstrip("/")
-        self._bucket              = bucket_name
-        self._aws_access_key_id   = aws_access_key_id
-        self._aws_secret_key      = aws_secret_access_key
-        self._aws_region          = aws_region
+        self._base_url  = base_url.rstrip("/")
+        self.bucket_name = bucket_name
+        self.region_name = aws_region
+
+        if not aws_access_key_id or not aws_secret_access_key:
+            self.s3_client = boto3.client(
+                "s3",
+                region_name=aws_region,
+            )
+        else:
+            self.s3_client = boto3.client(
+                "s3",
+                region_name=aws_region,
+                aws_access_key_id=aws_access_key_id,
+                aws_secret_access_key=aws_secret_access_key,
+            )
 
     def build_url(self, user_uid: str, farm_id: str) -> str:
         return f"{self._base_url}/{user_uid}/{farm_id}/data.csv"
@@ -68,20 +79,14 @@ class S3FarmDataService:
         Upload CSV string to S3 and return the public HTTPS URL.
         Runs boto3 (sync) in a thread pool to avoid blocking the event loop.
         """
-        if not self._bucket or not self._aws_access_key_id:
-            raise ValueError("S3 upload not configured — set S3_BUCKET_NAME and AWS credentials")
+        if not self.bucket_name:
+            raise ValueError("S3 upload not configured — set S3_BUCKET_NAME")
 
         s3_key = f"predictions/{user_uid}/{farm_id}/data.csv"
 
         def _upload():
-            client = boto3.client(
-                "s3",
-                aws_access_key_id=self._aws_access_key_id,
-                aws_secret_access_key=self._aws_secret_key,
-                region_name=self._aws_region,
-            )
-            client.put_object(
-                Bucket=self._bucket,
+            self.s3_client.put_object(
+                Bucket=self.bucket_name,
                 Key=s3_key,
                 Body=csv_str.encode("utf-8"),
                 ContentType="text/csv",
@@ -90,6 +95,6 @@ class S3FarmDataService:
         loop = asyncio.get_event_loop()
         await loop.run_in_executor(None, _upload)
 
-        public_url = f"https://{self._bucket}.s3.{self._aws_region}.amazonaws.com/{s3_key}"
+        public_url = f"https://{self.bucket_name}.s3.{self.region_name}.amazonaws.com/{s3_key}"
         logger.info("Uploaded satellite CSV to %s", public_url)
         return public_url
