@@ -1,36 +1,53 @@
 import asyncio
-from datetime import date, datetime, timezone
+import logging
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
-from fastapi import APIRouter, HTTPException, Query
+import pandas as pd
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
 
 from config import get_engine, get_settings
 from managers.cropKnowledgeRepository import CropKnowledgeRepository
 from managers.farmRepository import FarmRepository
 from models.predictionModels import (
     ContributingFactor,
+    CropPreferenceRequest,
     DiseaseDashboard,
+    EnvConditions,
+    EnvironmentDashboard,
+    JobStartResponse,
+    LanguagePreferenceRequest,
     ManagementPractices,
     PestDashboard,
     PhaseGroup,
     PredictionRequest,
-    PredictionResponse,
-    StageDetail,
+    StagePreferenceRequest,
     StagesResponse,
     SubStageEntry,
     SusceptibilityItem,
 )
 from services.cropKnowledgeService import CropKnowledgeService
 from services.s3Service import S3FarmDataService
-from utils.crop_recommendations import get_stage_timeline, list_supported_crops
+from utils.crop_recommendations import (
+    get_crop_stages,
+    get_stage_timeline,
+    list_supported_crops,
+)
 from utils.knowledge_parser import row_to_disease, row_to_pest
 from utils.vegetation_engine import VegetationIntelligenceEngine
 
+logger   = logging.getLogger(__name__)
 settings = get_settings()
 engine   = get_engine(settings.db_schema)
 router   = APIRouter(prefix="/prediction")
 
-_s3            = S3FarmDataService(base_url=settings.s3_base_url)
+_s3            = S3FarmDataService(
+    base_url=settings.s3_base_url,
+    bucket_name=settings.s3_bucket_name,
+    aws_access_key_id=settings.aws_access_key_id,
+    aws_secret_access_key=settings.aws_secret_access_key,
+    aws_region=settings.region_name,
+)
 _farm_repo     = FarmRepository(engine)
 _knowledge_svc = CropKnowledgeService(
     repo=CropKnowledgeRepository(engine),
@@ -38,39 +55,21 @@ _knowledge_svc = CropKnowledgeService(
     model=settings.gemini_model,
 )
 
-_STAGE_ORDER = ["sowing", "emergence", "vegetative", "flowering", "grain_filling", "harvest_ready"]
-_WINDOW_KEY  = {
-    "sowing": "sowing", "emergence": "emergence", "vegetative": "vegetative",
-    "flowering": "flowering", "grain_filling": "grain_fill", "harvest_ready": "harvest",
-}
-
 
 # ── helpers ───────────────────────────────────────────────────────────────────
 
-def _sowing_date(stage_windows: dict | None) -> date | None:
+def _effective_lang(farm: dict, lang_param: str | None) -> str:
+    """Resolve language: URL param > farm preference > 'en'."""
+    return lang_param or farm.get("preferred_language") or "en"
+
+
+def _sowing_from_windows(stage_windows: dict | None) -> date | None:
     if not stage_windows:
         return None
     try:
         return date.fromisoformat(stage_windows["windows"]["sowing"]["start"])
     except (KeyError, TypeError, ValueError):
         return None
-
-
-def _build_stages(current_stage: str, stage_windows: dict | None) -> list[StageDetail]:
-    try:
-        idx = _STAGE_ORDER.index(current_stage)
-    except ValueError:
-        idx = -1
-    windows = (stage_windows or {}).get("windows", {})
-    return [
-        StageDetail(
-            flag=1 if i < idx else 0,
-            stage_name=name,
-            stage_start=windows.get(_WINDOW_KEY.get(name, name), {}).get("start"),
-            stage_end=windows.get(_WINDOW_KEY.get(name, name), {}).get("end"),
-        )
-        for i, name in enumerate(_STAGE_ORDER)
-    ]
 
 
 def _phase_groups(flat: list[dict]) -> list[PhaseGroup]:
@@ -101,65 +100,6 @@ def _phase_groups(flat: list[dict]) -> list[PhaseGroup]:
     ]
 
 
-def _to_pest_response(row: dict, farm_id: str, crop: str | None,
-                       current: dict | None) -> PestDashboard:
-    parsed = row_to_pest(row)
-    mgmt   = parsed["management"]
-    return PestDashboard(
-        farm_id=farm_id,
-        crop=crop,
-        current_sub_stage=current["stage_name"] if current else row.get("sub_stage_name"),
-        phase=current["main_stage"] if current else row.get("main_stage"),
-        duration=f"{(current or row)['start_day']}-{(current or row)['end_day']} Days",
-        knowledge_source=row.get("data_source"),
-        pest_susceptibility=[SusceptibilityItem(**p) for p in parsed["susceptibility"]],
-        contributing_factors=[ContributingFactor(**f) for f in parsed["contributing_factors"]],
-        climatic_triggers=parsed["climatic_triggers"],
-        management_practices=ManagementPractices(**mgmt) if any(mgmt.values()) else None,
-    )
-
-
-def _to_disease_response(row: dict, farm_id: str, crop: str | None,
-                          current: dict | None) -> DiseaseDashboard:
-    parsed = row_to_disease(row)
-    mgmt   = parsed["management"]
-    return DiseaseDashboard(
-        farm_id=farm_id,
-        crop=crop,
-        current_sub_stage=current["stage_name"] if current else row.get("sub_stage_name"),
-        phase=current["main_stage"] if current else row.get("main_stage"),
-        duration=f"{(current or row)['start_day']}-{(current or row)['end_day']} Days",
-        knowledge_source=row.get("data_source"),
-        disease_susceptibility=[SusceptibilityItem(**d) for d in parsed["susceptibility"]],
-        contributing_factors=[ContributingFactor(**f) for f in parsed["contributing_factors"]],
-        climatic_triggers=parsed["climatic_triggers"],
-        management_practices=ManagementPractices(**mgmt) if any(mgmt.values()) else None,
-    )
-
-
-async def _resolve(farm_id: str) -> tuple[str | None, str, dict | None, list[dict] | None]:
-    """(crop, farm_type, stage_windows, flat_stages) from latest prediction job."""
-    farm   = await _farm_repo.get_farm(farm_id)
-    crop   = farm.get("crop")
-    latest = await _farm_repo.get_latest_prediction_result(farm_id)
-    if not latest:
-        raise HTTPException(
-            status_code=422,
-            detail="No analysis found for this farm. Call POST /prediction/analyze first.",
-        )
-    stage_windows = latest.get("stage_windows")
-    flat_stages   = None
-    if crop:
-        tl = get_stage_timeline(
-            crop_name=crop,
-            sowing_date=_sowing_date(stage_windows),
-            today=datetime.now(timezone.utc).date(),
-            dashboard_path=settings.crop_dashboard_path,
-        )
-        flat_stages = tl["stages"] if tl else None
-    return crop, latest.get("farm_type", "unknown"), stage_windows, flat_stages
-
-
 def _current_sub_stage(flat: list[dict]) -> dict | None:
     return (
         next((s for s in flat if s["is_current"]), None)
@@ -167,95 +107,322 @@ def _current_sub_stage(flat: list[dict]) -> dict | None:
     )
 
 
-# ── POST /prediction/analyze ──────────────────────────────────────────────────
-
-@router.post("/analyze", response_model=PredictionResponse)
-async def analyze_farm(payload: PredictionRequest):
-    """Run full pipeline: S3 → vegetation engine → persist. Call once per farm."""
-    farm            = await _farm_repo.get_farm(payload.farm_id)
-    user_uid        = farm["user_uid"]
-    crop_name       = farm.get("crop")
-    db_growth_stage = farm.get("growth_stage")
-
-    s3_url = await _farm_repo.get_latest_s3_url(payload.farm_id) or \
-              _s3.build_url(user_uid=user_uid, farm_id=payload.farm_id)
-
-    job_uid = await _farm_repo.create_prediction_job(
-        user_uid=user_uid, farm_id=payload.farm_id, s3_csv_url=s3_url,
+def _to_pest_response(
+    row: dict, farm_id: str, crop: str | None,
+    stage_entry: dict | None, lang: str,
+) -> PestDashboard:
+    parsed = row_to_pest(row)
+    mgmt   = parsed["management"]
+    localized = row.get("pest_data_local")
+    return PestDashboard(
+        farm_id=farm_id,
+        crop=row.get("crop_name_local") or crop,
+        current_sub_stage=row.get("stage_name_local") or (
+            stage_entry["stage_name"] if stage_entry else row.get("sub_stage_name")
+        ),
+        phase=row.get("phase_name_local") or (
+            stage_entry["main_stage"] if stage_entry else row.get("main_stage")
+        ),
+        duration=f"{(stage_entry or row)['start_day']}-{(stage_entry or row)['end_day']} Days",
+        knowledge_source=row.get("data_source"),
+        pest_susceptibility=[SusceptibilityItem(**p) for p in parsed["susceptibility"]],
+        contributing_factors=[ContributingFactor(**f) for f in parsed["contributing_factors"]],
+        climatic_triggers=parsed["climatic_triggers"],
+        management_practices=ManagementPractices(**mgmt) if any(mgmt.values()) else None,
+        language=lang if lang != "en" else None,
+        localized_content=localized,
     )
 
+
+def _to_disease_response(
+    row: dict, farm_id: str, crop: str | None,
+    stage_entry: dict | None, lang: str,
+) -> DiseaseDashboard:
+    parsed = row_to_disease(row)
+    mgmt   = parsed["management"]
+    localized = row.get("disease_data_local")
+    return DiseaseDashboard(
+        farm_id=farm_id,
+        crop=row.get("crop_name_local") or crop,
+        current_sub_stage=row.get("stage_name_local") or (
+            stage_entry["stage_name"] if stage_entry else row.get("sub_stage_name")
+        ),
+        phase=row.get("phase_name_local") or (
+            stage_entry["main_stage"] if stage_entry else row.get("main_stage")
+        ),
+        duration=f"{(stage_entry or row)['start_day']}-{(stage_entry or row)['end_day']} Days",
+        knowledge_source=row.get("data_source"),
+        disease_susceptibility=[SusceptibilityItem(**d) for d in parsed["susceptibility"]],
+        contributing_factors=[ContributingFactor(**f) for f in parsed["contributing_factors"]],
+        climatic_triggers=parsed["climatic_triggers"],
+        management_practices=ManagementPractices(**mgmt) if any(mgmt.values()) else None,
+        language=lang if lang != "en" else None,
+        localized_content=localized,
+    )
+
+
+def _to_env_response(
+    env: dict, row: dict, farm_id: str, crop: str | None,
+    stage_entry: dict | None, lang: str,
+) -> EnvironmentDashboard:
+    localized = row.get("env_data_local") if isinstance(row, dict) else None
+    return EnvironmentDashboard(
+        farm_id=farm_id,
+        crop=row.get("crop_name_local") or crop,
+        current_sub_stage=row.get("stage_name_local") or (
+            stage_entry["stage_name"] if stage_entry else row.get("sub_stage_name")
+        ),
+        phase=row.get("phase_name_local") or (
+            stage_entry["main_stage"] if stage_entry else row.get("main_stage")
+        ),
+        duration=f"{(stage_entry or row)['start_day']}-{(stage_entry or row)['end_day']} Days",
+        knowledge_source=row.get("data_source"),
+        env_conditions=EnvConditions(**{k: v for k, v in env.items() if v is not None}),
+        language=lang if lang != "en" else None,
+        localized_content=localized,
+    )
+
+
+def _resolve_flat_stages(farm: dict) -> list[dict] | None:
+    """
+    Build flat sub-stage list from farm.crop + farm.sowing_date without re-running VIE.
+    Returns None if crop or sowing_date not set.
+    """
+    crop = farm.get("crop")
+    if not crop:
+        return None
+
+    raw_sd = farm.get("sowing_date")
+    if not raw_sd:
+        return None
+
+    sowing_date = raw_sd if isinstance(raw_sd, date) else date.fromisoformat(str(raw_sd))
+    tl = get_stage_timeline(
+        crop_name=crop,
+        sowing_date=sowing_date,
+        today=datetime.now(timezone.utc).date(),
+        dashboard_path=settings.crop_dashboard_path,
+    )
+    return tl["stages"] if tl else None
+
+
+# ── background data-fetch task ────────────────────────────────────────────────
+
+async def _run_data_fetch(
+    job_uid: str,
+    user_uid: str,
+    farm_id: str,
+    polygon_id: str,
+    years: int,
+) -> None:
+    from services.agroMonitoringService import AgromonitoringService
+
     try:
-        df = await _s3.fetch_from_url(s3_url)
-    except HTTPException:
-        await _farm_repo.update_prediction_job(
-            job_uid, "failed", {"error": f"Could not fetch CSV from {s3_url}"}
+        agro    = AgromonitoringService()
+        end_ts  = int(datetime.now(timezone.utc).timestamp())
+        start_ts = end_ts - years * 365 * 24 * 3600
+
+        logger.info("Fetching AgroMonitoring data for farm=%s polygon=%s years=%s",
+                    farm_id, polygon_id, years)
+        records = await agro.get_satellite_imagery_with_stats(polygon_id, start_ts, end_ts)
+
+        if not records:
+            logger.warning("No satellite records returned for farm %s", farm_id)
+            await _farm_repo.update_job_status(job_uid, "failed")
+            return
+
+        df = pd.DataFrame(records)
+
+        # Normalise cloud_coverage to numeric (source: 'cl' field, 0-100)
+        if "cloud_coverage" in df.columns:
+            df["cloud_coverage"] = pd.to_numeric(df["cloud_coverage"], errors="coerce").fillna(0)
+
+        csv_str = df.to_csv(index=False)
+        s3_url  = await _s3.upload_csv(csv_str, user_uid, farm_id)
+        await _farm_repo.complete_fetch_job(job_uid, s3_url)
+        logger.info("Data fetch complete for farm=%s job=%s", farm_id, job_uid)
+
+    except Exception as exc:
+        logger.error("Data fetch failed for job %s: %s", job_uid, exc, exc_info=True)
+        await _farm_repo.update_job_status(job_uid, "failed")
+
+
+# ── POST /prediction/fetch-data ───────────────────────────────────────────────
+
+@router.post("/fetch-data", response_model=JobStartResponse)
+async def fetch_data(payload: PredictionRequest, background_tasks: BackgroundTasks):
+    """
+    Kick off satellite-data collection for a farm.
+    Returns immediately with job_id; poll GET /jobs/{job_id} for completion.
+    """
+    farm       = await _farm_repo.get_farm(payload.farm_id)
+    user_uid   = farm["user_uid"]
+    polygon_id = farm.get("agromonitoring_id")
+
+    if not polygon_id:
+        raise HTTPException(
+            status_code=422,
+            detail="Farm has no AgroMonitoring polygon ID configured.",
         )
-        raise
 
-    loop   = asyncio.get_event_loop()
-    insight = engine_error = None
-    try:
-        veg = await loop.run_in_executor(None, lambda: VegetationIntelligenceEngine(df))
-        insight = await loop.run_in_executor(None, veg.generate_insight)
-    except ValueError as e:
-        engine_error = str(e)
-    except Exception as e:
-        engine_error = f"Engine error: {e}"
-
-    if insight and insight["current_stage"] != "no_crop_detected":
-        current_stage = insight["current_stage"]
-        farm_type     = insight["farm_type"]
-        stage_windows = insight.get("stage_windows")
-    else:
-        current_stage = db_growth_stage or "no_crop_detected"
-        farm_type     = "unknown"
-        stage_windows = None
-        engine_error  = engine_error or "No growth cycles detected"
-
-    stages      = _build_stages(current_stage, stage_windows)
-    analyzed_at = datetime.now(timezone.utc).isoformat()
-
-    await _farm_repo.update_prediction_job(
-        job_uid,
-        "success" if not engine_error else "partial",
-        {
-            "farm_type": farm_type, "current_stage": current_stage,
-            "stages": [s.model_dump() for s in stages],
-            "stage_windows": stage_windows,
-            "multi_cycle_predictions": insight.get("multi_cycle_predictions") if insight else None,
-            "missing_years": insight.get("missing_years", []) if insight else [],
-            "fallback_used": engine_error is not None,
-            "engine_note": engine_error, "analyzed_at": analyzed_at,
-        },
+    job_uid = await _farm_repo.create_prediction_job(user_uid, payload.farm_id)
+    background_tasks.add_task(
+        _run_data_fetch, job_uid, user_uid, payload.farm_id, polygon_id, payload.years
     )
 
-    return PredictionResponse(
-        user_id=payload.user_id, farm_id=payload.farm_id, crop=crop_name,
-        farm_type=farm_type, current_stage=current_stage, stages=stages,
-        prediction_job_id=job_uid, analyzed_at=analyzed_at,
+    return JobStartResponse(
+        uid=job_uid,
+        farm_id=payload.farm_id,
+        user_id=payload.user_id,
+        status="processing",
     )
+
+
+# ── GET /prediction/jobs/{job_id} ─────────────────────────────────────────────
+
+@router.get("/jobs/{job_id}")
+async def get_job_status(job_id: str):
+    """Poll fetch-data job status."""
+    job = await _farm_repo.get_job(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+
+    status = job["status"]
+    if status == "processing":
+        return {"uid": job_id, "status": "processing"}
+    if status == "success":
+        return {"uid": job_id, "status": "success", "s3_csv_url": job.get("s3_csv_url")}
+    return {"uid": job_id, "status": status, "error": "Data fetch failed. Try POST /fetch-data again."}
 
 
 # ── GET /prediction/{farm_id}/stages ─────────────────────────────────────────
 
 @router.get("/{farm_id}/stages", response_model=StagesResponse)
 async def farm_stages(farm_id: str):
-    """Full sub-stage timeline grouped by phase."""
-    crop, farm_type, stage_windows, flat = await _resolve(farm_id)
-    if not flat:
-        return StagesResponse(farm_id=farm_id, crop=crop, farm_type=farm_type, phases=[])
+    """
+    Run VegetationIntelligenceEngine on the farm's satellite CSV and return
+    the full sub-stage timeline grouped by phase.
+    Requires a completed fetch-data job.
+    """
+    farm = await _farm_repo.get_farm(farm_id)
+    crop = farm.get("crop")
 
-    tl = get_stage_timeline(
-        crop_name=crop, sowing_date=_sowing_date(stage_windows),
-        today=datetime.now(timezone.utc).date(),
-        dashboard_path=settings.crop_dashboard_path,
-    )
+    job = await _farm_repo.get_latest_completed_job(farm_id)
+    if not job:
+        raise HTTPException(
+            status_code=422,
+            detail="No completed data-fetch job found. Call POST /prediction/fetch-data first.",
+        )
+
+    s3_url = job["s3_csv_url"]
+    df     = await _s3.fetch_from_url(s3_url)
+
+    loop = asyncio.get_event_loop()
+    try:
+        veg     = await loop.run_in_executor(None, lambda: VegetationIntelligenceEngine(df))
+        insight = await loop.run_in_executor(None, veg.generate_insight)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=f"Engine error: {exc}")
+
+    stage_windows = insight.get("stage_windows")
+    farm_type     = insight.get("farm_type", "unknown")
+
+    # Determine sowing date: manual farm override wins over VIE prediction
+    raw_sd = farm.get("sowing_date")
+    if raw_sd:
+        sowing_date = raw_sd if isinstance(raw_sd, date) else date.fromisoformat(str(raw_sd))
+    else:
+        sowing_date = _sowing_from_windows(stage_windows)
+        if sowing_date:
+            # Persist VIE-computed sowing_date so pest/disease/env endpoints are fast
+            await _farm_repo.update_farm_sowing_date(farm_id, sowing_date.isoformat())
+
+    today = datetime.now(timezone.utc).date()
+    tl    = None
+    if crop and sowing_date:
+        tl = get_stage_timeline(
+            crop_name=crop,
+            sowing_date=sowing_date,
+            today=today,
+            dashboard_path=settings.crop_dashboard_path,
+        )
+
     return StagesResponse(
-        farm_id=farm_id, crop=crop, farm_type=farm_type,
+        farm_id=farm_id,
+        crop=crop,
+        farm_type=farm_type,
         current_sub_stage=tl["current_sub_stage"] if tl else None,
         days_since_sowing=tl["days_since_sowing"] if tl else None,
-        phases=_phase_groups(flat),
+        phases=_phase_groups(tl["stages"]) if tl else [],
     )
+
+
+# ── POST /prediction/preference/crop ─────────────────────────────────────────
+
+@router.post("/preference/crop")
+async def set_crop_preference(payload: CropPreferenceRequest):
+    """Save the farmer's crop selection."""
+    await _farm_repo.get_farm(payload.farm_id)  # 404 guard
+    await _farm_repo.update_farm_crop(payload.farm_id, payload.crop_name)
+    return {"status": "ok", "farm_id": payload.farm_id, "crop": payload.crop_name}
+
+
+# ── POST /prediction/preference/stage ────────────────────────────────────────
+
+@router.post("/preference/stage")
+async def set_stage_preference(payload: StagePreferenceRequest):
+    """
+    Manually set the current growth stage.
+    Computes sowing_date = today - (sub_stage.start_day + day_in_stage).
+    """
+    farm = await _farm_repo.get_farm(payload.farm_id)
+    crop = farm.get("crop")
+    if not crop:
+        raise HTTPException(
+            status_code=422,
+            detail="Set a crop first via POST /preference/crop.",
+        )
+
+    stages_info = get_crop_stages(crop, settings.crop_dashboard_path)
+    if not stages_info:
+        raise HTTPException(status_code=404, detail=f"No stage data for crop '{crop}'.")
+
+    matched_sub = None
+    for phase in stages_info["phases"]:
+        for sub in phase["sub_stages"]:
+            if sub["name"].lower() == payload.sub_stage_name.lower():
+                matched_sub = sub
+                break
+        if matched_sub:
+            break
+
+    if not matched_sub:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Sub-stage '{payload.sub_stage_name}' not found for crop '{crop}'.",
+        )
+
+    today       = datetime.now(timezone.utc).date()
+    sowing_date = today - timedelta(days=matched_sub["start_day"] + payload.day_in_stage)
+    await _farm_repo.update_farm_sowing_date(payload.farm_id, sowing_date.isoformat())
+
+    return {
+        "status": "ok",
+        "farm_id": payload.farm_id,
+        "sub_stage": matched_sub["name"],
+        "day_in_stage": payload.day_in_stage,
+        "computed_sowing_date": sowing_date.isoformat(),
+    }
+
+
+# ── POST /prediction/preference/language ─────────────────────────────────────
+
+@router.post("/preference/language")
+async def set_language_preference(payload: LanguagePreferenceRequest):
+    """Save the farmer's preferred language for pest/disease/env responses."""
+    await _farm_repo.get_farm(payload.farm_id)  # 404 guard
+    await _farm_repo.update_farm_language(payload.farm_id, payload.language_code)
+    return {"status": "ok", "farm_id": payload.farm_id, "language": payload.language_code}
 
 
 # ── GET /prediction/{farm_id}/pest ────────────────────────────────────────────
@@ -263,24 +430,30 @@ async def farm_stages(farm_id: str):
 @router.get("/{farm_id}/pest", response_model=PestDashboard)
 async def farm_pest(
     farm_id: str,
-    stage: Optional[str] = Query(None, description="Sub-stage name (e.g. 'Tillering'). Defaults to current stage."),
+    stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
+    lang:  Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
-    """
-    Pest dashboard for the current sub-stage.
-    Pass ?stage=<name> to query any specific sub-stage directly.
-    """
-    crop, _, _, flat = await _resolve(farm_id)
+    farm = await _farm_repo.get_farm(farm_id)
+    crop = farm.get("crop")
     if not crop:
-        raise HTTPException(status_code=422, detail="No crop set for this farm.")
+        raise HTTPException(status_code=422, detail="No crop set. Use POST /preference/crop first.")
+
+    effective_lang = _effective_lang(farm, lang)
 
     if stage:
         row = await _knowledge_svc.get_by_stage_name(crop_name=crop, stage_name=stage)
         if not row:
-            raise HTTPException(status_code=404, detail=f"No knowledge found for stage '{stage}' ({crop}).")
-        return _to_pest_response(row, farm_id, crop, None)
+            raise HTTPException(status_code=404, detail=f"No knowledge for stage '{stage}' ({crop}).")
+        if effective_lang != "en":
+            row = await _knowledge_svc.get_translation(row, effective_lang)
+        return _to_pest_response(row, farm_id, crop, None, effective_lang)
 
+    flat = _resolve_flat_stages(farm)
     if not flat:
-        raise HTTPException(status_code=422, detail="No stage data available. Run /analyze first.")
+        raise HTTPException(
+            status_code=422,
+            detail="No stage data. Call GET /stages first, or set stage via POST /preference/stage.",
+        )
 
     current = _current_sub_stage(flat)
     if not current:
@@ -291,32 +464,40 @@ async def farm_pest(
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
     )
-    return _to_pest_response(row, farm_id, crop, current)
+    if effective_lang != "en":
+        row = await _knowledge_svc.get_translation(row, effective_lang)
+    return _to_pest_response(row, farm_id, crop, current, effective_lang)
 
 
-# ── GET /prediction/{farm_id}/disease ────────────────────────────────────────
+# ── GET /prediction/{farm_id}/disease ─────────────────────────────────────────
 
 @router.get("/{farm_id}/disease", response_model=DiseaseDashboard)
 async def farm_disease(
     farm_id: str,
-    stage: Optional[str] = Query(None, description="Sub-stage name (e.g. 'Tillering'). Defaults to current stage."),
+    stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
+    lang:  Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
-    """
-    Disease dashboard for the current sub-stage.
-    Pass ?stage=<name> to query any specific sub-stage directly.
-    """
-    crop, _, _, flat = await _resolve(farm_id)
+    farm = await _farm_repo.get_farm(farm_id)
+    crop = farm.get("crop")
     if not crop:
-        raise HTTPException(status_code=422, detail="No crop set for this farm.")
+        raise HTTPException(status_code=422, detail="No crop set. Use POST /preference/crop first.")
+
+    effective_lang = _effective_lang(farm, lang)
 
     if stage:
         row = await _knowledge_svc.get_by_stage_name(crop_name=crop, stage_name=stage)
         if not row:
-            raise HTTPException(status_code=404, detail=f"No knowledge found for stage '{stage}' ({crop}).")
-        return _to_disease_response(row, farm_id, crop, None)
+            raise HTTPException(status_code=404, detail=f"No knowledge for stage '{stage}' ({crop}).")
+        if effective_lang != "en":
+            row = await _knowledge_svc.get_translation(row, effective_lang)
+        return _to_disease_response(row, farm_id, crop, None, effective_lang)
 
+    flat = _resolve_flat_stages(farm)
     if not flat:
-        raise HTTPException(status_code=422, detail="No stage data available. Run /analyze first.")
+        raise HTTPException(
+            status_code=422,
+            detail="No stage data. Call GET /stages first, or set stage via POST /preference/stage.",
+        )
 
     current = _current_sub_stage(flat)
     if not current:
@@ -327,7 +508,63 @@ async def farm_disease(
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
     )
-    return _to_disease_response(row, farm_id, crop, current)
+    if effective_lang != "en":
+        row = await _knowledge_svc.get_translation(row, effective_lang)
+    return _to_disease_response(row, farm_id, crop, current, effective_lang)
+
+
+# ── GET /prediction/{farm_id}/environment ─────────────────────────────────────
+
+@router.get("/{farm_id}/environment", response_model=EnvironmentDashboard)
+async def farm_environment(
+    farm_id: str,
+    stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
+    lang:  Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+):
+    farm = await _farm_repo.get_farm(farm_id)
+    crop = farm.get("crop")
+    if not crop:
+        raise HTTPException(status_code=422, detail="No crop set. Use POST /preference/crop first.")
+
+    effective_lang = _effective_lang(farm, lang)
+
+    if stage:
+        row = await _knowledge_svc.get_by_stage_name(crop_name=crop, stage_name=stage)
+        if not row:
+            raise HTTPException(status_code=404, detail=f"No knowledge for stage '{stage}' ({crop}).")
+        env = await _knowledge_svc.get_env_conditions(
+            crop_name=crop, main_stage=row.get("main_stage", ""),
+            sub_stage_name=row.get("sub_stage_name", stage),
+            start_day=row.get("start_day", 0), end_day=row.get("end_day", 0),
+        )
+        if effective_lang != "en":
+            row = await _knowledge_svc.get_translation(row, effective_lang)
+        return _to_env_response(env, row, farm_id, crop, None, effective_lang)
+
+    flat = _resolve_flat_stages(farm)
+    if not flat:
+        raise HTTPException(
+            status_code=422,
+            detail="No stage data. Call GET /stages first, or set stage via POST /preference/stage.",
+        )
+
+    current = _current_sub_stage(flat)
+    if not current:
+        raise HTTPException(status_code=422, detail="Could not determine current sub-stage.")
+
+    row = await _knowledge_svc.get_by_window(
+        crop_name=crop, main_stage=current["main_stage"],
+        sub_stage_name=current["stage_name"],
+        start_day=current["start_day"], end_day=current["end_day"],
+    )
+    env = await _knowledge_svc.get_env_conditions(
+        crop_name=crop, main_stage=current["main_stage"],
+        sub_stage_name=current["stage_name"],
+        start_day=current["start_day"], end_day=current["end_day"],
+    )
+    if effective_lang != "en":
+        row = await _knowledge_svc.get_translation(row, effective_lang)
+    return _to_env_response(env, row, farm_id, crop, current, effective_lang)
 
 
 # ── GET /prediction/supported-crops ──────────────────────────────────────────
@@ -335,3 +572,18 @@ async def farm_disease(
 @router.get("/supported-crops")
 async def supported_crops():
     return {"crops": list_supported_crops(settings.crop_dashboard_path)}
+
+
+# ── GET /prediction/crop-stages/{crop_name} ──────────────────────────────────
+
+@router.get("/crop-stages/{crop_name}")
+async def crop_stage_list(crop_name: str):
+    """Return nested phases and sub-stages for a crop (used for stage-picker dropdowns)."""
+    data = get_crop_stages(crop_name, settings.crop_dashboard_path)
+    if not data:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No stage data found for crop '{crop_name}'. "
+                   f"Check GET /prediction/supported-crops for valid names.",
+        )
+    return data

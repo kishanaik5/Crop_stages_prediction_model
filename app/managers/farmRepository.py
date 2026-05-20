@@ -19,7 +19,8 @@ class FarmRepository:
         async with self.engine.connect() as conn:
             result = await conn.execute(
                 text(
-                    "SELECT uid, user_uid, crop, growth_stage, agromonitoring_id "
+                    "SELECT uid, user_uid, crop, growth_stage, agromonitoring_id, "
+                    "       preferred_language, sowing_date "
                     "FROM farms WHERE uid = :uid AND is_deleted = false"
                 ),
                 {"uid": farm_id},
@@ -31,29 +32,31 @@ class FarmRepository:
 
         return dict(row._mapping)
 
-    async def get_latest_s3_url(self, farm_id: str) -> str | None:
-        """
-        Returns the most recent non-null s3_csv_url stored by the agro-monitoring
-        service for this farm. Used as the data source for prediction.
-        """
-        async with self.engine.connect() as conn:
-            result = await conn.execute(
-                text(
-                    "SELECT s3_csv_url FROM prediction_jobs "
-                    "WHERE farm_id = :farm_id "
-                    "  AND s3_csv_url IS NOT NULL "
-                    "  AND s3_csv_url <> '' "
-                    "ORDER BY created_at DESC "
-                    "LIMIT 1"
-                ),
-                {"farm_id": farm_id},
+    async def update_farm_crop(self, farm_id: str, crop_name: str) -> None:
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text("UPDATE farms SET crop = :crop WHERE uid = :uid"),
+                {"crop": crop_name, "uid": farm_id},
             )
-            row = result.fetchone()
 
-        return row[0] if row else None
+    async def update_farm_sowing_date(self, farm_id: str, sowing_date: str) -> None:
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text("UPDATE farms SET sowing_date = :sd WHERE uid = :uid"),
+                {"sd": sowing_date, "uid": farm_id},
+            )
+
+    async def update_farm_language(self, farm_id: str, language_code: str) -> None:
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text("UPDATE farms SET preferred_language = :lang WHERE uid = :uid"),
+                {"lang": language_code, "uid": farm_id},
+            )
+
+    # ── prediction_jobs ───────────────────────────────────────────────────────
 
     async def create_prediction_job(
-        self, user_uid: str, farm_id: str, s3_csv_url: str
+        self, user_uid: str, farm_id: str, s3_csv_url: str = ""
     ) -> str:
         job_uid = f"prediction_jobs_{uuid4()}"
         async with self.engine.begin() as conn:
@@ -72,28 +75,65 @@ class FarmRepository:
             )
         return job_uid
 
-    async def get_latest_prediction_result(self, farm_id: str) -> dict | None:
-        """
-        Returns the result JSON from the most recent successful/partial
-        prediction job for this farm.  Used by the lightweight stage/pest/disease
-        endpoints so they don't re-run the full pipeline.
-        """
+    async def get_job(self, job_uid: str) -> dict | None:
         async with self.engine.connect() as conn:
-            result = await conn.execute(
+            row = (await conn.execute(
+                text("SELECT uid, status, s3_csv_url, result FROM prediction_jobs WHERE uid = :uid"),
+                {"uid": job_uid},
+            )).fetchone()
+        if not row:
+            return None
+        d = dict(row._mapping)
+        if d.get("result") and not isinstance(d["result"], dict):
+            d["result"] = json.loads(d["result"])
+        return d
+
+    async def get_latest_job(self, farm_id: str) -> dict | None:
+        """Most recent prediction_job for this farm regardless of status."""
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
                 text(
-                    "SELECT result FROM prediction_jobs "
+                    "SELECT uid, status, s3_csv_url FROM prediction_jobs "
+                    "WHERE farm_id = :farm_id ORDER BY created_at DESC LIMIT 1"
+                ),
+                {"farm_id": farm_id},
+            )).fetchone()
+        return dict(row._mapping) if row else None
+
+    async def get_latest_completed_job(self, farm_id: str) -> dict | None:
+        """Most recent successful data-fetch job (has a valid s3_csv_url)."""
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
+                text(
+                    "SELECT uid, status, s3_csv_url FROM prediction_jobs "
                     "WHERE farm_id = :farm_id "
-                    "  AND status IN ('success', 'partial') "
-                    "  AND result IS NOT NULL "
+                    "  AND status = 'success' "
+                    "  AND s3_csv_url IS NOT NULL AND s3_csv_url <> '' "
                     "ORDER BY created_at DESC LIMIT 1"
                 ),
                 {"farm_id": farm_id},
+            )).fetchone()
+        return dict(row._mapping) if row else None
+
+    async def complete_fetch_job(self, job_uid: str, s3_csv_url: str) -> None:
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text(
+                    "UPDATE prediction_jobs "
+                    "SET status = 'success', s3_csv_url = :url, updated_at = now() "
+                    "WHERE uid = :uid"
+                ),
+                {"url": s3_csv_url, "uid": job_uid},
             )
-            row = result.fetchone()
-        if not row:
-            return None
-        val = row[0]
-        return val if isinstance(val, dict) else json.loads(val)
+
+    async def update_job_status(self, job_uid: str, status: str) -> None:
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text(
+                    "UPDATE prediction_jobs SET status = :status, updated_at = now() WHERE uid = :uid"
+                ),
+                {"status": status, "uid": job_uid},
+            )
 
     async def update_prediction_job(
         self, job_uid: str, status: str, result: dict
@@ -111,3 +151,17 @@ class FarmRepository:
                     "result": json.dumps(result),
                 },
             )
+
+    async def get_latest_s3_url(self, farm_id: str) -> str | None:
+        async with self.engine.connect() as conn:
+            result = await conn.execute(
+                text(
+                    "SELECT s3_csv_url FROM prediction_jobs "
+                    "WHERE farm_id = :farm_id "
+                    "  AND s3_csv_url IS NOT NULL AND s3_csv_url <> '' "
+                    "ORDER BY created_at DESC LIMIT 1"
+                ),
+                {"farm_id": farm_id},
+            )
+            row = result.fetchone()
+        return row[0] if row else None

@@ -1,3 +1,6 @@
+import json
+from uuid import uuid4
+
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
@@ -5,7 +8,7 @@ _SELECT = (
     "SELECT uid, crop_name, main_stage, sub_stage_name, start_day, end_day, "
     "       susceptible_pests, pest_risk_factors, pest_management, "
     "       susceptible_diseases, disease_risk_factors, disease_management, "
-    "       data_source "
+    "       env_conditions, data_source "
     "FROM crop_stage_knowledge "
 )
 
@@ -18,7 +21,6 @@ class CropKnowledgeRepository:
     async def get_by_window(
         self, crop_name: str, sub_stage_name: str, start_day: int, end_day: int
     ) -> dict | None:
-        """Exact match on (crop, sub_stage, start_day, end_day)."""
         async with self.engine.connect() as conn:
             row = (await conn.execute(
                 text(_SELECT +
@@ -30,7 +32,6 @@ class CropKnowledgeRepository:
         return dict(row._mapping) if row else None
 
     async def get_by_stage_name(self, crop_name: str, stage_name: str) -> dict | None:
-        """Case-insensitive partial match on sub_stage_name."""
         async with self.engine.connect() as conn:
             row = (await conn.execute(
                 text(_SELECT +
@@ -42,7 +43,6 @@ class CropKnowledgeRepository:
         return dict(row._mapping) if row else None
 
     async def get_all_for_crop(self, crop_name: str) -> list[dict]:
-        """All sub-stages for a crop ordered by start_day."""
         async with self.engine.connect() as conn:
             rows = (await conn.execute(
                 text(_SELECT + "WHERE LOWER(crop_name) = LOWER(:crop) ORDER BY start_day"),
@@ -75,4 +75,65 @@ class CropKnowledgeRepository:
                     "  updated_at           = now()"
                 ),
                 row,
+            )
+
+    # ── env_conditions ────────────────────────────────────────────────────────
+
+    async def get_env_conditions(self, uid: str) -> dict | None:
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
+                text("SELECT env_conditions FROM crop_stage_knowledge WHERE uid = :uid"),
+                {"uid": uid},
+            )).fetchone()
+        if not row or not row[0]:
+            return None
+        val = row[0]
+        return val if isinstance(val, dict) else json.loads(val)
+
+    async def upsert_env_conditions(self, uid: str, data: dict) -> None:
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text(
+                    "UPDATE crop_stage_knowledge "
+                    "SET env_conditions = :data, updated_at = now() "
+                    "WHERE uid = :uid"
+                ),
+                {"data": json.dumps(data), "uid": uid},
+            )
+
+    # ── translations ──────────────────────────────────────────────────────────
+
+    async def get_translation(self, knowledge_uid: str, language_code: str) -> dict | None:
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
+                text(
+                    "SELECT data FROM crop_stage_translations "
+                    "WHERE knowledge_uid = :uid AND language_code = :lang LIMIT 1"
+                ),
+                {"uid": knowledge_uid, "lang": language_code},
+            )).fetchone()
+        if not row or not row[0]:
+            return None
+        val = row[0]
+        return val if isinstance(val, dict) else json.loads(val)
+
+    async def upsert_translation(
+        self, knowledge_uid: str, language_code: str, data: dict
+    ) -> None:
+        t_uid = f"cst_{uuid4()}"
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text(
+                    "INSERT INTO crop_stage_translations "
+                    "  (uid, knowledge_uid, language_code, data, created_at, updated_at) "
+                    "VALUES (:uid, :k_uid, :lang, :data, now(), now()) "
+                    "ON CONFLICT (knowledge_uid, language_code) DO UPDATE SET "
+                    "  data = EXCLUDED.data, updated_at = now()"
+                ),
+                {
+                    "uid": t_uid,
+                    "k_uid": knowledge_uid,
+                    "lang": language_code,
+                    "data": json.dumps(data),
+                },
             )
