@@ -236,7 +236,39 @@ def list_supported_crops(dashboard_path: str) -> list[str]:
         data = _load(dashboard_path)
         return sorted(
             crop for crop, v in data.items()
-            if v["main_stages"]  # only crops with actual sub-stage data
+            if v["main_stages"]
         )
     except FileNotFoundError:
         return []
+
+
+def get_crop_stages(crop_name: str, dashboard_path: str) -> dict | None:
+    """
+    Returns nested phase → sub-stage structure for a crop (used for dropdowns).
+
+    Shape: {crop, phases: [{phase_name, sub_stages: [{name, start_day, end_day}]}]}
+    """
+    try:
+        data = _load(dashboard_path)
+    except FileNotFoundError:
+        return None
+
+    matched = next((k for k in data if k.lower() == crop_name.lower()), None)
+    if not matched or not data[matched]["main_stages"]:
+        return None
+
+    phases = []
+    for ms in data[matched]["main_stages"]:
+        phases.append({
+            "phase_name": ms["name"],
+            "sub_stages": [
+                {
+                    "name":      s["name"],
+                    "start_day": s["start_day"],
+                    "end_day":   s["end_day"],
+                }
+                for s in ms["sub_stages"]
+            ],
+        })
+
+    return {"crop": matched, "phases": phases}
