@@ -302,24 +302,83 @@ async def _run_data_fetch(
             logger.info("[job=%s] sowing_date=%s saved to farms | farm=%s",
                         job_uid, sowing_date_str, farm_id)
 
-        # ── Step 4: save result to prediction_jobs ────────────────────────────
-        logger.info("[job=%s] [4/5] Saving result to prediction_jobs | farm=%s", job_uid, farm_id)
+        # ── Step 4: stage info + crop knowledge ──────────────────────────────
+        farm = await _farm_repo.get_farm(farm_id)
+        crop = farm.get("crop")
+        logger.info("[job=%s] [4/5] Computing stage info | farm=%s crop=%s sowing=%s",
+                    job_uid, farm_id, crop, sowing_date_str)
+
+        stage_name         = None
+        sub_stage_name_val = None
+        stage_number       = 1
+        total_stage_number = 1
+        current_day_at_run = 0
+        stage_start_day    = 0
+        stage_end_day      = 0
+        pest_alert         = None
+        disease_alert      = None
+
+        sowing_date_obj = _parse_date(sowing_date_str or farm.get("sowing_date"))
+        if crop and sowing_date_obj:
+            today_run = datetime.now(timezone.utc).date()
+            current_day_at_run = max(0, (today_run - sowing_date_obj).days)
+            tl = get_stage_timeline(crop, sowing_date_obj, today_run, settings.crop_dashboard_path)
+            if tl:
+                cur = _current_sub_stage(tl["stages"])
+                if cur:
+                    stage_name         = cur["main_stage"]
+                    sub_stage_name_val = cur["stage_name"]
+                    stage_start_day    = cur["start_day"]
+                    stage_end_day      = cur["end_day"]
+
+                    phases_info = get_crop_stages(crop, settings.crop_dashboard_path)
+                    if phases_info:
+                        phase_names        = [p["phase_name"] for p in phases_info["phases"]]
+                        total_stage_number = len(phase_names)
+                        try:
+                            stage_number = phase_names.index(stage_name) + 1
+                        except ValueError:
+                            pass
+
+                    try:
+                        k_row = await _knowledge_svc.get_by_window(
+                            crop_name=crop,
+                            main_stage=stage_name,
+                            sub_stage_name=sub_stage_name_val,
+                            start_day=stage_start_day,
+                            end_day=stage_end_day,
+                        )
+                        if k_row:
+                            pest_alert    = k_row.get("susceptible_pests")
+                            disease_alert = k_row.get("susceptible_diseases")
+                            logger.info("[job=%s] [4/5] Crop knowledge added | stage=%s sub=%s | farm=%s",
+                                        job_uid, stage_name, sub_stage_name_val, farm_id)
+                    except Exception as k_exc:
+                        logger.warning("[job=%s] [4/5] Knowledge lookup failed | reason=%s", job_uid, k_exc)
+
+        # ── Step 5: save result ───────────────────────────────────────────────
+        logger.info("[job=%s] [5/5] Saving result to prediction_jobs | farm=%s", job_uid, farm_id)
         result = {
+            "total_days":        total_days,
+            "current_day":       current_day_at_run,
+            "stage_name":        stage_name,
+            "stage_number":      stage_number,
+            "total_stage_number": total_stage_number,
+            "stage_susceptibility": {
+                "pest_alert":    pest_alert,
+                "disease_alert": disease_alert,
+            },
+            # internal fields kept for pipeline debugging
+            "sowing_date":   sowing_date_str,
             "s3_csv_url":    s3_url,
             "farm_type":     farm_type,
             "stage_windows": stage_windows,
-            "total_days":    total_days,
-            "sowing_date":   sowing_date_str,
         }
         await _farm_repo.save_fetch_result(job_uid, s3_url, result)
-        logger.info("[job=%s] [4/5] Result appended to prediction_jobs.result | farm=%s",
-                    job_uid, farm_id)
-
-        # ── Step 5: done ──────────────────────────────────────────────────────
         logger.info(
-            "[job=%s] [5/5] Pipeline complete | farm=%s | farm_type=%s | "
-            "total_days=%s | sowing=%s | s3=%s",
-            job_uid, farm_id, farm_type, total_days, sowing_date_str, s3_url,
+            "[job=%s] [5/5] Pipeline complete | farm=%s | crop=%s | "
+            "total_days=%s current_day=%s stage=%s | s3=%s",
+            job_uid, farm_id, crop, total_days, current_day_at_run, stage_name, s3_url,
         )
 
     except Exception as exc:
@@ -428,7 +487,7 @@ async def get_job_status(
 
     logger.info("GET /jobs | farm=%s crop=%s job=%s", farm_id, crop, job["uid"])
 
-    # Compute total_days from stage_windows when not pre-stored (old result format)
+    # total_days — new format has it directly; old format derives from stage_windows
     total_days = result.get("total_days", 0)
     if not total_days:
         try:
@@ -439,8 +498,7 @@ async def get_job_status(
         except (KeyError, TypeError, ValueError):
             total_days = 0
 
-    # farms.sowing_date wins (set by VIE after fetch-data, or by user via /preference/stage)
-    # fallback to result.sowing_date for jobs created before VIE saved to farms
+    # current_day — always computed fresh from today so it stays accurate
     raw_sd = farm.get("sowing_date") or result.get("sowing_date")
     sowing_date = _parse_date(raw_sd)
     current_day = max(0, (today - sowing_date).days) if sowing_date else 0
@@ -448,23 +506,22 @@ async def get_job_status(
     logger.info("GET /jobs | sowing_date=%s current_day=%s total_days=%s | farm=%s",
                 sowing_date, current_day, total_days, farm_id)
 
-    # Stage info from crop knowledge CSV (fast — no VIE)
-    stage_name         = None
-    stage_number       = 1
-    total_stage_number = 1
+    # stage info — read from stored result (new format) or compute live (old format)
+    stage_name         = result.get("stage_name")
+    stage_number       = result.get("stage_number", 1)
+    total_stage_number = result.get("total_stage_number", 1)
+    stored_suscept     = result.get("stage_susceptibility") or {}
+    pest_alert         = stored_suscept.get("pest_alert")
+    disease_alert      = stored_suscept.get("disease_alert")
     knowledge_row      = None
 
-    if crop and sowing_date:
+    if not stage_name and crop and sowing_date:
+        # old result format — compute stage dynamically
         tl = get_stage_timeline(crop, sowing_date, today, settings.crop_dashboard_path)
         if tl:
             current = _current_sub_stage(tl["stages"])
             if current:
                 stage_name = current["main_stage"]
-
-                logger.info("GET /jobs | stage=%s sub_stage=%s day=%s-%s | farm=%s",
-                            current["main_stage"], current["stage_name"],
-                            current["start_day"], current["end_day"], farm_id)
-
                 phases_info = get_crop_stages(crop, settings.crop_dashboard_path)
                 if phases_info:
                     phase_names        = [p["phase_name"] for p in phases_info["phases"]]
@@ -473,7 +530,6 @@ async def get_job_status(
                         stage_number = phase_names.index(stage_name) + 1
                     except ValueError:
                         stage_number = 1
-
                 knowledge_row = await _knowledge_svc.get_by_window(
                     crop_name=crop,
                     main_stage=current["main_stage"],
@@ -481,18 +537,30 @@ async def get_job_status(
                     start_day=current["start_day"],
                     end_day=current["end_day"],
                 )
-    else:
-        logger.warning("GET /jobs | crop=%s sowing_date=%s — cannot compute stage | farm=%s",
-                       crop, sowing_date, farm_id)
+                pest_alert    = knowledge_row.get("susceptible_pests")    if knowledge_row else None
+                disease_alert = knowledge_row.get("susceptible_diseases") if knowledge_row else None
 
-    # Susceptibility — translate if needed
-    pest_alert    = knowledge_row.get("susceptible_pests")    if knowledge_row else None
-    disease_alert = knowledge_row.get("susceptible_diseases") if knowledge_row else None
+    logger.info("GET /jobs | stage=%s stage_number=%s/%s | farm=%s",
+                stage_name, stage_number, total_stage_number, farm_id)
 
-    if knowledge_row and effective_lang != "en":
-        translated    = await _knowledge_svc.get_translation(knowledge_row, effective_lang)
-        pest_alert    = translated.get("pest_data_local")    or pest_alert
-        disease_alert = translated.get("disease_data_local") or disease_alert
+    # translation — re-fetch knowledge row if lang != en (needs uid for cache lookup)
+    if effective_lang != "en" and crop and sowing_date:
+        if not knowledge_row:
+            tl = get_stage_timeline(crop, sowing_date, today, settings.crop_dashboard_path)
+            if tl:
+                cur = _current_sub_stage(tl["stages"])
+                if cur:
+                    knowledge_row = await _knowledge_svc.get_by_window(
+                        crop_name=crop,
+                        main_stage=cur["main_stage"],
+                        sub_stage_name=cur["stage_name"],
+                        start_day=cur["start_day"],
+                        end_day=cur["end_day"],
+                    )
+        if knowledge_row:
+            translated    = await _knowledge_svc.get_translation(knowledge_row, effective_lang)
+            pest_alert    = translated.get("pest_data_local")    or pest_alert
+            disease_alert = translated.get("disease_data_local") or disease_alert
 
     return {
         "uid":               job["uid"],
