@@ -425,25 +425,43 @@ async def fetch_data(payload: PredictionRequest, background_tasks: BackgroundTas
 
 @router.get("/jobs")
 async def get_job_status(
+    background_tasks: BackgroundTasks,
     user_id: str = Query(..., description="User ID"),
     farm_id: str = Query(..., description="Farm ID"),
     lang:    str = Query(..., description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
     """
     Poll the latest fetch-data job for a farm.
-    - processing → job is still running
-    - failed     → retry with POST /fetch-data
-    - success    → full stage + susceptibility snapshot
+    - No job found  → auto-triggers fetch-data pipeline and returns processing
+    - processing    → job is still running
+    - failed        → retry with POST /fetch-data
+    - success       → full stage + susceptibility snapshot
     """
     farm = await _farm_repo.get_farm(farm_id)
     effective_lang = _effective_lang(farm, lang)
 
     job = await _farm_repo.get_latest_job_with_result(farm_id)
     if not job:
-        raise HTTPException(
-            status_code=404,
-            detail="No job found for this farm. Call POST /prediction/fetch-data first.",
+        polygon_id = farm.get("agromonitoring_id")
+        if not polygon_id:
+            raise HTTPException(
+                status_code=422,
+                detail="No prediction data found and farm has no AgroMonitoring polygon — cannot auto-start fetch.",
+            )
+        user_uid = farm["user_uid"]
+        if lang:
+            await _farm_repo.update_farm_language(farm_id, lang)
+        job_uid = await _farm_repo.create_prediction_job(user_uid, farm_id)
+        background_tasks.add_task(
+            _run_data_fetch, job_uid, user_uid, farm_id, polygon_id, 3
         )
+        logger.info("GET /jobs | no job found — auto-started fetch | farm=%s job=%s", farm_id, job_uid)
+        return {
+            "uid":     job_uid,
+            "farm_id": farm_id,
+            "status":  "processing",
+            "message": "No existing data found. Fetch started automatically — poll this endpoint again in a few minutes.",
+        }
 
     status = job["status"]
 
