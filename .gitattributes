@@ -1,0 +1,4 @@
+Jenkinsfile-prod         merge=ours
+kissan-harvest-prod.json merge=ours
+Jenkinsfile-dev          merge=ours
+kissan-harvest-dev.json  merge=ours
