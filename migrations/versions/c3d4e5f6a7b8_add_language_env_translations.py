@@ -15,9 +15,9 @@ depends_on = None
 
 
 def upgrade() -> None:
-    # Use raw SQL with IF NOT EXISTS to be idempotent
     op.execute("ALTER TABLE farms ADD COLUMN IF NOT EXISTS preferred_language VARCHAR(10)")
-    op.execute("ALTER TABLE farms ADD COLUMN IF NOT EXISTS sowing_date DATE")
+    # VARCHAR(50) so old system timestamps like '2026-02-16T09:08:35.609Z' don't break
+    op.execute("ALTER TABLE farms ADD COLUMN IF NOT EXISTS sowing_date VARCHAR(50)")
 
     op.execute(
         "ALTER TABLE crop_stage_knowledge ADD COLUMN IF NOT EXISTS env_conditions TEXT"
@@ -25,12 +25,16 @@ def upgrade() -> None:
 
     op.execute("""
         CREATE TABLE IF NOT EXISTS crop_stage_translations (
-            uid              VARCHAR PRIMARY KEY,
-            knowledge_uid    VARCHAR NOT NULL,
-            language_code    VARCHAR(10) NOT NULL,
-            data             TEXT NOT NULL,
-            created_at       TIMESTAMP,
-            updated_at       TIMESTAMP
+            uid                VARCHAR PRIMARY KEY,
+            knowledge_uid      VARCHAR NOT NULL,
+            language_code      VARCHAR(10) NOT NULL,
+            crop_name_local    TEXT,
+            phase_name_local   TEXT,
+            stage_name_local   TEXT,
+            pest_data_local    TEXT,
+            disease_data_local TEXT,
+            env_data_local     TEXT,
+            created_at         TIMESTAMP
         )
     """)
     op.execute("""

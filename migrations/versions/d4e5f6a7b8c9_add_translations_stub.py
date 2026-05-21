@@ -17,16 +17,19 @@ depends_on = None
 
 
 def upgrade() -> None:
-    # Already applied to DB directly. All statements use IF NOT EXISTS so safe to re-run.
     op.execute("ALTER TABLE farms ADD COLUMN IF NOT EXISTS preferred_language VARCHAR(10)")
     op.execute("""
         CREATE TABLE IF NOT EXISTS crop_stage_translations (
-            uid           VARCHAR PRIMARY KEY,
-            knowledge_uid VARCHAR NOT NULL,
-            language_code VARCHAR(10) NOT NULL,
-            data          TEXT NOT NULL,
-            created_at    TIMESTAMP,
-            updated_at    TIMESTAMP
+            uid                VARCHAR PRIMARY KEY,
+            knowledge_uid      VARCHAR NOT NULL,
+            language_code      VARCHAR(10) NOT NULL,
+            crop_name_local    TEXT,
+            phase_name_local   TEXT,
+            stage_name_local   TEXT,
+            pest_data_local    TEXT,
+            disease_data_local TEXT,
+            env_data_local     TEXT,
+            created_at         TIMESTAMP
         )
     """)
     op.execute("""
