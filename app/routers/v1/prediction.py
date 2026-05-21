@@ -118,11 +118,22 @@ def _phase_groups(flat: list[dict]) -> list[PhaseGroup]:
     ]
 
 
-def _current_sub_stage(flat: list[dict]) -> dict | None:
-    return (
-        next((s for s in flat if s["is_current"]), None)
-        or next((s for s in flat if s["flag"] == 0), None)
-    )
+def _current_sub_stage(flat: list[dict], growth_stage_hint: str | None = None) -> dict | None:
+    # Prefer the stage today falls inside
+    cur = next((s for s in flat if s["is_current"]), None)
+    if cur:
+        return cur
+    # If farm.growth_stage is set (e.g. "sowing"), try to match it to a sub-stage
+    if growth_stage_hint:
+        hint = growth_stage_hint.lower().replace("_", " ").replace("-", " ")
+        matched = next(
+            (s for s in flat if hint in s["stage_name"].lower() or hint in s["main_stage"].lower()),
+            None,
+        )
+        if matched:
+            return matched
+    # Fallback: first uncompleted stage (flag == 0)
+    return next((s for s in flat if s["flag"] == 0), None)
 
 
 def _to_pest_response(
@@ -203,18 +214,17 @@ def _to_env_response(
 
 def _resolve_flat_stages(farm: dict) -> list[dict] | None:
     """
-    Build flat sub-stage list from farm.crop + farm.sowing_date without re-running VIE.
-    Returns None if crop or sowing_date not set.
+    Build flat sub-stage list from farm.crop + farm.sowing_date (or growth_stage fallback).
+    Returns None if crop is not set or has no data in the dashboard.
+    Works even when sowing_date is in the future — stages are still returned,
+    just none will have is_current=True (caller uses growth_stage hint).
     """
     crop = farm.get("crop")
     if not crop:
         return None
 
-    raw_sd = farm.get("sowing_date")
-    if not raw_sd:
-        return None
-
-    sowing_date = _parse_date(raw_sd)
+    sowing_date = _parse_date(farm.get("sowing_date"))
+    # sowing_date may be None — get_stage_timeline handles that (returns structure without dates)
     tl = get_stage_timeline(
         crop_name=crop,
         sowing_date=sowing_date,
@@ -320,12 +330,13 @@ async def _run_data_fetch(
         disease_alert      = None
 
         sowing_date_obj = _parse_date(sowing_date_str or farm.get("sowing_date"))
-        if crop and sowing_date_obj:
+        growth_stage_hint = farm.get("growth_stage")
+        if crop:
             today_run = datetime.now(timezone.utc).date()
-            current_day_at_run = max(0, (today_run - sowing_date_obj).days)
+            current_day_at_run = max(0, (today_run - sowing_date_obj).days) if sowing_date_obj else 0
             tl = get_stage_timeline(crop, sowing_date_obj, today_run, settings.crop_dashboard_path)
             if tl:
-                cur = _current_sub_stage(tl["stages"])
+                cur = _current_sub_stage(tl["stages"], growth_stage_hint=growth_stage_hint)
                 if cur:
                     stage_name         = cur["main_stage"]
                     sub_stage_name_val = cur["stage_name"]
@@ -357,29 +368,6 @@ async def _run_data_fetch(
                                         job_uid, stage_name, sub_stage_name_val, farm_id)
                     except Exception as k_exc:
                         logger.warning("[job=%s] [4/5] Knowledge lookup failed | reason=%s", job_uid, k_exc)
-
-        elif crop and not sowing_date_obj:
-            # VIE couldn't detect sowing date — still warm the knowledge cache for this crop
-            logger.info("[job=%s] [4/5] No sowing_date from VIE — triggering bulk knowledge generation | crop=%s",
-                        job_uid, crop)
-            try:
-                stages_info = get_crop_stages(crop, settings.crop_dashboard_path)
-                if stages_info:
-                    first_phase = stages_info["phases"][0]
-                    first_sub   = first_phase["sub_stages"][0]
-                    await _knowledge_svc.get_by_window(
-                        crop_name=crop,
-                        main_stage=first_phase["phase_name"],
-                        sub_stage_name=first_sub["name"],
-                        start_day=first_sub["start_day"],
-                        end_day=first_sub["end_day"],
-                        language_code=preferred_lang,
-                    )
-                    logger.info("[job=%s] [4/5] Bulk knowledge generated for crop=%s | farm=%s",
-                                job_uid, crop, farm_id)
-            except Exception as k_exc:
-                logger.warning("[job=%s] [4/5] Bulk knowledge trigger failed | crop=%s | reason=%s",
-                               job_uid, crop, k_exc)
 
         # ── Step 5: save result ───────────────────────────────────────────────
         logger.info("[job=%s] [5/5] Saving result to prediction_jobs | farm=%s", job_uid, farm_id)
@@ -779,27 +767,12 @@ async def farm_pest(
 
     flat = _resolve_flat_stages(farm)
     if not flat:
-        # Farm sowing_date not set — try from latest job result
-        job = await _farm_repo.get_latest_job_with_result(farm_id)
-        if job and isinstance(job.get("result"), dict):
-            alt_sd = _parse_date(job["result"].get("sowing_date"))
-            if alt_sd and crop:
-                tl = get_stage_timeline(crop, alt_sd, datetime.now(timezone.utc).date(),
-                                        settings.crop_dashboard_path)
-                flat = tl["stages"] if tl else None
-                if flat:
-                    await _farm_repo.update_farm_sowing_date(farm_id, alt_sd.isoformat())
-    if not flat:
         raise HTTPException(
-            status_code=422,
-            detail=(
-                "Sowing date unknown — cannot determine current stage. "
-                "Set it via POST /prediction/preference/stage, "
-                "or query a specific stage using ?stage=<name>."
-            ),
+            status_code=404,
+            detail=f"No stage data found for crop '{crop}'. Check GET /prediction/supported-crops.",
         )
 
-    current = _current_sub_stage(flat)
+    current = _current_sub_stage(flat, growth_stage_hint=farm.get("growth_stage"))
     if not current:
         raise HTTPException(status_code=422, detail="Could not determine current sub-stage.")
 
@@ -839,26 +812,12 @@ async def farm_disease(
 
     flat = _resolve_flat_stages(farm)
     if not flat:
-        job = await _farm_repo.get_latest_job_with_result(farm_id)
-        if job and isinstance(job.get("result"), dict):
-            alt_sd = _parse_date(job["result"].get("sowing_date"))
-            if alt_sd and crop:
-                tl = get_stage_timeline(crop, alt_sd, datetime.now(timezone.utc).date(),
-                                        settings.crop_dashboard_path)
-                flat = tl["stages"] if tl else None
-                if flat:
-                    await _farm_repo.update_farm_sowing_date(farm_id, alt_sd.isoformat())
-    if not flat:
         raise HTTPException(
-            status_code=422,
-            detail=(
-                "Sowing date unknown — cannot determine current stage. "
-                "Set it via POST /prediction/preference/stage, "
-                "or query a specific stage using ?stage=<name>."
-            ),
+            status_code=404,
+            detail=f"No stage data found for crop '{crop}'. Check GET /prediction/supported-crops.",
         )
 
-    current = _current_sub_stage(flat)
+    current = _current_sub_stage(flat, growth_stage_hint=farm.get("growth_stage"))
     if not current:
         raise HTTPException(status_code=422, detail="Could not determine current sub-stage.")
 
@@ -903,26 +862,12 @@ async def farm_environment(
 
     flat = _resolve_flat_stages(farm)
     if not flat:
-        job = await _farm_repo.get_latest_job_with_result(farm_id)
-        if job and isinstance(job.get("result"), dict):
-            alt_sd = _parse_date(job["result"].get("sowing_date"))
-            if alt_sd and crop:
-                tl = get_stage_timeline(crop, alt_sd, datetime.now(timezone.utc).date(),
-                                        settings.crop_dashboard_path)
-                flat = tl["stages"] if tl else None
-                if flat:
-                    await _farm_repo.update_farm_sowing_date(farm_id, alt_sd.isoformat())
-    if not flat:
         raise HTTPException(
-            status_code=422,
-            detail=(
-                "Sowing date unknown — cannot determine current stage. "
-                "Set it via POST /prediction/preference/stage, "
-                "or query a specific stage using ?stage=<name>."
-            ),
+            status_code=404,
+            detail=f"No stage data found for crop '{crop}'. Check GET /prediction/supported-crops.",
         )
 
-    current = _current_sub_stage(flat)
+    current = _current_sub_stage(flat, growth_stage_hint=farm.get("growth_stage"))
     if not current:
         raise HTTPException(status_code=422, detail="Could not determine current sub-stage.")
 
