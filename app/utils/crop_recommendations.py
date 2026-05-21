@@ -4,6 +4,74 @@ from datetime import date, timedelta
 from functools import lru_cache
 
 
+# ── crop name aliases ─────────────────────────────────────────────────────────
+# Maps app-side crop identifiers (lowercase) → canonical CSV crop names.
+# Handles formats like "bajra_(pearl_millet)" or simple local names.
+_CROP_ALIASES: dict[str, str] = {
+    # Pearl Millet / Bajra
+    "bajra":                   "Pearl Millet",
+    "bajra_(pearl_millet)":    "Pearl Millet",
+    "pearl millet":            "Pearl Millet",
+    # Sorghum / Jowar
+    "jowar":                   "Sorghum",
+    "jowar_(sorghum)":         "Sorghum",
+    # Maize
+    "maize_(corn)":            "Maize",
+    "corn":                    "Maize",
+    # Groundnut
+    "groundnut_(peanut)":      "Groundnut",
+    "peanut":                  "Groundnut",
+    # Rice / Paddy
+    "paddy":                   "Rice",
+    "rice_(paddy)":            "Rice",
+    # Ragi / Finger millet
+    "ragi":                    "Ragi",
+    "finger millet":           "Ragi",
+    "ragi_(finger_millet)":    "Ragi",
+    # Tur Dhal / Pigeon pea
+    "tur":                     "Tur Dhal",
+    "tur_dhal":                "Tur Dhal",
+    "pigeon pea":              "Tur Dhal",
+    "red gram":                "Tur Dhal",
+    # Others
+    "chilli_(red_pepper)":     "Chilli",
+    "chili":                   "Chilli",
+    "red pepper":              "Chilli",
+    "orange":                  "Oranges",
+    "citrus":                  "Oranges",
+    "betel nut":               "Arecanut",
+    "areca nut":               "Arecanut",
+    "arecanut_(betel_nut)":    "Arecanut",
+    "black pepper":            "Pepper",
+    "pepper_(black_pepper)":   "Pepper",
+    "sunflower_(helianthus)":  "Sunflower",
+    "soybean_(soya)":          "Soybean",
+    "soya":                    "Soybean",
+    "sugarcane_(ganna)":       "Sugarcane",
+    "ganna":                   "Sugarcane",
+}
+
+
+def _resolve_crop_key(name: str, data: dict) -> str | None:
+    """Return the exact key from `data` that matches `name`, using aliases + partial match."""
+    lo = name.strip().lower()
+    # 1. Direct case-insensitive match
+    direct = next((k for k in data if k.lower() == lo), None)
+    if direct:
+        return direct
+    # 2. Alias lookup
+    canonical = _CROP_ALIASES.get(lo)
+    if canonical:
+        matched = next((k for k in data if k.lower() == canonical.lower()), None)
+        if matched:
+            return matched
+    # 3. Partial match — CSV key is a substring of the provided name or vice versa
+    for k in data:
+        if k.lower() in lo or lo in k.lower():
+            return k
+    return None
+
+
 # ── helpers ──────────────────────────────────────────────────────────────────
 
 def _norm(text: str) -> str:
@@ -178,7 +246,7 @@ def get_stage_timeline(
     except FileNotFoundError:
         return None
 
-    matched = next((k for k in data if k.lower() == crop_name.lower()), None)
+    matched = _resolve_crop_key(crop_name, data)
     if not matched or not data[matched]["main_stages"]:
         return None
 
@@ -253,7 +321,7 @@ def get_crop_stages(crop_name: str, dashboard_path: str) -> dict | None:
     except FileNotFoundError:
         return None
 
-    matched = next((k for k in data if k.lower() == crop_name.lower()), None)
+    matched = _resolve_crop_key(crop_name, data)
     if not matched or not data[matched]["main_stages"]:
         return None
 
