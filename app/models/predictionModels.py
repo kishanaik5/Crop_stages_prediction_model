@@ -22,9 +22,10 @@ class CropPreferenceRequest(BaseModel):
 
 
 class StagePreferenceRequest(BaseModel):
+    user_id: str
     farm_id: str
-    sub_stage_name: str
-    day_in_stage: int   # which day the farmer is currently on within that sub-stage
+    knowledge_uid: str  # uid from crop_stage_knowledge (e.g. csk_...)
+    day_in_stage: int   # which day within that sub-stage the farmer is currently on
 
 
 class LanguagePreferenceRequest(BaseModel):

@@ -3,6 +3,7 @@ Calls Gemini to generate or translate crop-stage knowledge.
 Output shapes match the crop_stage_knowledge table column format.
 """
 
+import asyncio
 import json
 import logging
 
@@ -16,43 +17,14 @@ _API_URL = (
 )
 
 _SYSTEM = (
-    "You are an expert agronomist specialising in Indian crop production. "
+    "You are an experienced agronomist advising small and marginal Indian farmers. "
+    "Write every response in simple, everyday language that any farmer can easily understand — "
+    "avoid scientific jargon, Latin pest names, and complex chemical terms. "
+    "Use the common local names for pests and diseases. "
+    "Keep advice practical, short, and actionable. "
+    "End each piece of advice with a clear, complete sentence. "
     "Return ONLY a valid JSON object — no prose, no markdown fences."
 )
-
-# ── bulk crop knowledge (all stages in one call) ──────────────────────────────
-
-_BULK_PROMPT = """\
-Crop: {crop_name}
-
-You are an expert agronomist specialising in Indian crop production.
-For each growth stage listed below, provide pest and disease knowledge
-specific to {crop_name} in Indian agricultural conditions.
-
-Return a JSON object with a single key "stages" — an array where EACH element
-matches one stage below IN THE SAME ORDER, with exactly these fields:
-
-{{
-  "stages": [
-    {{
-      "main_stage":           "<phase name — exactly as given below>",
-      "sub_stage_name":       "<sub-stage name — exactly as given below>",
-      "start_day":            <integer>,
-      "end_day":              <integer>,
-      "susceptible_pests":    "<comma-separated list of major pests>",
-      "pest_risk_factors":    "<comma-separated agronomic and climatic risk conditions>",
-      "pest_management":      "Cultural: <practices>. Biological: <practices>. Chemical: <practices>.",
-      "susceptible_diseases": "<comma-separated list of major diseases>",
-      "disease_risk_factors": "<comma-separated conditions that promote disease>",
-      "disease_management":   "Cultural: <practices>. Biological: <practices>. Chemical: <practices>."
-    }},
-    ...
-  ]
-}}
-
-Stages to fill (do NOT change main_stage, sub_stage_name, start_day, end_day values):
-{stages_list}
-"""
 
 _STAGE_FALLBACK_KEYS = (
     "susceptible_pests", "pest_risk_factors", "pest_management",
@@ -66,18 +38,22 @@ Crop      : {crop_name}
 Phase     : {main_stage}
 Sub-stage : {sub_stage_name}  (day {start_day}–{end_day} after sowing)
 
+Write advice that a farmer with no formal education can read and act on immediately.
+Use simple words and the common names farmers use in India for pests and diseases.
+Do not use Latin names or chemical compound names — say "neem spray" not "azadirachtin".
+
 Return JSON with exactly these six string keys:
 
 {{
-  "susceptible_pests":    "<comma-separated list of major pests at this sub-stage>",
-  "pest_risk_factors":    "<comma-separated agronomic and climatic conditions that increase pest risk>",
-  "pest_management":      "Cultural: <practices>. Biological: <practices>. Chemical: <practices>.",
-  "susceptible_diseases": "<comma-separated list of major diseases at this sub-stage>",
-  "disease_risk_factors": "<comma-separated conditions that promote disease>",
-  "disease_management":   "Cultural: <practices>. Biological: <practices>. Chemical: <practices>."
+  "susceptible_pests":    "<comma-separated common pest names a farmer would recognise at this stage>",
+  "pest_risk_factors":    "<simple field or weather conditions that bring these pests, e.g. 'waterlogged soil', 'hot dry days'>",
+  "pest_management":      "Field care: <simple cultural steps>. Natural control: <neem, predator insects, etc.>. Spray if needed: <generic spray advice in plain words>.",
+  "susceptible_diseases": "<comma-separated common disease names a farmer would recognise at this stage>",
+  "disease_risk_factors": "<simple conditions that spread disease, e.g. 'too much moisture', 'dense sowing'>",
+  "disease_management":   "Field care: <simple steps to reduce disease>. Natural control: <bio-based methods>. Spray if needed: <plain-language spray advice>."
 }}
 
-Be specific to {crop_name} at this exact sub-stage. Use Indian crop-protection context.\
+Be specific to {crop_name} during this sub-stage in Indian farming conditions.\
 """
 
 _FALLBACK = {
@@ -131,16 +107,24 @@ _LANGUAGE_NAMES = {
 }
 
 _TRANSLATE_PROMPT = """\
-Translate the following Indian crop advisory content into {language_name} ({language_code}).
-Keep technical terms accurate. Return ONLY a JSON object with these keys:
+Translate the following Indian crop advisory into {language_name} ({language_code}).
+
+Translation rules:
+- Use simple, everyday words that a farmer in a village can easily understand.
+- Use the common local names for pests, diseases, and crops that farmers already know.
+- Keep advice short and actionable — one clear sentence per tip.
+- Do not use scientific or Latin names. Do not use complex chemical terms.
+- End each field with a complete, well-formed sentence.
+
+Return ONLY a JSON object with these keys:
 
 {{
-  "crop_name_local":    "<crop name in {language_name}>",
-  "phase_name_local":  "<phase/main-stage name in {language_name}>",
-  "stage_name_local":  "<sub-stage name in {language_name}>",
-  "pest_data_local":   "<full pest susceptibility and management in {language_name}>",
-  "disease_data_local":"<full disease susceptibility and management in {language_name}>",
-  "env_data_local":    "<environmental conditions summary in {language_name}>"
+  "crop_name_local":    "<crop name as commonly called in {language_name}>",
+  "phase_name_local":  "<growth phase name in simple {language_name}>",
+  "stage_name_local":  "<sub-stage name in simple {language_name}>",
+  "pest_data_local":   "<full pest info — names, warning signs, and what to do — in plain {language_name}>",
+  "disease_data_local":"<full disease info — names, warning signs, and what to do — in plain {language_name}>",
+  "env_data_local":    "<water, temperature and soil tips in plain {language_name}>"
 }}
 
 --- Source content ---
@@ -161,19 +145,26 @@ _TRANSLATE_FALLBACK = {
 
 _BULK_TRANSLATE_PROMPT = """\
 Translate all the following crop advisory stages into {language_name} ({language_code}).
-Keep technical agricultural terms accurate. Preserve the knowledge_uid exactly.
+
+Translation rules (apply to every stage):
+- Use simple, everyday words that a farmer in a village can easily understand.
+- Use the common local names for pests, diseases, and crops that farmers already know.
+- Keep advice short and actionable — one clear sentence per tip.
+- Do not use scientific or Latin names. Do not use complex chemical terms.
+- End each field with a complete, well-formed sentence.
+- Copy the knowledge_uid exactly as given — do not change it.
 
 Return ONLY a JSON object:
 {{
   "stages": [
     {{
       "knowledge_uid":    "<exact uid from input — do not change>",
-      "crop_name_local":    "<crop name in {language_name}>",
-      "phase_name_local":   "<phase name in {language_name}>",
-      "stage_name_local":   "<sub-stage name in {language_name}>",
-      "pest_data_local":    "<full pest info (susceptibility + management) in {language_name}>",
-      "disease_data_local": "<full disease info (susceptibility + management) in {language_name}>",
-      "env_data_local":     "<environmental conditions summary in {language_name}, or null>"
+      "crop_name_local":    "<crop name as commonly called in {language_name}>",
+      "phase_name_local":   "<growth phase name in simple {language_name}>",
+      "stage_name_local":   "<sub-stage name in simple {language_name}>",
+      "pest_data_local":    "<pest names, warning signs, and what to do — in plain {language_name}>",
+      "disease_data_local": "<disease names, warning signs, and what to do — in plain {language_name}>",
+      "env_data_local":     "<water, temperature and soil tips in plain {language_name}, or null if not available>"
     }},
     ...
   ]
@@ -256,74 +247,49 @@ async def generate_env_conditions(
     return await _call_gemini(prompt, _ENV_FALLBACK, api_key, model)
 
 
-async def generate_all_crop_knowledge(
+async def generate_crop_knowledge_per_stage(
     *, crop_name: str, stages: list[dict], api_key: str, model: str,
 ) -> list[dict]:
     """
-    Single Gemini call → pest/disease data for ALL sub-stages of a crop.
+    Parallel Gemini calls — two per sub-stage (pest/disease + env_conditions) — fired concurrently.
 
-    `stages` is a list of dicts with keys: main_stage, sub_stage_name, start_day, end_day
-    Returns a list in the same order, each dict augmented with the six knowledge fields.
-    Falls back to per-stage empty dicts on parse failure.
+    Each individual call returns a small JSON (~150-200 tokens) so no truncation occurs.
+    All calls across all stages fire at once via asyncio.gather.
+
+    `stages` must have keys: main_stage, sub_stage_name, start_day, end_day
+    Returns a list in the same order, each dict augmented with the six knowledge fields
+    plus an `env_conditions` dict.
     """
-    stages_list = "\n".join(
-        f"- main_stage: \"{s['main_stage']}\", sub_stage_name: \"{s['sub_stage_name']}\","
-        f" start_day: {s['start_day']}, end_day: {s['end_day']}"
-        for s in stages
-    )
-    prompt = _BULK_PROMPT.format(crop_name=crop_name, stages_list=stages_list)
-
     if not api_key:
-        logger.warning("GEMINI_API_KEY not set — skipping bulk LLM call for %s", crop_name)
-        return [
-            {**s, **{k: None for k in _STAGE_FALLBACK_KEYS}} for s in stages
-        ]
+        logger.warning("GEMINI_API_KEY not set — skipping per-stage LLM calls for %s", crop_name)
+        return [{**s, **{k: None for k in _STAGE_FALLBACK_KEYS}, "env_conditions": None} for s in stages]
 
-    payload = {
-        "system_instruction": {"parts": [{"text": _SYSTEM}]},
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "maxOutputTokens": 8192,
-            "temperature": 0.2,
-            "responseMimeType": "application/json",
-        },
-    }
+    async def _fetch_one(stage: dict) -> dict:
+        knowledge, env = await asyncio.gather(
+            generate_stage_knowledge(
+                crop_name=crop_name,
+                main_stage=stage["main_stage"],
+                sub_stage_name=stage["sub_stage_name"],
+                start_day=stage["start_day"],
+                end_day=stage["end_day"],
+                api_key=api_key,
+                model=model,
+            ),
+            generate_env_conditions(
+                crop_name=crop_name,
+                main_stage=stage["main_stage"],
+                sub_stage_name=stage["sub_stage_name"],
+                start_day=stage["start_day"],
+                end_day=stage["end_day"],
+                api_key=api_key,
+                model=model,
+            ),
+        )
+        return {**stage, **knowledge, "env_conditions": env}
 
-    try:
-        async with httpx.AsyncClient(timeout=120) as client:
-            resp = await client.post(
-                _API_URL.format(model=model, api_key=api_key),
-                json=payload,
-                headers={"content-type": "application/json"},
-            )
-            resp.raise_for_status()
-    except (httpx.HTTPStatusError, httpx.RequestError) as e:
-        logger.error("Gemini bulk call failed for %s: %s", crop_name, e)
-        return [{**s, **{k: None for k in _STAGE_FALLBACK_KEYS}} for s in stages]
-
-    try:
-        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
-        returned_stages = json.loads(raw).get("stages", [])
-    except (KeyError, IndexError, json.JSONDecodeError) as e:
-        logger.error("Failed to parse Gemini bulk response for %s: %s", crop_name, e)
-        return [{**s, **{k: None for k in _STAGE_FALLBACK_KEYS}} for s in stages]
-
-    # Merge returned data back onto original stage dicts (by position)
-    result = []
-    for i, orig in enumerate(stages):
-        merged = {**orig, **{k: None for k in _STAGE_FALLBACK_KEYS}}
-        if i < len(returned_stages):
-            ret = returned_stages[i]
-            for k in _STAGE_FALLBACK_KEYS:
-                merged[k] = ret.get(k) or None
-        result.append(merged)
-
-    logger.info("generate_all_crop_knowledge | crop=%s | %d stages returned", crop_name, len(returned_stages))
-    return result
+    results = await asyncio.gather(*(_fetch_one(s) for s in stages))
+    logger.info("generate_crop_knowledge_per_stage | crop=%s | %d stages completed (pest+env)", crop_name, len(results))
+    return list(results)
 
 
 async def generate_all_translations(

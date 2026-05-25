@@ -615,7 +615,10 @@ async def get_job_status(
 # ── GET /prediction/{farm_id}/stages ─────────────────────────────────────────
 
 @router.get("/{farm_id}/stages", response_model=StagesResponse)
-async def farm_stages(farm_id: str):
+async def farm_stages(
+    farm_id: str,
+    lang: str = Query(default="en", description="Language code, e.g. en, hi, kn"),
+):
     """
     Run VegetationIntelligenceEngine on the farm's satellite CSV and return
     the full sub-stage timeline grouped by phase.
@@ -684,50 +687,57 @@ async def set_crop_preference(payload: CropPreferenceRequest):
     return {"status": "ok", "farm_id": payload.farm_id, "crop": payload.crop_name}
 
 
+# ── GET /prediction/preference/stage ─────────────────────────────────────────
+
+@router.get("/preference/stage")
+async def get_stage_options(
+    crop_name:      Optional[str] = Query(default=None),
+    stage_name:     Optional[str] = Query(default=None),
+    sub_stage_name: Optional[str] = Query(default=None),
+    lang:           str = Query(default="en", description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+):
+    """
+    Returns stage entries for the stage-picker dropdown.
+    All filters are optional — omit to get everything.
+    """
+    return await _knowledge_svc.get_stage_dropdown(
+        crop_name=crop_name,
+        stage_name=stage_name,
+        sub_stage_name=sub_stage_name,
+        lang=lang,
+    )
+
+
 # ── POST /prediction/preference/stage ────────────────────────────────────────
 
 @router.post("/preference/stage")
 async def set_stage_preference(payload: StagePreferenceRequest):
     """
-    Manually set the current growth stage.
-    Computes sowing_date = today - (sub_stage.start_day + day_in_stage).
+    Manually set the current growth stage using a knowledge_uid from GET /preference/stage.
+    Computes sowing_date = today - (start_day + day_in_stage) and saves to the farm.
     """
-    farm = await _farm_repo.get_farm(payload.farm_id)
-    crop = farm.get("crop")
-    if not crop:
-        raise HTTPException(
-            status_code=422,
-            detail="Set a crop first via POST /preference/crop.",
-        )
+    await _farm_repo.get_farm(payload.farm_id)  # 404 guard
 
-    stages_info = get_crop_stages(crop, settings.crop_dashboard_path)
-    if not stages_info:
-        raise HTTPException(status_code=404, detail=f"No stage data for crop '{crop}'.")
-
-    matched_sub = None
-    for phase in stages_info["phases"]:
-        for sub in phase["sub_stages"]:
-            if sub["name"].lower() == payload.sub_stage_name.lower():
-                matched_sub = sub
-                break
-        if matched_sub:
-            break
-
-    if not matched_sub:
+    stage_row = await CropKnowledgeRepository(engine).get_by_uid(payload.knowledge_uid)
+    if not stage_row:
         raise HTTPException(
             status_code=404,
-            detail=f"Sub-stage '{payload.sub_stage_name}' not found for crop '{crop}'.",
+            detail=f"No stage found for knowledge_uid '{payload.knowledge_uid}'.",
         )
 
     today       = datetime.now(timezone.utc).date()
-    sowing_date = today - timedelta(days=matched_sub["start_day"] + payload.day_in_stage)
+    sowing_date = today - timedelta(days=stage_row["start_day"] + payload.day_in_stage)
     await _farm_repo.update_farm_sowing_date(payload.farm_id, sowing_date.isoformat())
 
     return {
-        "status": "ok",
-        "farm_id": payload.farm_id,
-        "sub_stage": matched_sub["name"],
-        "day_in_stage": payload.day_in_stage,
+        "status":               "ok",
+        "user_id":              payload.user_id,
+        "farm_id":              payload.farm_id,
+        "knowledge_uid":        payload.knowledge_uid,
+        "crop_name":            stage_row["crop_name"],
+        "crop_stage":           stage_row["main_stage"],
+        "crop_substage":        stage_row["sub_stage_name"],
+        "day_in_stage":         payload.day_in_stage,
         "computed_sowing_date": sowing_date.isoformat(),
     }
 
@@ -748,7 +758,7 @@ async def set_language_preference(payload: LanguagePreferenceRequest):
 async def farm_pest(
     farm_id: str,
     stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
-    lang:  Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+    lang:  str = Query(default="en", description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
     farm = await _farm_repo.get_farm(farm_id)
     crop = farm.get("crop")
@@ -793,7 +803,7 @@ async def farm_pest(
 async def farm_disease(
     farm_id: str,
     stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
-    lang:  Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+    lang:  str = Query(default="en", description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
     farm = await _farm_repo.get_farm(farm_id)
     crop = farm.get("crop")
@@ -838,7 +848,7 @@ async def farm_disease(
 async def farm_environment(
     farm_id: str,
     stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
-    lang:  Optional[str] = Query(None, description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
+    lang:  str = Query(default="en", description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
     farm = await _farm_repo.get_farm(farm_id)
     crop = farm.get("crop")

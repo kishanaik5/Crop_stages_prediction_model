@@ -31,6 +31,14 @@ class CropKnowledgeRepository:
             )).fetchone()
         return dict(row._mapping) if row else None
 
+    async def get_by_uid(self, uid: str) -> dict | None:
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
+                text(_SELECT + "WHERE uid = :uid LIMIT 1"),
+                {"uid": uid},
+            )).fetchone()
+        return dict(row._mapping) if row else None
+
     async def get_by_stage_name(self, crop_name: str, stage_name: str) -> dict | None:
         async with self.engine.connect() as conn:
             row = (await conn.execute(
@@ -48,6 +56,36 @@ class CropKnowledgeRepository:
                 text(_SELECT + "WHERE LOWER(crop_name) = LOWER(:crop) ORDER BY start_day"),
                 {"crop": crop_name},
             )).fetchall()
+        return [dict(r._mapping) for r in rows]
+
+    async def get_all_stages_grouped(
+        self,
+        crop_name: str | None = None,
+        stage_name: str | None = None,
+        sub_stage_name: str | None = None,
+    ) -> list[dict]:
+        """Return uid, crop_name, main_stage, sub_stage_name, start_day, end_day.
+        All filters are optional ILIKE (case-insensitive partial match).
+        """
+        conditions, params = [], {}
+        if crop_name:
+            conditions.append("LOWER(crop_name) LIKE LOWER(:crop_name)")
+            params["crop_name"] = f"%{crop_name}%"
+        if stage_name:
+            conditions.append("LOWER(main_stage) LIKE LOWER(:stage_name)")
+            params["stage_name"] = f"%{stage_name}%"
+        if sub_stage_name:
+            conditions.append("LOWER(sub_stage_name) LIKE LOWER(:sub_stage_name)")
+            params["sub_stage_name"] = f"%{sub_stage_name}%"
+
+        where = ("WHERE " + " AND ".join(conditions)) if conditions else ""
+        sql = (
+            "SELECT uid, crop_name, main_stage, sub_stage_name, start_day, end_day "
+            f"FROM crop_stage_knowledge {where} "
+            "ORDER BY crop_name, start_day"
+        )
+        async with self.engine.connect() as conn:
+            rows = (await conn.execute(text(sql), params)).fetchall()
         return [dict(r._mapping) for r in rows]
 
     async def upsert(self, row: dict) -> None:
@@ -81,18 +119,20 @@ class CropKnowledgeRepository:
         """Insert/update multiple crop_stage_knowledge rows in one transaction."""
         async with self.engine.begin() as conn:
             for row in rows:
+                env = row.get("env_conditions")
+                env_json = json.dumps(env) if env else None
                 await conn.execute(
                     text(
                         "INSERT INTO crop_stage_knowledge "
                         "  (uid, crop_name, main_stage, sub_stage_name, start_day, end_day, "
                         "   susceptible_pests, pest_risk_factors, pest_management, "
                         "   susceptible_diseases, disease_risk_factors, disease_management, "
-                        "   data_source, created_at, updated_at) "
+                        "   env_conditions, data_source, created_at, updated_at) "
                         "VALUES "
                         "  (:uid, :crop_name, :main_stage, :sub_stage_name, :start_day, :end_day, "
                         "   :susceptible_pests, :pest_risk_factors, :pest_management, "
                         "   :susceptible_diseases, :disease_risk_factors, :disease_management, "
-                        "   :data_source, now(), now()) "
+                        "   CAST(:env_conditions AS jsonb), :data_source, now(), now()) "
                         "ON CONFLICT (crop_name, sub_stage_name, start_day, end_day) DO UPDATE SET "
                         "  susceptible_pests    = EXCLUDED.susceptible_pests, "
                         "  pest_risk_factors    = EXCLUDED.pest_risk_factors, "
@@ -100,10 +140,11 @@ class CropKnowledgeRepository:
                         "  susceptible_diseases = EXCLUDED.susceptible_diseases, "
                         "  disease_risk_factors = EXCLUDED.disease_risk_factors, "
                         "  disease_management   = EXCLUDED.disease_management, "
+                        "  env_conditions       = EXCLUDED.env_conditions, "
                         "  data_source          = EXCLUDED.data_source, "
                         "  updated_at           = now()"
                     ),
-                    row,
+                    {**row, "env_conditions": env_json},
                 )
 
     # ── env_conditions ────────────────────────────────────────────────────────
@@ -124,7 +165,7 @@ class CropKnowledgeRepository:
             await conn.execute(
                 text(
                     "UPDATE crop_stage_knowledge "
-                    "SET env_conditions = :data, updated_at = now() "
+                    "SET env_conditions = CAST(:data AS jsonb), updated_at = now() "
                     "WHERE uid = :uid"
                 ),
                 {"data": json.dumps(data), "uid": uid},

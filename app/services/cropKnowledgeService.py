@@ -8,8 +8,8 @@ from uuid import uuid4
 
 from managers.cropKnowledgeRepository import CropKnowledgeRepository
 from services.llmService import (
-    generate_all_crop_knowledge,
     generate_all_translations,
+    generate_crop_knowledge_per_stage,
     generate_env_conditions,
     translate_stage_knowledge,
 )
@@ -41,6 +41,36 @@ class CropKnowledgeService:
 
     async def get_by_stage_name(self, *, crop_name: str, stage_name: str) -> dict | None:
         return await self._repo.get_by_stage_name(crop_name, stage_name)
+
+    async def get_stage_dropdown(
+        self,
+        crop_name: str | None = None,
+        stage_name: str | None = None,
+        sub_stage_name: str | None = None,
+        lang: str = "en",
+    ) -> list[dict]:
+        """
+        Return a flat list of stage entries for the stage-picker dropdown.
+        Each entry has explicit keys so the frontend knows exactly what each field represents.
+        All filters are optional case-insensitive partial matches.
+        """
+        rows = await self._repo.get_all_stages_grouped(
+            crop_name=crop_name,
+            stage_name=stage_name,
+            sub_stage_name=sub_stage_name,
+        )
+        return [
+            {
+                "uid":           r["uid"],
+                "crop_name":     r["crop_name"],
+                "crop_stage":    r["main_stage"],
+                "crop_substage": r["sub_stage_name"],
+                "start_day":     r["start_day"],
+                "end_day":       r["end_day"],
+                "days":          list(range(1, r["end_day"] - r["start_day"] + 2)),
+            }
+            for r in rows
+        ]
 
     async def get_env_conditions(
         self, *, crop_name: str, main_stage: str,
@@ -151,10 +181,10 @@ class CropKnowledgeService:
                 "start_day": start_day, "end_day": end_day,
             }]
 
-        logger.info("crop_stage_knowledge | cache miss → bulk Gemini call | crop=%s | %d stages",
-                    crop_name, len(stages_input))
+        logger.info("crop_stage_knowledge | cache miss → %d parallel Gemini calls | crop=%s",
+                    len(stages_input), crop_name)
 
-        all_stages = await generate_all_crop_knowledge(
+        all_stages = await generate_crop_knowledge_per_stage(
             crop_name=crop_name,
             stages=stages_input,
             api_key=self._api_key,
@@ -170,6 +200,7 @@ class CropKnowledgeService:
                 "start_day":      s["start_day"],
                 "end_day":        s["end_day"],
                 "data_source":    "llm",
+                "env_conditions": s.get("env_conditions"),
                 **{k: s.get(k) for k in (
                     "susceptible_pests", "pest_risk_factors", "pest_management",
                     "susceptible_diseases", "disease_risk_factors", "disease_management",
