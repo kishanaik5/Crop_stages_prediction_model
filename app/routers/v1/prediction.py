@@ -142,7 +142,6 @@ def _to_pest_response(
 ) -> PestDashboard:
     parsed = row_to_pest(row)
     mgmt   = parsed["management"]
-    localized = row.get("pest_data_local")
     return PestDashboard(
         farm_id=farm_id,
         crop=row.get("crop_name_local") or crop,
@@ -159,7 +158,6 @@ def _to_pest_response(
         climatic_triggers=parsed["climatic_triggers"],
         management_practices=ManagementPractices(**mgmt) if any(mgmt.values()) else None,
         language=lang if lang != "en" else None,
-        localized_content=localized,
     )
 
 
@@ -169,7 +167,6 @@ def _to_disease_response(
 ) -> DiseaseDashboard:
     parsed = row_to_disease(row)
     mgmt   = parsed["management"]
-    localized = row.get("disease_data_local")
     return DiseaseDashboard(
         farm_id=farm_id,
         crop=row.get("crop_name_local") or crop,
@@ -186,7 +183,6 @@ def _to_disease_response(
         climatic_triggers=parsed["climatic_triggers"],
         management_practices=ManagementPractices(**mgmt) if any(mgmt.values()) else None,
         language=lang if lang != "en" else None,
-        localized_content=localized,
     )
 
 
@@ -194,9 +190,9 @@ def _to_env_response(
     env: dict, row: dict, farm_id: str, crop: str | None,
     stage_entry: dict | None, lang: str,
 ) -> EnvironmentDashboard:
-    localized = row.get("env_data_local") if isinstance(row, dict) else None
     return EnvironmentDashboard(
         farm_id=farm_id,
+        knowledge_uid=row.get("uid"),
         crop=row.get("crop_name_local") or crop,
         current_sub_stage=row.get("stage_name_local") or (
             stage_entry["stage_name"] if stage_entry else row.get("sub_stage_name")
@@ -208,30 +204,78 @@ def _to_env_response(
         knowledge_source=row.get("data_source"),
         env_conditions=EnvConditions(**{k: v for k, v in env.items() if v is not None}),
         language=lang if lang != "en" else None,
-        localized_content=localized,
     )
 
 
-def _resolve_flat_stages(farm: dict) -> list[dict] | None:
+async def _resolve_flat_stages(farm: dict) -> list[dict] | None:
     """
-    Build flat sub-stage list from farm.crop + farm.sowing_date (or growth_stage fallback).
-    Returns None if crop is not set or has no data in the dashboard.
-    Works even when sowing_date is in the future — stages are still returned,
-    just none will have is_current=True (caller uses growth_stage hint).
+    Build flat sub-stage list for a farm's crop. Priority:
+      1. Local CSV stage timeline (sowing_date set when user verifies via POST /preference/stage)
+      2. Gemini 1st-call: generate stage structure for any crop not in CSV
+    Satellite data in prediction_jobs.result is unverified until confirmed by the user
+    and is therefore NOT used here to drive knowledge generation.
+    Returns None only if both CSV and Gemini fail.
     """
     crop = farm.get("crop")
     if not crop:
         return None
 
     sowing_date = _parse_date(farm.get("sowing_date"))
-    # sowing_date may be None — get_stage_timeline handles that (returns structure without dates)
+    today = datetime.now(timezone.utc).date()
+
+    # ── 1. CSV ────────────────────────────────────────────────────────────────
     tl = get_stage_timeline(
         crop_name=crop,
         sowing_date=sowing_date,
-        today=datetime.now(timezone.utc).date(),
+        today=today,
         dashboard_path=settings.crop_dashboard_path,
     )
-    return tl["stages"] if tl else None
+    if tl and tl.get("stages"):
+        return tl["stages"]
+
+    # ── 2. Gemini 1st call: generate stage structure for any crop ─────────────
+    from services.llmService import generate_crop_stages_structure
+    logger.info("_resolve_flat_stages | no CSV data — calling Gemini for stage structure | crop=%s", crop)
+    gemini_stages = await generate_crop_stages_structure(
+        crop_name=crop,
+        api_key=settings.gemini_api_key,
+        model=settings.gemini_model,
+    )
+    if not gemini_stages:
+        return None
+
+    flat = []
+    for s in gemini_stages:
+        d_start = s.get("start_day", 0)
+        d_end   = s.get("end_day", 30)
+        if sowing_date:
+            stage_end_date = sowing_date + timedelta(days=d_end)
+            flag = 1 if today > stage_end_date else 0
+        else:
+            flag = 0
+        is_current = sowing_date is not None and (
+            (sowing_date + timedelta(days=d_start)) <= today <= (sowing_date + timedelta(days=d_end))
+        )
+        flat.append({
+            "flag": flag,
+            "main_stage": s.get("main_stage", "Growth"),
+            "stage_name": s.get("sub_stage_name", "Stage"),
+            "start_day":  d_start,
+            "end_day":    d_end,
+            "stage_start": (sowing_date + timedelta(days=d_start)).isoformat() if sowing_date else None,
+            "stage_end":   (sowing_date + timedelta(days=d_end)).isoformat()   if sowing_date else None,
+            "is_current":  is_current,
+            "pest_susceptibility": None, "pest_management": None,
+            "disease_susceptibility": None, "disease_management": None,
+        })
+
+    if flat and not any(s["is_current"] for s in flat):
+        flat[0]["is_current"] = True
+
+    logger.info("_resolve_flat_stages | Gemini returned %d stages | crop=%s", len(flat), crop)
+    return flat
+
+
 
 
 # ── background data-fetch task ────────────────────────────────────────────────
@@ -775,7 +819,7 @@ async def farm_pest(
             row = await _knowledge_svc.get_translation(row, effective_lang)
         return _to_pest_response(row, farm_id, crop, None, effective_lang)
 
-    flat = _resolve_flat_stages(farm)
+    flat = await _resolve_flat_stages(farm)
     if not flat:
         raise HTTPException(
             status_code=404,
@@ -791,6 +835,7 @@ async def farm_pest(
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
         language_code=effective_lang,
+        all_stages=flat,
     )
     if effective_lang != "en":
         row = await _knowledge_svc.get_translation(row, effective_lang)
@@ -820,7 +865,7 @@ async def farm_disease(
             row = await _knowledge_svc.get_translation(row, effective_lang)
         return _to_disease_response(row, farm_id, crop, None, effective_lang)
 
-    flat = _resolve_flat_stages(farm)
+    flat = await _resolve_flat_stages(farm)
     if not flat:
         raise HTTPException(
             status_code=404,
@@ -836,6 +881,7 @@ async def farm_disease(
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
         language_code=effective_lang,
+        all_stages=flat,
     )
     if effective_lang != "en":
         row = await _knowledge_svc.get_translation(row, effective_lang)
@@ -848,6 +894,7 @@ async def farm_disease(
 async def farm_environment(
     farm_id: str,
     stage: Optional[str] = Query(None, description="Sub-stage name. Defaults to current stage."),
+    knowledge_uid: Optional[str] = Query(None, description="Directly query via knowledge uid"),
     lang:  str = Query(default="en", description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en"),
 ):
     farm = await _farm_repo.get_farm(farm_id)
@@ -856,6 +903,18 @@ async def farm_environment(
         raise HTTPException(status_code=422, detail="No crop set. Use POST /preference/crop first.")
 
     effective_lang = _effective_lang(farm, lang)
+
+    if knowledge_uid:
+        from managers.cropKnowledgeRepository import CropKnowledgeRepository
+        row = await CropKnowledgeRepository(engine).get_by_uid(knowledge_uid)
+        if not row:
+            raise HTTPException(status_code=404, detail=f"No knowledge found for UID '{knowledge_uid}'.")
+        env = await _knowledge_svc.get_env_conditions(
+            crop_name=row.get("crop_name", crop), main_stage=row.get("main_stage", ""),
+            sub_stage_name=row.get("sub_stage_name", ""),
+            start_day=row.get("start_day", 0), end_day=row.get("end_day", 0),
+        )
+        return _to_env_response(env, row, farm_id, crop, None, effective_lang)
 
     if stage:
         row = await _knowledge_svc.get_by_stage_name(crop_name=crop, stage_name=stage)
@@ -866,11 +925,9 @@ async def farm_environment(
             sub_stage_name=row.get("sub_stage_name", stage),
             start_day=row.get("start_day", 0), end_day=row.get("end_day", 0),
         )
-        if effective_lang != "en":
-            row = await _knowledge_svc.get_translation(row, effective_lang)
         return _to_env_response(env, row, farm_id, crop, None, effective_lang)
 
-    flat = _resolve_flat_stages(farm)
+    flat = await _resolve_flat_stages(farm)
     if not flat:
         raise HTTPException(
             status_code=404,
@@ -885,23 +942,63 @@ async def farm_environment(
         crop_name=crop, main_stage=current["main_stage"],
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
-        language_code=effective_lang,
+        language_code="en",
+        all_stages=flat,
     )
     env = await _knowledge_svc.get_env_conditions(
         crop_name=crop, main_stage=current["main_stage"],
         sub_stage_name=current["stage_name"],
         start_day=current["start_day"], end_day=current["end_day"],
     )
-    if effective_lang != "en":
-        row = await _knowledge_svc.get_translation(row, effective_lang)
     return _to_env_response(env, row, farm_id, crop, current, effective_lang)
 
 
 # ── GET /prediction/supported-crops ──────────────────────────────────────────
 
 @router.get("/supported-crops")
-async def supported_crops():
-    return {"crops": list_supported_crops(settings.crop_dashboard_path)}
+async def supported_crops(
+    lang: str = Query(default="en", description="Language code: hi, gu, ta, te, kn, mr, pa, bn, ml, or, en")
+):
+    from sqlalchemy import text
+    
+    LANG_MAP = {
+        "hi": "lan_hin",
+        "kn": "lan_kan",
+        "mr": "lan_mar",
+        "te": "lan_tel",
+        "ta": "lan_tam",
+        "gu": "lan_guj",
+        "ur": "lan_urd",
+        "ml": "lan_mal",
+        "bn": "lan_ban",
+        "or": "lan_ori"
+    }
+    
+    col = LANG_MAP.get(lang, "crop_name")
+    
+    async with engine.connect() as conn:
+        if col != "crop_name":
+            query = text(f"SELECT uid, crop_name, {col} FROM crops")
+        else:
+            query = text("SELECT uid, crop_name, NULL FROM crops")
+            
+        rows = (await conn.execute(query)).fetchall()
+        
+    results = []
+    for r in rows:
+        crop_id = r[0]
+        crop_name_en = r[1]
+        trans_name = r[2]
+        
+        display_name = trans_name if trans_name else crop_name_en
+        
+        results.append({
+            "crop_id": crop_id,
+            "crop_name": display_name,
+            "crop_name_en": crop_name_en
+        })
+        
+    return {"crops": results}
 
 
 # ── GET /prediction/crop-stages/{crop_name} ──────────────────────────────────

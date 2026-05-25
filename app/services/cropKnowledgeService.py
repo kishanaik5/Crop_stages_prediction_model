@@ -10,6 +10,7 @@ from managers.cropKnowledgeRepository import CropKnowledgeRepository
 from services.llmService import (
     generate_all_translations,
     generate_crop_knowledge_per_stage,
+    generate_crop_stages_structure,
     generate_env_conditions,
     translate_stage_knowledge,
 )
@@ -28,6 +29,7 @@ class CropKnowledgeService:
         self, *, crop_name: str, main_stage: str,
         sub_stage_name: str, start_day: int, end_day: int,
         language_code: str = "en",
+        all_stages: list[dict] | None = None,
     ) -> dict:
         """Return knowledge row; on cache miss generates ALL stages + translations at once."""
         row = await self._repo.get_by_window(crop_name, sub_stage_name, start_day, end_day)
@@ -37,6 +39,7 @@ class CropKnowledgeService:
             crop_name=crop_name, main_stage=main_stage,
             sub_stage_name=sub_stage_name, start_day=start_day, end_day=end_day,
             language_code=language_code,
+            all_stages=all_stages,
         )
 
     async def get_by_stage_name(self, *, crop_name: str, stage_name: str) -> dict | None:
@@ -115,8 +118,47 @@ class CropKnowledgeService:
             if cached:
                 return {**row, **cached}
 
-        logger.info("crop_stage_translations | miss → calling Gemini | crop=%s stage=%s lang=%s",
-                    row.get("crop_name"), row.get("sub_stage_name"), language_code)
+        crop_name = row.get("crop_name", "")
+        logger.info("crop_stage_translations | bulk miss → calling Gemini for ALL stages | crop=%s lang=%s",
+                    crop_name, language_code)
+
+        # 1. Fetch all existing English knowledge rows for this crop
+        all_rows = await self._repo.get_all_for_crop(crop_name)
+        if not all_rows:
+            all_rows = [row]
+
+        # 2. Bulk translate them all at once
+        all_translations = await generate_all_translations(
+            crop_name=crop_name,
+            rows=all_rows,
+            language_code=language_code,
+            api_key=self._api_key,
+            model=self._model,
+        )
+
+        target_translation = None
+        if all_translations:
+            # 3. Bulk save the translations
+            try:
+                await self._repo.bulk_upsert_translations(language_code, all_translations)
+                logger.info("crop_stage_translations | bulk inserted %d translations | crop=%s lang=%s",
+                            len(all_translations), crop_name, language_code)
+            except Exception as exc:
+                logger.warning("crop_stage_translations | bulk upsert failed | crop=%s lang=%s | error=%s",
+                               crop_name, language_code, exc)
+
+            # 4. Extract the translation for the currently requested row
+            target_translation = next(
+                (t for t in all_translations if t.get("knowledge_uid") == uid), 
+                None
+            )
+
+        if target_translation:
+            target_translation.pop("knowledge_uid", None)
+            return {**row, **target_translation}
+
+        # --- FALLBACK ---
+        logger.warning("crop_stage_translations | bulk translate returned no results, falling back to single translation | stage=%s", row.get("sub_stage_name"))
 
         pest_text    = f"{row.get('susceptible_pests', '')} | {row.get('pest_management', '')}"
         disease_text = f"{row.get('susceptible_diseases', '')} | {row.get('disease_management', '')}"
@@ -124,7 +166,7 @@ class CropKnowledgeService:
         env_text     = env_raw if isinstance(env_raw, str) else str(env_raw)
 
         translation = await translate_stage_knowledge(
-            crop_name=row.get("crop_name", ""),
+            crop_name=crop_name,
             phase_name=row.get("main_stage", ""),
             stage_name=row.get("sub_stage_name", ""),
             pest_text=pest_text,
@@ -138,10 +180,8 @@ class CropKnowledgeService:
         if uid:
             try:
                 await self._repo.upsert_translation(uid, language_code, translation)
-                logger.info("crop_stage_translations | translation saved | knowledge_uid=%s lang=%s crop=%s stage=%s",
-                            uid, language_code, row.get("crop_name"), row.get("sub_stage_name"))
             except Exception as exc:
-                logger.warning("crop_stage_translations | could not save | knowledge_uid=%s lang=%s | error=%s",
+                logger.warning("crop_stage_translations | could not save single fallback | knowledge_uid=%s lang=%s | error=%s",
                                uid, language_code, exc)
 
         return {**row, **translation}
@@ -151,6 +191,7 @@ class CropKnowledgeService:
     async def _generate_and_store(
         self, *, crop_name, main_stage, sub_stage_name, start_day, end_day,
         language_code: str = "en",
+        all_stages: list[dict] | None = None,
     ) -> dict:
         """
         On any cache miss: generate ALL sub-stages for the crop in one Gemini call,
@@ -165,6 +206,7 @@ class CropKnowledgeService:
 
         stages_info = get_crop_stages(crop_name, dashboard_path)
         if stages_info:
+            # Crop is in CSV — use the full CSV stage list
             stages_input = [
                 {
                     "main_stage":     phase["phase_name"],
@@ -175,11 +217,43 @@ class CropKnowledgeService:
                 for phase in stages_info["phases"]
                 for sub in phase["sub_stages"]
             ]
+        elif all_stages:
+            # Crop NOT in CSV — use stages generated by Gemini 1st-call (passed from _resolve_flat_stages)
+            stages_input = [
+                {
+                    "main_stage":     s["main_stage"],
+                    "sub_stage_name": s["stage_name"],
+                    "start_day":      s["start_day"],
+                    "end_day":        s["end_day"],
+                }
+                for s in all_stages
+            ]
+            logger.info("crop_stage_knowledge | using %d Gemini-generated stages for bulk knowledge | crop=%s",
+                        len(stages_input), crop_name)
         else:
-            stages_input = [{
-                "main_stage": main_stage, "sub_stage_name": sub_stage_name,
-                "start_day": start_day, "end_day": end_day,
-            }]
+            # No CSV and no satellite stages — call Gemini (1st call) to get the structure
+            logger.info(
+                "crop_stage_knowledge | no CSV / no satellite data — calling Gemini for stage structure | crop=%s",
+                crop_name,
+            )
+            gemini_stages = await generate_crop_stages_structure(
+                crop_name=crop_name, api_key=self._api_key, model=self._model,
+            )
+            if gemini_stages:
+                stages_input = gemini_stages
+                logger.info(
+                    "crop_stage_knowledge | Gemini returned %d stages for crop structure | crop=%s",
+                    len(stages_input), crop_name,
+                )
+            else:
+                from fastapi import HTTPException
+                raise HTTPException(
+                    status_code=404,
+                    detail=(
+                        f"Could not determine stage structure for crop '{crop_name}'. "
+                        "Gemini stage generation failed. Please try again later."
+                    ),
+                )
 
         logger.info("crop_stage_knowledge | cache miss → %d parallel Gemini calls | crop=%s",
                     len(stages_input), crop_name)

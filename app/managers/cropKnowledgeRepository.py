@@ -185,28 +185,36 @@ class CropKnowledgeRepository:
                         "INSERT INTO crop_stage_translations "
                         "  (uid, knowledge_uid, language_code, "
                         "   crop_name_local, phase_name_local, stage_name_local, "
-                        "   pest_data_local, disease_data_local, env_data_local, created_at) "
+                        "   susceptible_pests, pest_risk_factors, pest_management, "
+                        "   susceptible_diseases, disease_risk_factors, disease_management, created_at) "
                         "VALUES (:uid, :k_uid, :lang, "
                         "   :crop_name_local, :phase_name_local, :stage_name_local, "
-                        "   :pest_data_local, :disease_data_local, :env_data_local, now()) "
+                        "   :susceptible_pests, :pest_risk_factors, :pest_management, "
+                        "   :susceptible_diseases, :disease_risk_factors, :disease_management, now()) "
                         "ON CONFLICT (knowledge_uid, language_code) DO UPDATE SET "
-                        "  crop_name_local    = EXCLUDED.crop_name_local, "
-                        "  phase_name_local   = EXCLUDED.phase_name_local, "
-                        "  stage_name_local   = EXCLUDED.stage_name_local, "
-                        "  pest_data_local    = EXCLUDED.pest_data_local, "
-                        "  disease_data_local = EXCLUDED.disease_data_local, "
-                        "  env_data_local     = EXCLUDED.env_data_local"
+                        "  crop_name_local        = EXCLUDED.crop_name_local, "
+                        "  phase_name_local       = EXCLUDED.phase_name_local, "
+                        "  stage_name_local       = EXCLUDED.stage_name_local, "
+                        "  susceptible_pests      = EXCLUDED.susceptible_pests, "
+                        "  pest_risk_factors      = EXCLUDED.pest_risk_factors, "
+                        "  pest_management        = EXCLUDED.pest_management, "
+                        "  susceptible_diseases   = EXCLUDED.susceptible_diseases, "
+                        "  disease_risk_factors   = EXCLUDED.disease_risk_factors, "
+                        "  disease_management     = EXCLUDED.disease_management"
                     ),
                     {
-                        "uid":               t_uid,
-                        "k_uid":             t.get("knowledge_uid", ""),
-                        "lang":              language_code,
-                        "crop_name_local":   t.get("crop_name_local"),
-                        "phase_name_local":  t.get("phase_name_local"),
-                        "stage_name_local":  t.get("stage_name_local"),
-                        "pest_data_local":   t.get("pest_data_local"),
-                        "disease_data_local": t.get("disease_data_local"),
-                        "env_data_local":    t.get("env_data_local"),
+                        "uid":                   t_uid,
+                        "k_uid":                 t.get("knowledge_uid", ""),
+                        "lang":                  language_code,
+                        "crop_name_local":       t.get("crop_name_local"),
+                        "phase_name_local":      t.get("phase_name_local"),
+                        "stage_name_local":      t.get("stage_name_local"),
+                        "susceptible_pests":     t.get("susceptible_pests"),
+                        "pest_risk_factors":     t.get("pest_risk_factors"),
+                        "pest_management":       t.get("pest_management"),
+                        "susceptible_diseases":  t.get("susceptible_diseases"),
+                        "disease_risk_factors":  t.get("disease_risk_factors"),
+                        "disease_management":    t.get("disease_management"),
                     },
                 )
 
@@ -215,7 +223,8 @@ class CropKnowledgeRepository:
             row = (await conn.execute(
                 text(
                     "SELECT crop_name_local, phase_name_local, stage_name_local, "
-                    "       pest_data_local, disease_data_local, env_data_local "
+                    "       susceptible_pests, pest_risk_factors, pest_management, "
+                    "       susceptible_diseases, disease_risk_factors, disease_management "
                     "FROM crop_stage_translations "
                     "WHERE knowledge_uid = :uid AND language_code = :lang LIMIT 1"
                 ),
@@ -236,27 +245,35 @@ class CropKnowledgeRepository:
                     "INSERT INTO crop_stage_translations "
                     "  (uid, knowledge_uid, language_code, "
                     "   crop_name_local, phase_name_local, stage_name_local, "
-                    "   pest_data_local, disease_data_local, env_data_local, created_at) "
+                    "   susceptible_pests, pest_risk_factors, pest_management, "
+                    "   susceptible_diseases, disease_risk_factors, disease_management, created_at) "
                     "VALUES (:uid, :k_uid, :lang, "
                     "   :crop_name_local, :phase_name_local, :stage_name_local, "
-                    "   :pest_data_local, :disease_data_local, :env_data_local, now()) "
+                    "   :susceptible_pests, :pest_risk_factors, :pest_management, "
+                    "   :susceptible_diseases, :disease_risk_factors, :disease_management, now()) "
                     "ON CONFLICT (knowledge_uid, language_code) DO UPDATE SET "
-                    "  crop_name_local   = EXCLUDED.crop_name_local, "
-                    "  phase_name_local  = EXCLUDED.phase_name_local, "
-                    "  stage_name_local  = EXCLUDED.stage_name_local, "
-                    "  pest_data_local   = EXCLUDED.pest_data_local, "
-                    "  disease_data_local = EXCLUDED.disease_data_local, "
-                    "  env_data_local    = EXCLUDED.env_data_local"
+                    "  crop_name_local        = EXCLUDED.crop_name_local, "
+                    "  phase_name_local       = EXCLUDED.phase_name_local, "
+                    "  stage_name_local       = EXCLUDED.stage_name_local, "
+                    "  susceptible_pests      = EXCLUDED.susceptible_pests, "
+                    "  pest_risk_factors      = EXCLUDED.pest_risk_factors, "
+                    "  pest_management        = EXCLUDED.pest_management, "
+                    "  susceptible_diseases   = EXCLUDED.susceptible_diseases, "
+                    "  disease_risk_factors   = EXCLUDED.disease_risk_factors, "
+                    "  disease_management     = EXCLUDED.disease_management"
                 ),
                 {
-                    "uid":               t_uid,
-                    "k_uid":             knowledge_uid,
-                    "lang":              language_code,
-                    "crop_name_local":   data.get("crop_name_local"),
-                    "phase_name_local":  data.get("phase_name_local"),
-                    "stage_name_local":  data.get("stage_name_local"),
-                    "pest_data_local":   data.get("pest_data_local"),
-                    "disease_data_local": data.get("disease_data_local"),
-                    "env_data_local":    data.get("env_data_local"),
+                    "uid":                   t_uid,
+                    "k_uid":                 knowledge_uid,
+                    "lang":                  language_code,
+                    "crop_name_local":       data.get("crop_name_local"),
+                    "phase_name_local":      data.get("phase_name_local"),
+                    "stage_name_local":      data.get("stage_name_local"),
+                    "susceptible_pests":     data.get("susceptible_pests"),
+                    "pest_risk_factors":     data.get("pest_risk_factors"),
+                    "pest_management":       data.get("pest_management"),
+                    "susceptible_diseases":  data.get("susceptible_diseases"),
+                    "disease_risk_factors":  data.get("disease_risk_factors"),
+                    "disease_management":    data.get("disease_management"),
                 },
             )

@@ -115,7 +115,6 @@ class PestDashboard(BaseModel):
     climatic_triggers: Optional[str] = None
     management_practices: Optional[ManagementPractices] = None
     language: Optional[str] = None
-    localized_content: Optional[str] = None
 
 
 # ── /disease response ─────────────────────────────────────────────────────────
@@ -132,7 +131,6 @@ class DiseaseDashboard(BaseModel):
     climatic_triggers: Optional[str] = None
     management_practices: Optional[ManagementPractices] = None
     language: Optional[str] = None
-    localized_content: Optional[str] = None
 
 
 # ── /environment response ─────────────────────────────────────────────────────
@@ -153,6 +151,7 @@ class EnvConditions(BaseModel):
 
 class EnvironmentDashboard(BaseModel):
     farm_id: str
+    knowledge_uid: Optional[str] = None
     crop: Optional[str] = None
     current_sub_stage: Optional[str] = None
     phase: Optional[str] = None
@@ -160,7 +159,6 @@ class EnvironmentDashboard(BaseModel):
     knowledge_source: Optional[str] = None
     env_conditions: EnvConditions = EnvConditions()
     language: Optional[str] = None
-    localized_content: Optional[str] = None
 
 
 __all__ = [

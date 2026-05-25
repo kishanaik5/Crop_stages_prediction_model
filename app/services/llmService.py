@@ -115,30 +115,38 @@ Translation rules:
 - Keep advice short and actionable — one clear sentence per tip.
 - Do not use scientific or Latin names. Do not use complex chemical terms.
 - End each field with a complete, well-formed sentence.
+- CRITICAL: Maintain the exact structure of the text (including commas and colons) as the original, just translating the words!
 
 Return ONLY a JSON object with these keys:
 
 {{
-  "crop_name_local":    "<crop name as commonly called in {language_name}>",
-  "phase_name_local":  "<growth phase name in simple {language_name}>",
-  "stage_name_local":  "<sub-stage name in simple {language_name}>",
-  "pest_data_local":   "<full pest info — names, warning signs, and what to do — in plain {language_name}>",
-  "disease_data_local":"<full disease info — names, warning signs, and what to do — in plain {language_name}>",
-  "env_data_local":    "<water, temperature and soil tips in plain {language_name}>"
+  "crop_name_local":      "<crop name as commonly called in {language_name}>",
+  "phase_name_local":     "<growth phase name in simple {language_name}>",
+  "stage_name_local":     "<sub-stage name in simple {language_name}>",
+  "susceptible_pests":    "<translate comma-separated pests>",
+  "pest_risk_factors":    "<translate risk factors>",
+  "pest_management":      "<translate management text, preserving 'Cultural:', 'Biological:', 'Chemical:' markers if present>",
+  "susceptible_diseases": "<translate comma-separated diseases>",
+  "disease_risk_factors": "<translate risk factors>",
+  "disease_management":   "<translate management text, preserving markers>"
 }}
 
 --- Source content ---
 Crop        : {crop_name}
 Phase       : {phase_name}
 Sub-stage   : {stage_name}
-Pest data   : {pest_text}
-Disease data: {disease_text}
-Env data    : {env_text}
+Pests       : {susceptible_pests}
+Pest Risks  : {pest_risk_factors}
+Pest Mgmt   : {pest_management}
+Diseases    : {susceptible_diseases}
+Dis. Risks  : {disease_risk_factors}
+Dis. Mgmt   : {disease_management}
 """
 
 _TRANSLATE_FALLBACK = {
     "crop_name_local": None, "phase_name_local": None, "stage_name_local": None,
-    "pest_data_local": None, "disease_data_local": None, "env_data_local": None,
+    "susceptible_pests": None, "pest_risk_factors": None, "pest_management": None,
+    "susceptible_diseases": None, "disease_risk_factors": None, "disease_management": None,
 }
 
 # ── bulk translation (all stages in one call) ─────────────────────────────────
@@ -153,18 +161,22 @@ Translation rules (apply to every stage):
 - Do not use scientific or Latin names. Do not use complex chemical terms.
 - End each field with a complete, well-formed sentence.
 - Copy the knowledge_uid exactly as given — do not change it.
+- CRITICAL: Maintain the exact structure of the text (including commas and colons) as the original, just translating the words!
 
 Return ONLY a JSON object:
 {{
   "stages": [
     {{
-      "knowledge_uid":    "<exact uid from input — do not change>",
-      "crop_name_local":    "<crop name as commonly called in {language_name}>",
-      "phase_name_local":   "<growth phase name in simple {language_name}>",
-      "stage_name_local":   "<sub-stage name in simple {language_name}>",
-      "pest_data_local":    "<pest names, warning signs, and what to do — in plain {language_name}>",
-      "disease_data_local": "<disease names, warning signs, and what to do — in plain {language_name}>",
-      "env_data_local":     "<water, temperature and soil tips in plain {language_name}, or null if not available>"
+      "knowledge_uid":        "<exact uid from input — do not change>",
+      "crop_name_local":      "<crop name as commonly called in {language_name}>",
+      "phase_name_local":     "<growth phase name in simple {language_name}>",
+      "stage_name_local":     "<sub-stage name in simple {language_name}>",
+      "susceptible_pests":    "<translate comma-separated pests>",
+      "pest_risk_factors":    "<translate risk factors>",
+      "pest_management":      "<translate management text, preserving markers>",
+      "susceptible_diseases": "<translate comma-separated diseases>",
+      "disease_risk_factors": "<translate risk factors>",
+      "disease_management":   "<translate management text, preserving markers>"
     }},
     ...
   ]
@@ -221,6 +233,76 @@ async def _call_gemini(prompt: str, fallback: dict, api_key: str, model: str) ->
     result = fallback.copy()
     result.update({k: v or None for k, v in data.items() if k in result})
     return result
+
+
+# ── bulk generation: 1st call — get stage structure for any crop ──────────────
+
+_STAGES_PROMPT = """\
+Crop: {crop_name}
+
+List all the main growth phases and their sub-stages for this crop in Indian farming conditions.
+For each sub-stage, give the typical day range after sowing (start_day, end_day).
+
+Return ONLY a JSON object:
+{{
+  "stages": [
+    {{
+      "main_stage": "<phase name, e.g. Vegetative Phase>",
+      "sub_stage_name": "<sub-stage name, e.g. Seedling Establishment>",
+      "start_day": <integer>,
+      "end_day": <integer>
+    }},
+    ...
+  ]
+}}
+
+Be specific to {crop_name} grown in India. Include all key stages from sowing to harvest.
+"""
+
+
+async def generate_crop_stages_structure(
+    *, crop_name: str, api_key: str, model: str,
+) -> list[dict]:
+    """
+    1st Gemini call: get the full stage structure (main_stage, sub_stage_name,
+    start_day, end_day) for any crop not found in the local CSV.
+    Returns a list of stage dicts.
+    """
+    if not api_key:
+        logger.warning("GEMINI_API_KEY not set — cannot generate stage structure for %s", crop_name)
+        return []
+
+    prompt = _STAGES_PROMPT.format(crop_name=crop_name)
+    payload = {
+        "system_instruction": {"parts": [{"text": _SYSTEM}]},
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "maxOutputTokens": 2048,
+            "temperature": 0.2,
+            "responseMimeType": "application/json",
+        },
+    }
+
+    try:
+        async with httpx.AsyncClient(timeout=60) as client:
+            resp = await client.post(
+                _API_URL.format(model=model, api_key=api_key),
+                json=payload,
+                headers={"content-type": "application/json"},
+            )
+            resp.raise_for_status()
+        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+        if raw.startswith("```"):
+            raw = raw.split("```")[1]
+            if raw.startswith("json"):
+                raw = raw[4:]
+        stages = json.loads(raw).get("stages", [])
+        logger.info("generate_crop_stages_structure | crop=%s | %d stages returned from Gemini",
+                    crop_name, len(stages))
+        return stages
+    except Exception as e:
+        logger.error("generate_crop_stages_structure | failed for %s | %s", crop_name, e)
+        return []
 
 
 # ── public API ────────────────────────────────────────────────────────────────
@@ -315,8 +397,10 @@ async def generate_all_translations(
             "sub_stage_name":     row.get("sub_stage_name", ""),
             "crop_name":          crop_name,
             "susceptible_pests":  row.get("susceptible_pests") or "",
+            "pest_risk_factors":  row.get("pest_risk_factors") or "",
             "pest_management":    row.get("pest_management") or "",
             "susceptible_diseases": row.get("susceptible_diseases") or "",
+            "disease_risk_factors": row.get("disease_risk_factors") or "",
             "disease_management": row.get("disease_management") or "",
         }
         for row in rows
@@ -373,15 +457,19 @@ async def generate_all_translations(
 
 async def translate_stage_knowledge(
     *, crop_name: str, phase_name: str, stage_name: str,
-    pest_text: str, disease_text: str, env_text: str,
+    susceptible_pests: str, pest_risk_factors: str, pest_management: str,
+    susceptible_diseases: str, disease_risk_factors: str, disease_management: str,
     language_code: str, api_key: str, model: str,
 ) -> dict:
     lang_name = _LANGUAGE_NAMES.get(language_code, language_code)
     prompt = _TRANSLATE_PROMPT.format(
         language_name=lang_name, language_code=language_code,
         crop_name=crop_name, phase_name=phase_name, stage_name=stage_name,
-        pest_text=pest_text or "N/A",
-        disease_text=disease_text or "N/A",
-        env_text=env_text or "N/A",
+        susceptible_pests=susceptible_pests or "N/A",
+        pest_risk_factors=pest_risk_factors or "N/A",
+        pest_management=pest_management or "N/A",
+        susceptible_diseases=susceptible_diseases or "N/A",
+        disease_risk_factors=disease_risk_factors or "N/A",
+        disease_management=disease_management or "N/A",
     )
     return await _call_gemini(prompt, _TRANSLATE_FALLBACK, api_key, model)

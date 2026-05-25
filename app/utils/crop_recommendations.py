@@ -247,7 +247,7 @@ def get_stage_timeline(
         return None
 
     matched = _resolve_crop_key(crop_name, data)
-    if not matched or not data[matched]["main_stages"]:
+    if not matched or not data[matched].get("main_stages"):
         return None
 
     crop_data = data[matched]
@@ -322,7 +322,7 @@ def get_crop_stages(crop_name: str, dashboard_path: str) -> dict | None:
         return None
 
     matched = _resolve_crop_key(crop_name, data)
-    if not matched or not data[matched]["main_stages"]:
+    if not matched or not data[matched].get("main_stages"):
         return None
 
     phases = []
