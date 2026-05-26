@@ -803,8 +803,12 @@ async def set_stage_preference(payload: StagePreferenceRequest):
     """
     Manually set the current growth stage using a knowledge_uid from GET /preference/stage.
     Computes sowing_date = today - (start_day + day_in_stage) and saves to the farm.
+    Also syncs and updates the latest prediction job's results so UI components are updated.
     """
-    await _farm_repo.get_farm(payload.farm_id)  # 404 guard
+    import json
+    from sqlalchemy import text
+
+    farm = await _farm_repo.get_farm(payload.farm_id)  # 404 guard
 
     stage_row = await CropKnowledgeRepository(engine).get_by_uid(payload.knowledge_uid)
     if not stage_row:
@@ -817,6 +821,56 @@ async def set_stage_preference(payload: StagePreferenceRequest):
     sowing_date = today - timedelta(days=stage_row["start_day"] + payload.day_in_stage)
     await _farm_repo.update_farm_sowing_date(payload.farm_id, sowing_date.isoformat())
 
+    # Update local farm dict representation to resolve new timeline correctly
+    farm["sowing_date"] = sowing_date.isoformat()
+    resolved_stages = await _resolve_flat_stages(farm)
+
+    if resolved_stages:
+        job = await _farm_repo.get_latest_job_with_result(payload.farm_id)
+        if job and job.get("result"):
+            result = job["result"]
+
+            # Map to predicted stages list structure
+            updated_stages = []
+            for s in resolved_stages:
+                updated_stages.append({
+                    "flag": s["flag"],
+                    "stage_name": s["stage_name"].lower().replace(" & ", "_").replace(" ", "_"),
+                    "stage_start": s["stage_start"],
+                    "stage_end": s["stage_end"]
+                })
+
+            current_stage_name = next(
+                (s["stage_name"].lower().replace(" & ", "_").replace(" ", "_")
+                 for s in resolved_stages if s.get("is_current")),
+                "fallow"
+            )
+
+            # Rebuild windows dictionary
+            windows = {}
+            for s in resolved_stages:
+                k = s["stage_name"].lower().replace(" & ", "_").replace(" ", "_")
+                # map basic stages if matching standard key names, else use slug
+                windows[k] = {
+                    "start": s["stage_start"],
+                    "end": s["stage_end"]
+                }
+
+            result["current_stage"] = current_stage_name
+            result["stages"] = updated_stages
+            result["stage_windows"] = {
+                "season_year": today.year,
+                "sowing": sowing_date.isoformat(),
+                "windows": windows
+            }
+
+            # Persist updated VIE results to prediction_jobs table
+            async with engine.begin() as conn:
+                await conn.execute(
+                    text("UPDATE prediction_jobs SET result = cast(:res AS json), updated_at = now() WHERE uid = :uid"),
+                    {"res": json.dumps(result), "uid": job["uid"]}
+                )
+
     return {
         "status":               "ok",
         "user_id":              payload.user_id,
@@ -828,6 +882,7 @@ async def set_stage_preference(payload: StagePreferenceRequest):
         "day_in_stage":         payload.day_in_stage,
         "computed_sowing_date": sowing_date.isoformat(),
     }
+
 
 
 # ── POST /prediction/preference/language ─────────────────────────────────────
