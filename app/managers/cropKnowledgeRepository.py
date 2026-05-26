@@ -235,6 +235,21 @@ class CropKnowledgeRepository:
         d = dict(row._mapping)
         return d if any(v for v in d.values()) else None
 
+    async def get_translations_for_crop(self, crop_name: str, language_code: str) -> dict:
+        """Return a mapping of knowledge_uid → translation dict for a crop + language."""
+        async with self.engine.connect() as conn:
+            rows = (await conn.execute(
+                text(
+                    "SELECT t.knowledge_uid, t.crop_name_local, t.phase_name_local, t.stage_name_local "
+                    "FROM crop_stage_translations t "
+                    "JOIN crop_stage_knowledge k ON k.uid = t.knowledge_uid "
+                    "WHERE LOWER(k.crop_name) = LOWER(:crop) AND t.language_code = :lang"
+                ),
+                {"crop": crop_name, "lang": language_code},
+            )).fetchall()
+        return {r[0]: dict(r._mapping) for r in rows}
+
+
     async def upsert_translation(
         self, knowledge_uid: str, language_code: str, data: dict
     ) -> None:

@@ -90,19 +90,31 @@ def _sowing_from_windows(stage_windows: dict | None) -> date | None:
         return None
 
 
-def _phase_groups(flat: list[dict]) -> list[PhaseGroup]:
+def _phase_groups(flat: list[dict], translations: dict | None = None) -> list[PhaseGroup]:
+    """
+    Group flat sub-stages by phase.
+    `translations` is an optional {knowledge_uid: {phase_name_local, stage_name_local}} map.
+    """
     seen: dict[str, list] = {}
     for s in flat:
         seen.setdefault(s["main_stage"], []).append(s)
     total = len(seen)
     return [
         PhaseGroup(
-            phase_name=phase,
+            phase_name=(
+                (translations or {}).get(
+                    next((s.get("knowledge_uid") for s in subs if s.get("knowledge_uid")), ""),
+                    {}
+                ).get("phase_name_local") or phase
+            ),
             phase_number=i,
             total_phases=total,
             sub_stages=[
                 SubStageEntry(
-                    stage_name=s["stage_name"],
+                    stage_name=(
+                        (translations or {}).get(s.get("knowledge_uid", ""), {}).get("stage_name_local")
+                        or s["stage_name"]
+                    ),
                     status="completed" if s["flag"] == 1 else ("current" if s["is_current"] else "upcoming"),
                     flag=s["flag"],
                     is_current=s["is_current"],
@@ -711,13 +723,45 @@ async def farm_stages(
             dashboard_path=settings.crop_dashboard_path,
         )
 
+    # ── Attach knowledge_uid to each flat stage for translation lookup ────────
+    if tl:
+        all_en_rows = await CropKnowledgeRepository(engine).get_all_for_crop(crop or "")
+        uid_map = {
+            (r["sub_stage_name"].lower(), r["start_day"], r["end_day"]): r["uid"]
+            for r in all_en_rows
+        }
+        for s in tl["stages"]:
+            s["knowledge_uid"] = uid_map.get(
+                (s["stage_name"].lower(), s["start_day"], s["end_day"]), ""
+            )
+
+    # ── Fetch translations if language is not English ─────────────────────────
+    translations: dict = {}
+    if lang != "en" and crop and tl:
+        translations = await CropKnowledgeRepository(engine).get_translations_for_crop(
+            crop_name=crop, language_code=lang
+        )
+        logger.info("/stages | lang=%s crop=%s | %d translation rows fetched", lang, crop, len(translations))
+
+    # ── Translate current_sub_stage label ─────────────────────────────────────
+    current_sub_stage_label = tl["current_sub_stage"] if tl else None
+    if current_sub_stage_label and translations and tl:
+        # Find the stage row whose English name matches current_sub_stage
+        for s in tl["stages"]:
+            if s.get("stage_name", "").lower() == current_sub_stage_label.lower():
+                uid = s.get("knowledge_uid", "")
+                t = translations.get(uid, {})
+                if t.get("stage_name_local"):
+                    current_sub_stage_label = t["stage_name_local"]
+                break
+
     return StagesResponse(
         farm_id=farm_id,
         crop=crop,
         farm_type=farm_type,
-        current_sub_stage=tl["current_sub_stage"] if tl else None,
+        current_sub_stage=current_sub_stage_label,
         days_since_sowing=tl["days_since_sowing"] if tl else None,
-        phases=_phase_groups(tl["stages"]) if tl else [],
+        phases=_phase_groups(tl["stages"], translations) if tl else [],
     )
 
 

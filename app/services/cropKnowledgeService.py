@@ -56,24 +56,35 @@ class CropKnowledgeService:
         Return a flat list of stage entries for the stage-picker dropdown.
         Each entry has explicit keys so the frontend knows exactly what each field represents.
         All filters are optional case-insensitive partial matches.
+        If lang != 'en', applies translated phase_name_local and stage_name_local where available.
         """
         rows = await self._repo.get_all_stages_grouped(
             crop_name=crop_name,
             stage_name=stage_name,
             sub_stage_name=sub_stage_name,
         )
+
+        # Fetch translations for the requested language in one DB call
+        translations: dict = {}
+        if lang != "en" and rows:
+            # Use the first row's crop_name as the anchor (all rows same crop when filtered)
+            effective_crop = crop_name or (rows[0]["crop_name"] if rows else None)
+            if effective_crop:
+                translations = await self._repo.get_translations_for_crop(effective_crop, lang)
+
         return [
             {
                 "uid":           r["uid"],
                 "crop_name":     r["crop_name"],
-                "crop_stage":    r["main_stage"],
-                "crop_substage": r["sub_stage_name"],
+                "crop_stage":    translations.get(r["uid"], {}).get("phase_name_local") or r["main_stage"],
+                "crop_substage": translations.get(r["uid"], {}).get("stage_name_local") or r["sub_stage_name"],
                 "start_day":     r["start_day"],
                 "end_day":       r["end_day"],
                 "days":          list(range(1, r["end_day"] - r["start_day"] + 2)),
             }
             for r in rows
         ]
+
 
     async def get_env_conditions(
         self, *, crop_name: str, main_stage: str,
