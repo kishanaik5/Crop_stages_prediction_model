@@ -152,6 +152,28 @@ class FarmRepository:
             )).fetchone()
         return dict(row._mapping) if row else None
 
+    async def get_recent_successful_job(self, farm_id: str, within_days: int = 7) -> dict | None:
+        """Return the most recent successful job if it was created within `within_days` days."""
+        async with self.engine.connect() as conn:
+            row = (await conn.execute(
+                text(
+                    "SELECT uid, status, s3_csv_url, result, created_at "
+                    "FROM prediction_jobs "
+                    "WHERE farm_id = :farm_id "
+                    "  AND status = 'success' "
+                    "  AND s3_csv_url IS NOT NULL AND s3_csv_url <> '' "
+                    "  AND created_at >= now() - (:days || ' days')::interval "
+                    "ORDER BY created_at DESC LIMIT 1"
+                ),
+                {"farm_id": farm_id, "days": within_days},
+            )).fetchone()
+        if not row:
+            return None
+        d = dict(row._mapping)
+        if d.get("result") and not isinstance(d["result"], dict):
+            d["result"] = json.loads(d["result"])
+        return d
+
     async def complete_fetch_job(self, job_uid: str, s3_csv_url: str) -> None:
         async with self.engine.begin() as conn:
             await conn.execute(
