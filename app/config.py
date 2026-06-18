@@ -47,7 +47,7 @@ class Settings(BaseSettings):
 
     # Gemini API – used to fill missing pest/disease data via LLM
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
-    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
     aws_access_key_id: str = os.getenv("AWS_ACCESS_KEY_ID", "")
     aws_secret_access_key: str = os.getenv("AWS_SECRET_ACCESS_KEY", "")
     region_name: str = os.getenv("REGION_NAME", "ap-south-1")
