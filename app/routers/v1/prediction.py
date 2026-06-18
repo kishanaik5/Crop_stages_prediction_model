@@ -480,16 +480,40 @@ async def farm_stages(
             phases=_phase_groups(flat),
         )
 
-    # Attach knowledge_uid to each stage for translation lookup
+    # Attach knowledge_uid to each stage for translation lookup.
+    # CSV stage names (from _clean_name) often differ from DB sub_stage_name, so we use
+    # a two-tier lookup:
+    #   1. Exact match on (stage_name, start_day, end_day)
+    #   2. Fuzzy: match by (start_day, end_day) window, then pick the closest DB name
     all_en_rows = await CropKnowledgeRepository(engine).get_all_for_crop(crop)
-    uid_map = {
+    uid_map_exact = {
         (r["sub_stage_name"].lower(), r["start_day"], r["end_day"]): r["uid"]
         for r in all_en_rows
     }
+    # Secondary index: (start_day, end_day) → list of (db_name_lower, uid)
+    uid_map_window: dict[tuple[int, int], list[tuple[str, str]]] = {}
+    for r in all_en_rows:
+        key = (r["start_day"], r["end_day"])
+        uid_map_window.setdefault(key, []).append((r["sub_stage_name"].lower(), r["uid"]))
+
+    def _resolve_uid(stage_name: str, start_day: int, end_day: int) -> str:
+        csv_name = stage_name.lower()
+        # Tier 1: exact match
+        exact = uid_map_exact.get((csv_name, start_day, end_day))
+        if exact:
+            return exact
+        # Tier 2: same day-window, fuzzy name match (substring either direction)
+        candidates = uid_map_window.get((start_day, end_day), [])
+        for db_name, uid in candidates:
+            if db_name in csv_name or csv_name in db_name:
+                return uid
+        # Tier 3: single candidate for this window — assume it's the same stage
+        if len(candidates) == 1:
+            return candidates[0][1]
+        return ""
+
     for s in tl["stages"]:
-        s["knowledge_uid"] = uid_map.get(
-            (s["stage_name"].lower(), s["start_day"], s["end_day"]), ""
-        )
+        s["knowledge_uid"] = _resolve_uid(s["stage_name"], s["start_day"], s["end_day"])
 
     # Fetch translations if needed
     translations: dict = {}
