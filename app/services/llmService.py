@@ -189,6 +189,16 @@ Stages to translate ({n} total):
 
 # ── shared Gemini caller ──────────────────────────────────────────────────────
 
+def _extract_json(resp_json: dict) -> str:
+    """Pull the JSON text out of a Gemini response, stripping markdown fences if present."""
+    raw = resp_json["candidates"][0]["content"]["parts"][0]["text"].strip()
+    if raw.startswith("```"):
+        raw = raw.split("```")[1]
+        if raw.startswith("json"):
+            raw = raw[4:]
+    return raw
+
+
 async def _call_gemini(prompt: str, fallback: dict, api_key: str, model: str) -> dict:
     if not api_key:
         logger.warning("GEMINI_API_KEY not set — skipping LLM call")
@@ -198,9 +208,10 @@ async def _call_gemini(prompt: str, fallback: dict, api_key: str, model: str) ->
         "system_instruction": {"parts": [{"text": _SYSTEM}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "maxOutputTokens": 2048,
+            "maxOutputTokens": 4096,
             "temperature": 0.2,
             "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
 
@@ -220,12 +231,7 @@ async def _call_gemini(prompt: str, fallback: dict, api_key: str, model: str) ->
         return fallback.copy()
 
     try:
-        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
-        data = json.loads(raw)
+        data = json.loads(_extract_json(resp.json()))
     except (KeyError, IndexError, json.JSONDecodeError) as e:
         logger.error("Failed to parse Gemini response: %s", e)
         return fallback.copy()
@@ -277,9 +283,10 @@ async def generate_crop_stages_structure(
         "system_instruction": {"parts": [{"text": _SYSTEM}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "maxOutputTokens": 2048,
+            "maxOutputTokens": 4096,
             "temperature": 0.2,
             "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
 
@@ -291,12 +298,7 @@ async def generate_crop_stages_structure(
                 headers={"content-type": "application/json"},
             )
             resp.raise_for_status()
-        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
-        stages = json.loads(raw).get("stages", [])
+        stages = json.loads(_extract_json(resp.json())).get("stages", [])
         logger.info("generate_crop_stages_structure | crop=%s | %d stages returned from Gemini",
                     crop_name, len(stages))
         return stages
@@ -424,6 +426,7 @@ async def generate_all_translations(
             "maxOutputTokens": 8192,
             "temperature": 0.2,
             "responseMimeType": "application/json",
+            "thinkingConfig": {"thinkingBudget": 0},
         },
     }
 
@@ -440,12 +443,7 @@ async def generate_all_translations(
         return []
 
     try:
-        raw = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"):
-                raw = raw[4:]
-        returned = json.loads(raw).get("stages", [])
+        returned = json.loads(_extract_json(resp.json())).get("stages", [])
     except (KeyError, IndexError, json.JSONDecodeError) as e:
         logger.error("Failed to parse Gemini bulk translation for %s lang=%s: %s", crop_name, language_code, e)
         return []
