@@ -1,3 +1,4 @@
+from datetime import date
 from typing import Optional
 from pydantic import BaseModel
 
@@ -24,7 +25,7 @@ class CropPreferenceRequest(BaseModel):
 class StagePreferenceRequest(BaseModel):
     user_id: str
     farm_id: str
-    sowing_date: str    # ISO date the farmer sowed e.g. "2026-03-15"
+    sowing_date: date   # ISO date the farmer sowed e.g. "2026-03-15" (YYYY-MM-DD)
 
 
 class LanguagePreferenceRequest(BaseModel):

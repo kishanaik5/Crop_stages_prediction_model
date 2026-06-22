@@ -584,12 +584,7 @@ async def set_stage_preference(payload: StagePreferenceRequest):
     """
     await _farm_repo.get_farm(payload.farm_id)
 
-    sowing_date = _parse_date(payload.sowing_date)
-    if not sowing_date:
-        raise HTTPException(
-            status_code=422,
-            detail=f"Invalid sowing_date '{payload.sowing_date}'. Use ISO format: YYYY-MM-DD.",
-        )
+    sowing_date = payload.sowing_date  # already a date, validated by Pydantic
 
     await _farm_repo.update_farm_sowing_date(payload.farm_id, sowing_date.isoformat())
 
