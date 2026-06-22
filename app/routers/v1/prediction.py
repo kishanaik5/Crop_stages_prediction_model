@@ -420,14 +420,42 @@ async def get_job_status(
             "message": "Data fetch failed. Call POST /prediction/fetch-data to retry.",
         }
 
-    result = job.get("result") or {}
-    return {
+    result      = job.get("result") or {}
+    sowing_date = _parse_date(farm.get("sowing_date"))
+
+    response = {
         "uid":               job["uid"],
         "farm_id":           farm_id,
         "status":            "success",
         "satellite_records": result.get("satellite_records", 0),
         "s3_csv_url":        job.get("s3_csv_url"),
+        "sowing_date":       sowing_date.isoformat() if sowing_date else None,
+        "current_sub_stage": None,
+        "days_since_sowing": None,
+        "phases":            [],
     }
+
+    if not sowing_date:
+        response["message"] = "No sowing date set. Use POST /preference/stage with your sowing date first."
+        return response
+
+    flat = await _resolve_flat_stages(farm)
+    if not flat:
+        response["message"] = f"No stage data for crop '{farm.get('crop')}'."
+        return response
+
+    today = datetime.now(timezone.utc).date()
+    translations: dict = {}
+    if lang != "en" and farm.get("crop"):
+        translations = await CropKnowledgeRepository(engine).get_translations_for_crop(
+            crop_name=farm["crop"], language_code=lang
+        )
+
+    current = _current_sub_stage(flat, growth_stage_hint=farm.get("growth_stage"))
+    response["current_sub_stage"] = current["stage_name"] if current else None
+    response["days_since_sowing"] = (today - sowing_date).days
+    response["phases"] = [p.dict() for p in _phase_groups(flat, translations)]
+    return response
 
 
 # ── GET /prediction/{farm_id}/stages ─────────────────────────────────────────
