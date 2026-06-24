@@ -75,6 +75,48 @@ class FarmRepository:
             )
         return job_uid
 
+    async def save_stage_result(self, user_uid: str, farm_id: str, result: dict) -> str:
+        """
+        Persist a directly-computed stage result to prediction_jobs.
+
+        No satellite fetch and no S3 link are involved — s3_csv_url stays empty.
+        Reuses the latest job row for the farm if one exists (so polling /jobs
+        does not spawn duplicate rows), otherwise inserts a new one.
+        """
+        existing = await self.get_latest_job(farm_id)
+        if existing:
+            job_uid = existing["uid"]
+            async with self.engine.begin() as conn:
+                await conn.execute(
+                    text(
+                        "UPDATE prediction_jobs "
+                        "SET status = 'success', "
+                        "    result = cast(:result AS json), "
+                        "    s3_csv_url = '', "
+                        "    updated_at = now() "
+                        "WHERE uid = :uid"
+                    ),
+                    {"result": json.dumps(result), "uid": job_uid},
+                )
+            return job_uid
+
+        job_uid = f"prediction_jobs_{uuid4()}"
+        async with self.engine.begin() as conn:
+            await conn.execute(
+                text(
+                    "INSERT INTO prediction_jobs "
+                    "(uid, user_uid, farm_id, status, s3_csv_url, result, created_at) "
+                    "VALUES (:uid, :user_uid, :farm_id, 'success', '', cast(:result AS json), now())"
+                ),
+                {
+                    "uid": job_uid,
+                    "user_uid": user_uid,
+                    "farm_id": farm_id,
+                    "result": json.dumps(result),
+                },
+            )
+        return job_uid
+
     async def get_job(self, job_uid: str) -> dict | None:
         async with self.engine.connect() as conn:
             row = (await conn.execute(

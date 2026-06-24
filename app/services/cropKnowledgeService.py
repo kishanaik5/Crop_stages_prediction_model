@@ -114,6 +114,41 @@ class CropKnowledgeService:
 
         return env
 
+    async def ensure_crop_translations(self, crop_name: str, language_code: str) -> dict:
+        """
+        Ensure translations exist for ALL stored stages of a crop in `language_code`,
+        generating + caching them via Gemini on a miss. Returns a mapping of
+        knowledge_uid → translation dict (the same shape get_translations_for_crop returns).
+
+        Used by the stages / jobs endpoints so localized output does not depend on a
+        pest/disease call having been made first in that language.
+        """
+        if language_code == "en":
+            return {}
+
+        all_rows = await self._repo.get_all_for_crop(crop_name)
+        if not all_rows:
+            return {}
+
+        existing = await self._repo.get_translations_for_crop(crop_name, language_code)
+        if existing and all(r["uid"] in existing for r in all_rows):
+            return existing
+
+        logger.info("ensure_crop_translations | miss → translating %d stages | crop=%s lang=%s",
+                    len(all_rows), crop_name, language_code)
+        all_translations = await generate_all_translations(
+            crop_name=crop_name, rows=all_rows, language_code=language_code,
+            api_key=self._api_key, model=self._model,
+        )
+        if all_translations:
+            try:
+                await self._repo.bulk_upsert_translations(language_code, all_translations)
+            except Exception as exc:
+                logger.warning("ensure_crop_translations | bulk upsert failed | crop=%s lang=%s | error=%s",
+                               crop_name, language_code, exc)
+
+        return await self._repo.get_translations_for_crop(crop_name, language_code)
+
     async def get_translation(self, row: dict, language_code: str) -> dict:
         """
         Return localized version of a knowledge row.
@@ -168,21 +203,19 @@ class CropKnowledgeService:
             target_translation.pop("knowledge_uid", None)
             return {**row, **target_translation}
 
-        # --- FALLBACK ---
+        # --- FALLBACK: translate just the requested stage ---
         logger.warning("crop_stage_translations | bulk translate returned no results, falling back to single translation | stage=%s", row.get("sub_stage_name"))
-
-        pest_text    = f"{row.get('susceptible_pests', '')} | {row.get('pest_management', '')}"
-        disease_text = f"{row.get('susceptible_diseases', '')} | {row.get('disease_management', '')}"
-        env_raw      = row.get("env_conditions") or ""
-        env_text     = env_raw if isinstance(env_raw, str) else str(env_raw)
 
         translation = await translate_stage_knowledge(
             crop_name=crop_name,
             phase_name=row.get("main_stage", ""),
             stage_name=row.get("sub_stage_name", ""),
-            pest_text=pest_text,
-            disease_text=disease_text,
-            env_text=env_text,
+            susceptible_pests=row.get("susceptible_pests") or "",
+            pest_risk_factors=row.get("pest_risk_factors") or "",
+            pest_management=row.get("pest_management") or "",
+            susceptible_diseases=row.get("susceptible_diseases") or "",
+            disease_risk_factors=row.get("disease_risk_factors") or "",
+            disease_management=row.get("disease_management") or "",
             language_code=language_code,
             api_key=self._api_key,
             model=self._model,

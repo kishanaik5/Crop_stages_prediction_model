@@ -423,7 +423,7 @@ async def generate_all_translations(
         "system_instruction": {"parts": [{"text": _SYSTEM}]},
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "generationConfig": {
-            "maxOutputTokens": 8192,
+            "maxOutputTokens": 32768,
             "temperature": 0.2,
             "responseMimeType": "application/json",
             "thinkingConfig": {"thinkingBudget": 0},
