@@ -561,9 +561,10 @@ async def get_job_status(
     total_days  = max((s["end_day"] for s in flat), default=0)
     current_day = max(0, (today - sowing_date).days)
 
-    # ── susceptibility from knowledge row ─────────────────────────────────────
-    pest_alert    = None
-    disease_alert = None
+    # ── susceptibility + translation ──────────────────────────────────────────
+    pest_alert        = None
+    disease_alert     = None
+    stage_name_local  = stage_name   # will be overwritten below if lang != en
 
     knowledge_row = await _knowledge_svc.get_by_window(
         crop_name=crop,
@@ -577,23 +578,36 @@ async def get_job_status(
 
     if knowledge_row:
         if lang != "en":
-            translated    = await _knowledge_svc.get_translation(knowledge_row, lang)
-            pest_alert    = translated.get("pest_data_local")    or knowledge_row.get("susceptible_pests")
-            disease_alert = translated.get("disease_data_local") or knowledge_row.get("susceptible_diseases")
+            translated = await _knowledge_svc.get_translation(knowledge_row, lang)
+            # phase_name_local  → translated main-stage / stage_name in response
+            # susceptible_pests / susceptible_diseases are stored already-translated
+            #   in crop_stage_translations (not as a separate _local field)
+            stage_name_local  = (
+                translated.get("phase_name_local")
+                or translated.get("stage_name_local")
+                or stage_name
+            )
+            pest_alert    = translated.get("susceptible_pests")    or knowledge_row.get("susceptible_pests")
+            disease_alert = translated.get("susceptible_diseases") or knowledge_row.get("susceptible_diseases")
         else:
             pest_alert    = knowledge_row.get("susceptible_pests")
             disease_alert = knowledge_row.get("susceptible_diseases")
 
-    # ── persist job record ────────────────────────────────────────────────────
+    # ── persist job record (store localized values when lang != en) ───────────
     result = {
-        "crop":              crop,
-        "sowing_date":       sowing_date.isoformat(),
-        "current_sub_stage": current["stage_name"],
-        "days_since_sowing": current_day,
-        "stage_name":        stage_name,
-        "stage_number":      stage_number,
+        "crop":               crop,
+        "sowing_date":        sowing_date.isoformat(),
+        "current_sub_stage":  current["stage_name"],
+        "days_since_sowing":  current_day,
+        "stage_name":         stage_name_local,   # localized if lang != en
+        "stage_number":       stage_number,
         "total_stage_number": total_stage_number,
-        "total_days":        total_days,
+        "total_days":         total_days,
+        "language":           lang,
+        "stage_susceptibility": {
+            "pest_alert":    pest_alert,
+            "disease_alert": disease_alert,
+        },
     }
     job_uid = await _farm_repo.save_stage_result(user_uid, farm_id, result)
 
@@ -604,7 +618,7 @@ async def get_job_status(
         "status":            "success",
         "total_days":        total_days,
         "current_day":       current_day,
-        "stage_name":        stage_name,
+        "stage_name":        stage_name_local,    # localized if lang != en
         "stage_number":      stage_number,
         "total_stage_number": total_stage_number,
         "stage_susceptibility": {
