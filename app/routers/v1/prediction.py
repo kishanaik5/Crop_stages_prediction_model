@@ -507,26 +507,112 @@ async def get_job_status(
     lang:    str = Query(default="en"),
 ):
     """
-    Return the crop-stage status for a farm, computed directly from the
-    farmer-provided sowing_date (set via POST /preference/stage). No satellite
-    fetch / S3 involved. The computed result is persisted to prediction_jobs
-    (status=success, no s3_csv_url) and the row uid is returned.
+    Return the crop-stage status for a farm in the prod-compatible response shape.
+    Computed directly from the farmer-provided sowing_date — no satellite / S3 involved.
+
+    Response mirrors the original prod format:
+      uid, farm_id, status, total_days, current_day, stage_name,
+      stage_number, total_stage_number, stage_susceptibility {pest_alert, disease_alert}, language
     """
-    farm = await _farm_repo.get_farm(farm_id)
+    farm     = await _farm_repo.get_farm(farm_id)
     user_uid = farm.get("user_uid") or user_id
+    crop     = farm.get("crop")
+    today    = datetime.now(timezone.utc).date()
 
-    response = await _build_stage_payload(farm, farm_id, lang)
-
-    if response["status"] == "success":
-        result = {
-            "crop":              farm.get("crop"),
-            "sowing_date":       response["sowing_date"],
-            "current_sub_stage": response["current_sub_stage"],
-            "days_since_sowing": response["days_since_sowing"],
-            "phases":            response["phases"],
+    # ── pending: no sowing date ───────────────────────────────────────────────
+    sowing_date = _parse_date(farm.get("sowing_date"))
+    if not sowing_date:
+        return {
+            "uid":     None,
+            "farm_id": farm_id,
+            "status":  "pending",
+            "message": "No sowing date set. Use POST /preference/stage with your sowing date first.",
         }
-        response["uid"] = await _farm_repo.save_stage_result(user_uid, farm_id, result)
-    return response
+
+    # ── resolve flat stages ───────────────────────────────────────────────────
+    flat = await _resolve_flat_stages(farm)
+    if not flat:
+        return {
+            "uid":     None,
+            "farm_id": farm_id,
+            "status":  "pending",
+            "message": f"No stage data for crop '{crop}'.",
+        }
+
+    # ── current sub-stage ─────────────────────────────────────────────────────
+    current = _current_sub_stage(flat, growth_stage_hint=farm.get("growth_stage"))
+    if not current:
+        current = flat[0]
+
+    # ── stage_number / total_stage_number (based on unique main phases) ───────
+    phase_order: list[str] = []
+    for s in flat:
+        if s["main_stage"] not in phase_order:
+            phase_order.append(s["main_stage"])
+
+    total_stage_number = len(phase_order)
+    stage_name         = current["main_stage"]
+    try:
+        stage_number = phase_order.index(stage_name) + 1
+    except ValueError:
+        stage_number = 1
+
+    # ── total_days / current_day ──────────────────────────────────────────────
+    total_days  = max((s["end_day"] for s in flat), default=0)
+    current_day = max(0, (today - sowing_date).days)
+
+    # ── susceptibility from knowledge row ─────────────────────────────────────
+    pest_alert    = None
+    disease_alert = None
+
+    knowledge_row = await _knowledge_svc.get_by_window(
+        crop_name=crop,
+        main_stage=current["main_stage"],
+        sub_stage_name=current["stage_name"],
+        start_day=current["start_day"],
+        end_day=current["end_day"],
+        language_code=lang,
+        all_stages=flat,
+    ) if crop else None
+
+    if knowledge_row:
+        if lang != "en":
+            translated    = await _knowledge_svc.get_translation(knowledge_row, lang)
+            pest_alert    = translated.get("pest_data_local")    or knowledge_row.get("susceptible_pests")
+            disease_alert = translated.get("disease_data_local") or knowledge_row.get("susceptible_diseases")
+        else:
+            pest_alert    = knowledge_row.get("susceptible_pests")
+            disease_alert = knowledge_row.get("susceptible_diseases")
+
+    # ── persist job record ────────────────────────────────────────────────────
+    result = {
+        "crop":              crop,
+        "sowing_date":       sowing_date.isoformat(),
+        "current_sub_stage": current["stage_name"],
+        "days_since_sowing": current_day,
+        "stage_name":        stage_name,
+        "stage_number":      stage_number,
+        "total_stage_number": total_stage_number,
+        "total_days":        total_days,
+    }
+    job_uid = await _farm_repo.save_stage_result(user_uid, farm_id, result)
+
+    # ── prod-compatible response ──────────────────────────────────────────────
+    return {
+        "uid":               job_uid,
+        "farm_id":           farm_id,
+        "status":            "success",
+        "total_days":        total_days,
+        "current_day":       current_day,
+        "stage_name":        stage_name,
+        "stage_number":      stage_number,
+        "total_stage_number": total_stage_number,
+        "stage_susceptibility": {
+            "pest_alert":    pest_alert,
+            "disease_alert": disease_alert,
+        },
+        "language": lang,
+    }
 
 
 # ── GET /prediction/{farm_id}/stages ─────────────────────────────────────────
