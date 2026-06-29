@@ -1,0 +1,492 @@
+"id","crop_name","category","lan_kan","lan_hin","lan_mar","lan_tel","lan_tam","lan_guj","lan_urd","lan_ban","lan_ori","lan_mal","lan_pun","image_url"
+usr_crp_001,Abaca,Fiber,ಅಬಾಕಾ,अबाका,अबाका,అబాకా,அபாகா,અબાકા,اباکا,আবাকা,ଆବାକା,അബാക്ക,ਅਬਾਕਾ,https://cdn.kissansampurna.com/crops/abaca.png
+usr_crp_002,Absinthe,Medicinal & Aromatic,ಅಬ್ಸಿಂಥ್,एब्सिन्थ,अॅब्सिंथ,అబ్సింత్,அப்சிந்த்,એબ્સિન્થ,ایبسنتھ,অ্যাবসিন্থ,ଆବସିନ୍ଥ,അബ്സിന്ത്,ਐਬਸਿੰਥ,https://cdn.kissansampurna.com/crops/absinthe.png
+usr_crp_003,Acerola,Fruit,ಅಸೆರೋಲಾ,एसेरोला,अॅसेरोला,అసెరోలా,அசெரோலா,એસેરોલા,ایسرولا,অ্যাসেরোলা,ଆସେରୋଲା,അസെറോള,ਐਸੇਰੋਲਾ,https://cdn.kissansampurna.com/crops/acerola.png
+usr_crp_004,Ackee,Fruit,ಅಕೀ,अकी,अकी,అకీ,அக்கீ,અકી,اکی,একি,ଆକି,അക്കി,ਅਕੀ,https://cdn.kissansampurna.com/crops/ackee.png
+usr_crp_005,Adzuki bean,Pulse,ಅಜುಕಿ ಬೀನ್ಸ್,अज़ुकी बीन,अझुकी बीन,అజుకి బీన్,அசுகி பீன்ஸ்,અઝુકી બીન,ازوکی بین,আজুকি বিন,ଆଜୁକି ବିନ୍,അസുക്കി ബീൻ,ਅਜ਼ੂਕੀ ਬੀਨ,https://cdn.kissansampurna.com/crops/adzuki_bean.png
+usr_crp_006,African Plum,Fruit,ಆಫ್ರಿಕನ್ ಪ್ಲಮ್,अफ्रीकी आलूबुखारा,आफ्रिकन प्लम,ఆఫ్రికన్ ప్లమ్,ஆப்பிரிக்க பிளம்,આફ્રિકન પ્લમ,افریقی آلوبخارا,আফ্রিকান প্লাম,ଆଫ୍ରିକୀୟ ପ୍ଲମ୍,ആഫ്രിക്കൻ പ്ലം,ਅਫ਼ਰੀਕੀ ਆਲੂਬੁਖਾਰਾ,https://cdn.kissansampurna.com/crops/african_plum.png
+usr_crp_007,Agathi,Vegetable,ಅಗಸೆ,अगस्त,अगस्ती,అవిశె,அகத்தி,અગથિયો,اگست,অগস্তি,ଅଗସ୍ତି,അഗത്തി,ਅਗਸਤ,https://cdn.kissansampurna.com/crops/agathi.png
+usr_crp_008,Air Potato,Vegetable,ಗಾಳಿ ಆಲೂಗಡ್ಡೆ,हवाई आलू,हवाई बटाटा,ఎయిర్ పొటాటో,காற்று உருளைக்கிழங்கு,એર પોટેટો,ہوائی آلو,এয়ার পটেটো,ବାୟୁ ଆଳୁ,എയർ പൊട്ടറ്റോ,ਏਅਰ ਆਲੂ,https://cdn.kissansampurna.com/crops/air_potato.png
+usr_crp_009,Ajwain,Spice,ಓಮ,अजवाइन,ओवा,వాము,ஓமம்,અજમો,اجوائن,জোয়ান,ଜୁଆଣୀ,അയമോദകം,ਅਜਵਾਇਣ,https://cdn.kissansampurna.com/crops/ajwain.png
+usr_crp_010,Alasande Gram,Pulse,ಅಲಸಂದೆ,लोबिया,चवळी,అలసందలు,தட்டைப்பயறு,ચોળા,لوبیا,বরবটি,ବରବଟି,വൻപയർ,ਲੋਬੀਆ,https://cdn.kissansampurna.com/crops/alasande_gram.png
+usr_crp_011,Alfalfa,Fodder,ಅಲ್ಫಾಲ್ಫಾ,रिजका,लसूणघास,అల్ఫాల్ఫా,அல்பால்பா,રજકો,رجکہ,আলফালফা,ଆଲଫାଲଫା,അൽഫാൽഫ,ਰਿਜਕਾ,https://cdn.kissansampurna.com/crops/alfalfa.png
+usr_crp_012,Almond,Fruit,ಬಾದಾಮಿ,बादाम,बदाम,బాదం,பாதாம்,બદામ,بادام,কাঠবাদাম,ବାଦାମ,ബദാം,ਬਦਾਮ,https://cdn.kissansampurna.com/crops/almond.png
+usr_crp_013,Aloe vera,Medicinal & Aromatic,ಲೋಳೆಸರ,एलोवेरा,कोरफड,కలబంద,கற்றாழை,કુંવારપાઠું,ایلو ویرا,ঘৃতকুমারী,ଘୃତକୁମାରୀ,കറ്റാർവാഴ,ਕੁਆਰਗੰਦਲ,https://cdn.kissansampurna.com/crops/aloe_vera.png
+usr_crp_014,Alsandikai,Pulse,ಅಲಸಂದೆ ಕಾಯಿ,अलसंदिकाई,अलसंदीकाय,అలసందికాయ,அல்சண்டிக்காய்,અલસંદીકાય,السندیکائی,আলসান্দিকাই,ଅଲସାଣ୍ଡିକାଇ,അൽസാൻഡിക്കായ്,ਅਲਸੰਦੀਕਾਈ,https://cdn.kissansampurna.com/crops/alsandikai.png
+usr_crp_015,Amaltas,Timber,ಕಕ್ಕೆ ಮರ,अमलतास,बाहवा,రేల,கொன்றை,ગરમાળો,املتاس,সোনালু,ସୁନାରି,കണിക്കൊന്ന,ਅਮਲਤਾਸ,https://cdn.kissansampurna.com/crops/amaltas.png
+usr_crp_016,Amaranth,Vegetable,ರಾಜಗಿರಿ,चौलाई,राजगिरा,తోటకూర,அரைக்கீரை,રાજગરો,چولائی,নটে শাক,ମାରିଷ,ചീര,ਚੌਲਾਈ,https://cdn.kissansampurna.com/crops/amaranth.png
+usr_crp_017,Ambada Seed,Fiber,ಅಂಬಾಡಾ ಬೀಜ,अम्बाड़ा बीज,अंबाडी बी,గోంగూర బీజం,புளிச்சக்கீரை விதை,અંબાડા બીજ,امباڈا بیج,আমবাদা বীজ,ଅମ୍ବାଡ଼ା ବୀଜ,അംബാഡ വിത്ത്,ਅੰਬਾੜਾ ਬੀਜ,https://cdn.kissansampurna.com/crops/ambada_seed.png
+usr_crp_018,Ambarella,Fruit,ಅಂಬರೆಲ್ಲಾ,अम्बरेला,अंबरेला,అంబరెల్లా,மாங்காய்,અંબરેલા,امبریلا,আমড়া,ଆମ୍ବୁଲା,അമ്പഴം,ਅੰਬਰੇਲਾ,https://cdn.kissansampurna.com/crops/ambarella.png
+usr_crp_019,Amla,Fruit,ನೆಲ್ಲಿಕಾಯಿ,आंवला,आवळा,ఉసిరి,நெல்லிக்காய்,આમળાં,آملہ,আমলা,ଆମ୍ବଳା,നെല്ലിക്ക,ਆਂਵਲਾ,https://cdn.kissansampurna.com/crops/amla.png
+usr_crp_020,Amphophalus,Vegetable,ಸುವರ್ಣಗಡ್ಡೆ,जिमीकंद,सुरण,కంద,கருணைக்கிழங்கு,સૂરણ,زمین کند,ওল,ଓଲୁଅ,ചേന,ਜ਼ਿਮੀਕੰਦ,https://cdn.kissansampurna.com/crops/amphophalus.png
+usr_crp_021,Amtekayi,Fruit,ಅಮಟೆಕಾಯಿ,अमटेकायी,अमटेकाय,అమ్టేకాయి,அம்டேக்காய்,અમટેકાય,امٹیکائی,আমতেকাই,ଆମଟେକାୟି,അംടെക്കായി,ਅਮਟੇਕਾਈ,https://cdn.kissansampurna.com/crops/amtekayi.png
+usr_crp_022,Anise seeds,Spice,ಸೋಂಪು,सौंफ,बडीशेप,సోపు,சோம்பு,વરિયાળી,سونف,মৌরি,ମୌରି,പെരുംജീരകം,ਸੌਂਫ,https://cdn.kissansampurna.com/crops/anise_seeds.png
+usr_crp_023,Antawala,Vegetable,ಅಂಟಾವಲ,अंतावाला,अंतावला,అంటావల,அண்டாவலா,અંતાવાલા,انتاولا,আন্তাওয়ালা,ଅନ୍ତାୱାଲା,അന്റാവല,ਅੰਤਾਵਾਲਾ,https://cdn.kissansampurna.com/crops/antawala.png
+usr_crp_024,Anthorium,Flower,ಆಂಥೂರಿಯಂ,एन्थूरियम,अँथुरियम,ఆంథూరియం,அந்தூரியம்,એન્થુરિયમ,اینتھوریم,অ্যান্থুরিয়াম,ଆନ୍ଥୁରିୟମ,ആന്തൂറിയം,ਐਂਥੂਰੀਅਮ,https://cdn.kissansampurna.com/crops/anthorium.png
+usr_crp_025,Apple,Fruit,ಸೇಬು,सेब,सफरचंद,ఆపిల్,ஆப்பிள்,સફરજન,سیب,আপেল,ଆପେଲ୍,ആപ്പിൾ,ਸੇਬ,https://cdn.kissansampurna.com/crops/apple.png
+usr_crp_026,Apricot,Fruit,ಜರ್ದಾಲು,खुबानी,जर्दाळू,ఖుబానీ,சர்க்கரை பாதாமி,જરદાળુ,خوبانی,খুবানি,ଖୁବାନୀ,അപ്രിക്കോട്ട്,ਖੂਬਾਨੀ,https://cdn.kissansampurna.com/crops/apricot.png
+usr_crp_027,Araza,Fruit,ಅರಾಜಾ,अराजा,अराझा,అరాజా,அராசா,અરાઝા,ارازا,আরাজা,ଆରାଜା,അറാസ,ਅਰਾਜ਼ਾ,https://cdn.kissansampurna.com/crops/araza.png
+usr_crp_028,Arecanut,Plantation,ಅಡಿಕೆ,सुपारी,सुपारी,వక్క,பாக்கு,સોપારી,سپاری,সুপারি,ଗୁଆ,അടയ്ക്ക,ਸੁਪਾਰੀ,https://cdn.kissansampurna.com/crops/arecanut.png
+usr_crp_029,Arrowroot,Vegetable,ಕೂವೆ,अरारोट,आरारूट,పాలతీగ,அரோரூட்,અરરૂટ,اراروٹ,আরারুট,ଅରାରୁଟ,കൂവ,ਅਰਾਰੋਟ,https://cdn.kissansampurna.com/crops/arrowroot.png
+usr_crp_030,Artichoke,Vegetable,ಆರ್ಟಿಚೋಕ್,हाथीचक,आर्टिचोक,ఆర్టిచోక్,ஆர்ட்டிசோக்,આર્ટિચોક,ہاتھی چک,আর্টিচোক,ଆର୍ଟିଚୋକ୍,ആർട്ടിച്ചോക്ക്,ਆਰਟੀਚੋਕ,https://cdn.kissansampurna.com/crops/artichoke.png
+usr_crp_031,Arugula,Vegetable,ಅರುಗುಲಾ,अरुगुला,अरुगुला,అరుగులా,அருகுலா,અરુગુલા,اروگولا,আরুগুলা,ଆରୁଗୁଲା,അരുഗുല,ਅਰੁਗੁਲਾ,https://cdn.kissansampurna.com/crops/arugula.png
+usr_crp_032,Asafoetida,Spice,ಇಂಗು,हींग,हिंग,ఇంగువ,பெருங்காயம்,હિંગ,ہینگ,হিং,ହିଙ୍ଗ,കായം,ਹਿੰਗ,https://cdn.kissansampurna.com/crops/asafoetida.png
+usr_crp_033,Asalia,Oilseed,ಅಸಾಲಿಯಾ,असालिया,असालिया,అసాలియా,அசாலியா,અસાલિયા,اسالیا,আসালিয়া,ଅସାଲିଆ,അസാലിയ,ਅਸਾਲੀਆ,https://cdn.kissansampurna.com/crops/asalia.png
+usr_crp_034,Ash gourd,Vegetable,ಬೂದುಗುಂಬಳ,पेठा,कोहळा,బూడిద గుమ్మడికాయ,சாம்பல் பூசணி,કોળું,پیٹھا,চালকুমড়া,ପାଣି କଖାରୁ,കുമ്പളങ്ങ,ਪੇਠਾ,https://cdn.kissansampurna.com/crops/ash_gourd.png
+usr_crp_083,Broad bean,Vegetable,ಅವರೆಕಾಳು,बाकला,पावटा,చిక్కుడు,அவரைக்காய்,વાલ,باقلا,শিম,ବାକଲା,അമരക്ക,ਬਾਕਲਾ,https://cdn.kissansampurna.com/crops/broad_bean.png
+usr_crp_035,Ashwagandha,Medicinal & Aromatic,ಅಶ್ವಗಂಧ,अश्वगंधा,अश्वगंधा,అశ్వగంధ,அமுக்கரா,અશ્વગંધા,اشوگندھا,অশ্বগন্ধা,ଅଶ୍ୱଗନ୍ଧା,അശ്വഗന്ധ,ਅਸ਼ਵਗੰਧਾ,https://cdn.kissansampurna.com/crops/ashwagandha.png
+usr_crp_036,Asparagus,Vegetable,ಶತಾವರಿ,शतावरी,शतावरी,శతావరి,தண்ணீர்விட்டான்,શતાવરી,ہلیون,শতমূলী,ଶତାବରୀ,ശതാവരി,ਸ਼ਤਾਵਰੀ,https://cdn.kissansampurna.com/crops/asparagus.png
+usr_crp_037,Astera,Flower,ಆಸ್ಟರಾ,एस्टेरा,अॅस्टेरा,ఆస్టెరా,ஆஸ்டெரா,એસ્ટેરા,ایسٹرا,অ্যাস্টেরা,ଆଷ୍ଟେରା,ആസ്റ്റെറ,ਐਸਟੇਰਾ,https://cdn.kissansampurna.com/crops/astera.png
+usr_crp_038,Attikka,Fruit,ಅತ್ತಿಕ್ಕಾ,अंजीर,अंजीर,అత్తిపండు,அத்திப்பழம்,અંજીર,انجیر,ডুমুর,ଡିମିରି,അത്തിപ്പഴം,ਅੰਜੀਰ,https://cdn.kissansampurna.com/crops/attikka.png
+usr_crp_039,Avare Dal,Pulse,ಅವರೆ ಬೇಳೆ,सेम दाल,पावटा डाळ,చిక్కుడు పప్పు,அவரை பருப்பு,વાલ દાળ,سیم دال,শিম ডাল,ଶିମ୍ବ ଡାଲି,അമര പരിപ്പ്,ਸੇਮ ਦਾਲ,https://cdn.kissansampurna.com/crops/avare_dal.png
+usr_crp_040,Avocado,Fruit,ಬೆಣ್ಣೆ ಹಣ್ಣು,एवोकाडो,ॲव्होकॅडो,వెన్న పండు,வெண்ணெய் பழம்,એવોકાડો,ایوکاڈو,অ্যাভোকাডো,ଆଭୋକାଡୋ,വെണ്ണപ്പഴം,ਐਵੋਕਾਡੋ,https://cdn.kissansampurna.com/crops/avocado.png
+usr_crp_041,Baby corn,Vegetable,ಮರಿ ಜೋಳ,बेबी कॉर्न,बेबी कॉर्न,బేబీ కార్న్,குட்டி சோளம்,બેબી કોર્ન,بیبی کارن,বেবি কর্ন,ବେବି କର୍ଣ୍ଣ,ബേബി കോൺ,ਬੇਬੀ ਕੌਰਨ,https://cdn.kissansampurna.com/crops/baby_corn.png
+usr_crp_042,Bael,Fruit,ಬಿಲ್ವ,बेल,बेल,మారేడు,வில்வம்,બીલી,بیل,বেল,ବେଲ,കൂവളം,ਬੇਲ,https://cdn.kissansampurna.com/crops/bael.png
+usr_crp_043,Baheda,Timber,ತಾರೆಕಾಯಿ,बहेड़ा,बहेडा,తాండ్ర,தான்றிக்காய்,બહેડા,بہیڑا,বহেড়া,ବହାଡ଼ା,താന്നിക്ക,ਬਹੇੜਾ,https://cdn.kissansampurna.com/crops/baheda.png
+usr_crp_044,Bajra,Cereal,ಸಜ್ಜೆ,बाजरा,बाजरी,సజ్జలు,கம்பு,બાજરી,باجرہ,বাজরা,ବାଜରା,കമ്പം,ਬਾਜਰਾ,https://cdn.kissansampurna.com/crops/bajra.png
+usr_crp_045,Balekai,Fruit,ಬಾಳೆಕಾಯಿ,कच्चा केला,कच्चे केळे,అరటికాయ,வாழைக்காய்,કાચા કેળા,کچا کیلا,কাঁচা কলা,କଞ୍ଚା କଦଳୀ,പച്ചക്കായ,ਕੱਚਾ ਕੇਲਾ,https://cdn.kissansampurna.com/crops/balekai.png
+usr_crp_046,Bamboo,Timber,ಬಿದಿರು,बांस,बांबू,వెదురు,மூங்கில்,વાંસ,بانس,বাঁশ,ବାଉଁଶ,മുള,ਬਾਂਸ,https://cdn.kissansampurna.com/crops/bamboo.png
+usr_crp_047,Banana,Fruit,ಬಾಳೆಹಣ್ಣು,केला,केळे,అరటిపండు,வாழைப்பழம்,કેળા,کیلا,কলা,କଦଳୀ,വാഴപ്പഴം,ਕੇਲਾ,https://cdn.kissansampurna.com/crops/banana.png
+usr_crp_048,Barley,Cereal,ಜವೆಗೋಧಿ,जौ,जव,బార్లీ,வாற்கோதுமை,જવ,جو,যব,ଯବ,ബാർലി,ਜੌਂ,https://cdn.kissansampurna.com/crops/barley.png
+usr_crp_049,Barnyard millet,Cereal,ಊದಲು,सांवा,भगर,ఊదలు,குதிரைவாலி,મોરૈયો,سانوا,শ্যামা,ଖୀରା,കുതിരവാലി,ਸਾਂਵਾ,https://cdn.kissansampurna.com/crops/barnyard_millet.png
+usr_crp_050,Basil,Medicinal & Aromatic,ತುಳಸಿ,तुलसी,तुळस,తులసి,துளசி,તુલસી,تلسی,তুলসী,ତୁଳସୀ,തുളസി,ਤੁਲਸੀ,https://cdn.kissansampurna.com/crops/basil.png
+usr_crp_051,Bathua,Vegetable,ಬತುವಾ,बथुआ,चाकवत,పప్పుకూర,பருப்புக்கீரை,ચીલ ભાજી,بتھوا,বাথুয়া,ବଥୁଆ,പരിപ്പുചീര,ਬਥੂਆ,https://cdn.kissansampurna.com/crops/bathua.png
+usr_crp_052,Bay leaf,Spice,ಲವಂಗ ಪತ್ರೆ,तेज पत्ता,तमाल पत्र,బిర్యానీ ఆకు,பிரியாணி இலை,તમાલ પત્ર,تیز پتہ,তেজপাতা,ତେଜପତ୍ର,കറിവേപ്പില,ਤੇਜ ਪੱਤਾ,https://cdn.kissansampurna.com/crops/bay_leaf.png
+usr_crp_053,Beans,Vegetable,ಹುರಳಿಕಾಯಿ,फलियाँ,घेवडा,చిక్కుడు,பீன்ஸ்,ફણસી,پھلیاں,বরবটি,ଶିମ୍ବ,ബീൻസ്,ਫਲੀਆਂ,https://cdn.kissansampurna.com/crops/beans.png
+usr_crp_054,"Beet, sugar",Other,ಸಕ್ಕರೆ ಬೀಟ್,चुकंदर (शर्करा),साखर बीट,చక్కెర దుంప,சர்க்கரை வள்ளிக்கிழங்கு,ખાંડ બીટ,چقندر,চিনি বীট,ଚିନି ବିଟ୍,പഞ്ചസാര ബീറ്റ്,ਚੀਨੀ ਚੁਕੰਦਰ,https://cdn.kissansampurna.com/crops/beet_sugar.png
+usr_crp_055,Beetroot,Vegetable,ಬೀಟ್ರೂಟ್,चुकंदर,बीटरूट,బీట్‌రూట్,பீட்ரூட்,બીટ,چقندر,বীট,ବିଟ୍,ബീറ്റ്റൂട്ട്,ਚੁਕੰਦਰ,https://cdn.kissansampurna.com/crops/beetroot.png
+usr_crp_056,Bengal Gram,Pulse,ಕಡಲೆ,चना,हरभरा,శనగలు,கொண்டைக்கடலை,ચણા,چنا,ছোলা,ବୁଟ,കടല,ਛੋਲੇ,https://cdn.kissansampurna.com/crops/bengal_gram.png
+usr_crp_057,Ber,Fruit,ಎಲಚಿಹಣ್ಣು,बेर,बोर,రేగిపండు,இலந்தை,બોર,بیر,কুল,ବଡ଼ କଳି,ലന്തപ്പഴം,ਬੇਰ,https://cdn.kissansampurna.com/crops/ber.png
+usr_crp_058,Berseem,Fodder,ಬರ್ಸೀಮ್,बरसीम,बरसीम,బర్సీమ్,பெர்சீம்,બરસીમ,برسیم,বারসিম,ବରସିମ୍,ബെർസീം,ਬਰਸੀਮ,https://cdn.kissansampurna.com/crops/berseem.png
+usr_crp_059,Betel leaf,Plantation,ವೀಳ್ಯದೆಲೆ,पान,विड्याचे पान,తమలపాకు,வெற்றிலை,પાન,پان,পান,ପାନ,വെറ്റില,ਪਾਨ,https://cdn.kissansampurna.com/crops/betel_leaf.png
+usr_crp_060,Bhui Amlaya,Medicinal & Aromatic,ಭೂಮಿ ಆಮಲಕ,भूमि आंवला,भुई आवळा,నేలఉసిరి,கீழாநெல்லி,ભોંય આમળા,بھومی آملہ,ভুই আমলা,ଭୁଇଁ ଆଁବୁଳା,കീഴാർനെല്ലി,ਭੂਮੀ ਆਂਵਲਾ,https://cdn.kissansampurna.com/crops/bhui_amlaya.png
+usr_crp_061,Big Gram,Pulse,ದೊಡ್ಡ ಕಡಲೆ,बड़ा चना,मोठा हरभरा,పెద్ద శనగలు,பெரிய கடலை,મોટા ચણા,بڑا چنا,বড় ছোলা,ବଡ଼ ଚଣା,വലിയ കടല,ਵੱਡਾ ਛੋਲਾ,https://cdn.kissansampurna.com/crops/big_gram.png
+usr_crp_062,Bignay,Fruit,ಬಿಗ್ನೇ,बिग्ने,बिग्ने,బిగ్నే,பிக்னே,બિગ્ને,بگنے,বিগনে,ବିଗ୍ନେ,ബിഗ്നെ,ਬਿਗਨੇ,https://cdn.kissansampurna.com/crops/bignay.png
+usr_crp_063,Bilimbi,Fruit,ಬಿಲಿಂಬಿ,बिलिम्बी,बिलिंबी,బిలింబి,புளிச்சிக்காய்,બિલિમ્બી,بلمبی,বিলিম্বি,ବିଲିମ୍ବି,ഇരുമ്പൻപുളി,ਬਿਲਿੰਬੀ,https://cdn.kissansampurna.com/crops/bilimbi.png
+usr_crp_064,Bimbli,Fruit,ಬಿಂಬ್ಲಿ,बिम्बली,बिंबली,బింబ్లి,புளிச்சிக்காய்,બિમ્બલી,بمبلی,বিম্বলি,ବିମ୍ବଲି,ഇരുമ്പൻപുളി,ਬਿੰਬਲੀ,https://cdn.kissansampurna.com/crops/bimbli.png
+usr_crp_065,Bitter gourd,Vegetable,ಹಾಗಲಕಾಯಿ,करेला,कारले,కాకరకాయ,பாகற்காய்,કારેલા,کریلا,করলা,କଲରା,പാവയ്ക്ക,ਕਰੇਲਾ,https://cdn.kissansampurna.com/crops/bitter_gourd.png
+usr_crp_066,Black Sapote,Fruit,ಕಪ್ಪು ಸಪೋಟಾ,काला सपोटा,काळा सपोटा,నల్ల సపోటా,கருப்பு சப்போட்டா,કાળો સપોટા,کالا سپوٹا,কালো সাপোটা,କଳା ସପୋଟା,കറുത്ത സപ്പോട്ട,ਕਾਲਾ ਸਪੋਟਾ,https://cdn.kissansampurna.com/crops/black_sapote.png
+usr_crp_067,Black gram,Pulse,ಉದ್ದು,उड़द,उडीद,మినుములు,உளுந்து,અડદ,اڑد,মাষকলাই,ବିରି,ഉഴുന്ന്,ਮਾਂਹ,https://cdn.kissansampurna.com/crops/black_gram.png
+usr_crp_084,Broccoli,Vegetable,ಬ್ರೊಕೋಲಿ,ब्रोकोली,ब्रोकोली,బ్రొకోలి,ப்ரோக்கோலி,બ્રોકોલી,بروکولی,ব্রকলি,ବ୍ରୋକୋଲି,ബ്രൊക്കോളി,ਬਰੋਕਲੀ,https://cdn.kissansampurna.com/crops/broccoli.png
+usr_crp_068,Black pepper,Spice,ಕರಿಮೆಣಸು,काली मिर्च,काळी मिरी,నల్ల మిరియాలు,கருமிளகு,કાળા મરી,کالی مرچ,গোলমরিচ,ଗୋଲମରିଚ,കുരുമുളക്,ਕਾਲੀ ਮਿਰਚ,https://cdn.kissansampurna.com/crops/black_pepper.png
+usr_crp_069,Blackberry,Fruit,ಬ್ಲ್ಯಾಕ್‌ಬೆರಿ,जामुन,ब्लॅकबेरी,బ్లాక్‌బెర్రీ,நாவல் பழம்,બ્લેકબેરી,بلیک بیری,ব্ল্যাকবেরি,ବ୍ଲାକବେରି,ബ്ലാക്ക്ബെറി,ਬਲੈਕਬੇਰੀ,https://cdn.kissansampurna.com/crops/blackberry.png
+usr_crp_070,Blackcurrant,Fruit,ಬ್ಲಾಕ್‌ಕರಂಟ್,फालसेब,ब्लॅककरंट,బ్లాక్‌కరంట్,கருப்பு திராட்சை,બ્લેકકરન્ટ,بلیک کرنٹ,ব্ল্যাককারেন্ট,ବ୍ଲାକକରଣ୍ଟ,ബ്ലാക്ക്കറന്റ്,ਬਲੈਕਕਰੰਟ,https://cdn.kissansampurna.com/crops/blackcurrant.png
+usr_crp_071,Blood Orange,Fruit,ರಕ್ತ ಕಿತ್ತಳೆ,ब्लड ऑरेंज,ब्लड ऑरेंज,బ్లడ్ ఆరెంజ్,இரத்த ஆரஞ்சு,બ્લડ ઓરેન્જ,بلڈ اورنج,ব্লাড অরেঞ্জ,ବ୍ଲଡ୍ ଅରେଞ୍ଜ,ബ്ലഡ് ഓറഞ്ച്,ਬਲੱਡ ਔਰੰਜ,https://cdn.kissansampurna.com/crops/blood_orange.png
+usr_crp_072,Blue Java Banana,Fruit,ಬ್ಲೂ ಜಾವಾ ಬಾಳೆ,ब्लू जावा केला,ब्लू जावा केळी,బ్లూ జావా అరటి,ப்ளூ ஜாவா வாழை,બ્લુ જાવા કેળા,بلو جاوا کیلا,ব্লু জাভা কলা,ବ୍ଲୁ ଜାଭା କଦଳୀ,ബ്ലൂ ജാവ വാഴ,ਬਲੂ ਜਾਵਾ ਕੇਲਾ,https://cdn.kissansampurna.com/crops/blue_java_banana.png
+usr_crp_073,Blueberry,Fruit,ಬ್ಲೂಬೆರಿ,ब्लूबेरी,ब्लूबेरी,బ్లూబెర్రీ,அவுரிநெல்லி,બ્લુબેરી,بلو بیری,ব্লুবেরি,ବ୍ଲୁବେରି,ബ്ലൂബെറി,ਬਲੂਬੇਰੀ,https://cdn.kissansampurna.com/crops/blueberry.png
+usr_crp_074,Bok Choy,Vegetable,ಬೋಕ್ ಚಾಯ್,बोक चॉय,बोक चॉय,బోక్ చోయ్,பாக் சோய்,બોક ચોય,بوک چوائے,বক চয়,ବୋକ ଚୋଏ,ബോക് ചോയ്,ਬੋਕ ਚੋਏ,https://cdn.kissansampurna.com/crops/bok_choy.png
+usr_crp_075,Boswellia,Medicinal & Aromatic,ಗುಗ್ಗುಲು,शलाकी,शलाकी,శల్లకి,குங்கிலியம்,શલ્લાકી,شلاکی,শলাকী,ଶଲ୍ଲକୀ,കുന്തിരിക്കം,ਸ਼ਲਾਕੀ,https://cdn.kissansampurna.com/crops/boswellia.png
+usr_crp_076,Bottle gourd,Vegetable,ಸೋರೆಕಾಯಿ,लौकी,दुधी भोपळा,సొరకాయ,சுரைக்காய்,દૂધી,لوکی,লাউ,ଲାଉ,ചുരക്ക,ਘੀਆ,https://cdn.kissansampurna.com/crops/bottle_gourd.png
+usr_crp_077,Boysenberry,Fruit,ಬಾಯ್ಸನ್‌ಬೆರಿ,बॉयसनबेरी,बॉयसनबेरी,బోయ్సెన్‌బెర్రీ,பாய்சன்பெர்ரி,બોયસનબેરી,بوائسن بیری,বয়সেনবেরি,ବୋଏସନବେରି,ബോയ്സൺബെറി,ਬੋਇਸਨਬੇਰੀ,https://cdn.kissansampurna.com/crops/boysenberry.png
+usr_crp_078,Brahmi,Medicinal & Aromatic,ಬ್ರಾಹ್ಮಿ,ब्राह्मी,ब्राह्मी,బ్రాహ్మి,பிரம்மி,બ્રાહ્મી,براہمی,ব্রাহ্মী,ବ୍ରାହ୍ମୀ,ബ്രഹ്മി,ਬ੍ਰਾਹਮੀ,https://cdn.kissansampurna.com/crops/brahmi.png
+usr_crp_079,Brazil Nut,Plantation,ಬ್ರೆಜಿಲ್ ನಟ್,ब्राज़ील नट,ब्राझील नट,బ్రెజిల్ నట్,பிரேசில் நட்,બ્રાઝિલ નટ,برازیل نٹ,ব্রাজিল বাদাম,ବ୍ରାଜିଲ ନଟ,ബ്രസീൽ നട്ട്,ਬ੍ਰਾਜ਼ੀਲ ਨਟ,https://cdn.kissansampurna.com/crops/brazil_nut.png
+usr_crp_080,Breadfruit,Fruit,ದೇವದಾರು ಹಣ್ಣು,कटहर,ब्रेडफ्रूट,బ్రెడ్‌ఫ్రూట్,பிலாக்காய்,બ્રેડફ્રૂટ,بریڈ فروٹ,ব্রেডফ্রুট,ବ୍ରେଡଫ୍ରୁଟ,ശീമച്ചക്ക,ਬ੍ਰੈੱਡਫਰੂਟ,https://cdn.kissansampurna.com/crops/breadfruit.png
+usr_crp_081,Breadnut,Fruit,ಬ್ರೆಡ್‌ನಟ್,ब्रेडनट,ब्रेडनट,బ్రెడ్‌నట్,பிரட்நட்,બ્રેડનટ,بریڈ نٹ,ব্রেডনাট,ବ୍ରେଡନଟ,ബ്രെഡ്നട്ട്,ਬ੍ਰੈੱਡਨਟ,https://cdn.kissansampurna.com/crops/breadnut.png
+usr_crp_082,Brinjal,Vegetable,ಬದನೆಕಾಯಿ,बैंगन,वांगे,వంకాయ,கத்திரிக்காய்,રીંગણ,بینگن,বেগুন,ବାଇଗଣ,വഴുതന,ਬੈਂਗਣ,https://cdn.kissansampurna.com/crops/brinjal.png
+usr_crp_085,Brussels Sprouts,Vegetable,ಬ್ರಸೆಲ್ಸ್ ಮೊಗ್ಗು,ब्रसेल्स स्प्राउट्स,ब्रसेल्स स्प्राउट्स,బ్రస్సెల్స్ స్ప్రౌట్స్,புருசல்ஸ் முளை,બ્રસેલ્સ સ્પ્રાઉટ્સ,برسلز سپراؤٹس,ব্রাসেলস স্প্রাউট,ବ୍ରସେଲ୍ସ ସ୍ପ୍ରାଉଟ୍ସ,ബ്രസ്സൽസ് സ്പ്രൗട്ട്സ്,ਬ੍ਰਸੇਲਜ਼ ਸਪ੍ਰਾਊਟਸ,https://cdn.kissansampurna.com/crops/brussels_sprouts.png
+usr_crp_086,Buckwheat,Cereal,ಕುಟ್ಟು,कुट्टू,कुट्टू,కుట్టు,கொண்டைக்கடலை கோதுமை,કુટ્ટુ,کٹو,কুট্টু,କୁଟ୍ଟୁ,കുട്ടു,ਕੁੱਟੂ,https://cdn.kissansampurna.com/crops/buckwheat.png
+usr_crp_087,Buddha’S Hand,Fruit,ಬುದ್ಧನ ಕೈ,बुद्ध हस्त,बुद्धाचा हात,బుద్ధ హస్తం,புத்தரின் கை,બુદ્ધ હસ્ત,بدھ کا ہاتھ,বুদ্ধের হাত,ବୁଦ୍ଧ ହସ୍ତ,ബുദ്ധന്റെ കൈ,ਬੁੱਧ ਦਾ ਹੱਥ,https://cdn.kissansampurna.com/crops/buddhas_hand.png
+usr_crp_088,Bullar,Pulse,ಬುಲ್ಲರ್,बुल्लर,बुल्लर,బుల్లర్,புல்லர்,બુલ્લર,بلر,বুল্লার,ବୁଲ୍ଲର,ബുല്ലർ,ਬੁੱਲਰ,https://cdn.kissansampurna.com/crops/bullar.png
+usr_crp_089,Bunch Beans,Vegetable,ಗುಚ್ಛ ಹುರುಳಿ,गुच्छा बीन्स,गुच्छ घेवडा,గుత్తి చిక్కుడు,கொத்து அவரை,ગુચ્છા વાલ,گچھا پھلیاں,গুচ্ছ শিম,ଗୁଛା ବିନ୍ସ,കുലപയർ,ਗੁੱਛਾ ਬੀਨਜ਼,https://cdn.kissansampurna.com/crops/bunch_beans.png
+usr_crp_090,Butternut Squash,Vegetable,ಬಟರ್‌ನಟ್ ಸ್ಕ್ವಾಷ್,बटरनट स्क्वॉश,बटरनट स्क्वॉश,బటర్‌నట్ స్క్వాష్,பட்டர்நட் ஸ்குவாஷ்,બટરનટ સ્ક્વોશ,بٹرنٹ اسکواش,বাটারনাট স্কোয়াশ,ବଟରନଟ ସ୍କ୍ୱାସ,ബട്ടർനട്ട് സ്ക്വാഷ്,ਬਟਰਨਟ ਸਕੁਐਸ਼,https://cdn.kissansampurna.com/crops/butternut_squash.png
+usr_crp_091,Cabbage,Vegetable,ಎಲೆಕೋಸು,पत्तागोभी,कोबी,క్యాబేజీ,முட்டைக்கோஸ்,કોબી,بند گوبھی,বাঁধাকপি,ବନ୍ଧାକୋବି,കാബേജ്,ਬੰਦ ਗੋਭੀ,https://cdn.kissansampurna.com/crops/cabbage.png
+usr_crp_092,Camphor plant,Medicinal & Aromatic,ಕರ್ಪೂರದ ಗಿಡ,कपूर का पौधा,कापूर वनस्पती,కర్పూర మొక్క,கற்பூரச் செடி,કપૂર વનસ્પતિ,کافور کا پودا,কর্পূর গাছ,କର୍ପୂର ଗଛ,കർപ്പൂരച്ചെടി,ਕਪੂਰ ਦਾ ਪੌਦਾ,https://cdn.kissansampurna.com/crops/camphor_plant.png
+usr_crp_093,Cantaloupe,Fruit,ಕರಬೂಜ,खरबूजा,खरबूज,కర్బూజ,முலாம்பழம்,ખરબૂજ,خربوزہ,খরমুজ,ଖରଭୁଜା,കിർണി,ਖਰਬੂਜਾ,https://cdn.kissansampurna.com/crops/cantaloupe.png
+usr_crp_094,Capsicum,Vegetable,ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ,शिमला मिर्च,ढोबळी मिरची,క్యాప్సికం,குடைமிளகாய்,શિમલા મરચાં,شملہ مرچ,ক্যাপসিকাম,କ୍ୟାପସିକମ୍,കാപ്സിക്കം,ਸ਼ਿਮਲਾ ਮਿਰਚ,https://cdn.kissansampurna.com/crops/capsicum.png
+usr_crp_095,Cardamom,Spice,ಏಲಕ್ಕಿ,इलायची,वेलची,ఏలకులు,ஏலக்காய்,એલચી,الائچی,এলাচ,ଏଲାଚି,ഏലം,ਇਲਾਇਚੀ,https://cdn.kissansampurna.com/crops/cardamom.png
+usr_crp_096,Carnation,Flower,ಕಾರ್ನೇಶನ್,कार्नेशन,कार्नेशन,కార్నేషన్,கார்னேஷன்,કાર્નેશન,کارنیشن,কার্নেশন,କାର୍ନେସନ୍,കാർനേഷൻ,ਕਾਰਨੇਸ਼ਨ,https://cdn.kissansampurna.com/crops/carnation.png
+usr_crp_097,Carrot,Vegetable,ಗಜ್ಜರಿ,गाजर,गाजर,క్యారెట్,கேரட்,ગાજર,گاجر,গাজর,ଗାଜର,കാരറ്റ്,ਗਾਜਰ,https://cdn.kissansampurna.com/crops/carrot.png
+usr_crp_098,Cashew,Plantation,ಗೋಡಂಬಿ,काजू,काजू,జీడిపప్పు,முந்திரி,કાજુ,کاجو,কাজু,କାଜୁ,കശുവണ്ടി,ਕਾਜੂ,https://cdn.kissansampurna.com/crops/cashew.png
+usr_crp_099,Cassava,Vegetable,ಮರಗೆಣಸು,कसावा,कसावा,కర్రపెండలం,மரவள்ளிக்கிழங்கு,કસાવા,کساوا,কাসাভা,କସାଭା,കപ്പ,ਕਸਾਵਾ,https://cdn.kissansampurna.com/crops/cassava.png
+usr_crp_100,Castor,Oilseed,ಹರಳು,अरंडी,एरंड,ఆముదం,ஆமணக்கு,એરંડા,ارنڈ,রেড়ি,ଜଡା,ആവണക്ക്,ਅਰੰਡ,https://cdn.kissansampurna.com/crops/castor.png
+usr_crp_101,Casuarina,Timber,ಸವುಕು,झाऊ,सुरू,సరుగుడు,சவுக்கு,સરુ,جھاؤ,ঝাউ,ଝାଉ,കാറ്റാടി,ਝਾਊ,https://cdn.kissansampurna.com/crops/casuarina.png
+usr_crp_102,Catechu,Plantation,ಕಾಚು,कत्था,खैर,కాచు,கருங்காலி,ખેર,کتھا,খয়ের,ଖଇର,കരിങ്ങാലി,ਖੈਰ,https://cdn.kissansampurna.com/crops/catechu.png
+usr_crp_103,Cauliflower,Vegetable,ಹೂಕೋಸು,फूलगोभी,फ्लॉवर,కాలీఫ్లవర్,காளிஃப்ளவர்,ફ્લાવર,پھول گوبھی,ফুলকপি,ଫୁଲକୋବି,കോളിഫ്ലവർ,ਫੁੱਲ ਗੋਭੀ,https://cdn.kissansampurna.com/crops/cauliflower.png
+usr_crp_104,Celery,Vegetable,ಸೆಲರಿ,अजमोद,अजमोदा,సెలరీ,செலரி,અજમોદ,اجوائن,সেলারি,ସେଲେରି,സെലറി,ਅਜਮੋਦ,https://cdn.kissansampurna.com/crops/celery.png
+usr_crp_105,Cenchrus,Fodder,ಸಜ್ಜೆ ಹುಲ್ಲು,अंजन घास,सेंक्रस,సెంక్రస్,செஞ்சுரஸ்,સેન્ક્રસ,سینکرس,সেনক্রাস,ସେଞ୍ଚ୍ରସ୍,സെൻക്രസ്,ਸੈਂਕ੍ਰਸ,https://cdn.kissansampurna.com/crops/cenchrus.png
+usr_crp_106,Chakotha,Vegetable,ಚಕೋತ,चकोतरा,चकोत्रा,చకోత,சகோத்திரா,ચકોથા,چکوترا,চাকোথা,ଚକୋଥା,ചക്കോത്ര,ਚਕੋਤਰਾ,https://cdn.kissansampurna.com/crops/chakotha.png
+usr_crp_107,Chamomile,Medicinal & Aromatic,ಕ್ಯಾಮೊಮೈಲ್,बबूना,बाबुणा,కామోమైల్,கெமோமில்,બાબૂના,بابونہ,ক্যামোমাইল,କ୍ୟାମୋମାଇଲ୍,കാമോമൈൽ,ਬਾਬੂਨਾ,https://cdn.kissansampurna.com/crops/chamomile.png
+usr_crp_108,Chapparad Avare,Pulse,ಚಪ್ಪರದ ಅವರೆ,सेम,पावटा,చిక్కుడు,அவரை,વાલ,سیم,শিম,ବରବଟି,അമര,ਸੇਮ,https://cdn.kissansampurna.com/crops/chapparad_avare.png
+usr_crp_109,Chayote,Vegetable,ಸೀಮೆ ಬದನೆ,चायोटे,विलायती वांगे,బెంగళూరు వంకాయ,சௌசௌ,ચાયોટે,اسکواش,স্কোয়াশ,ଚାୟୋଟ୍,ചൗ ചൗ,ਚਾਯੋਟੇ,https://cdn.kissansampurna.com/crops/chayote.png
+usr_crp_110,Chennangi Dal,Pulse,ಚೆನ್ನಂಗಿ ಬೇಳೆ,चेन्नंगी दाल,चेन्नंगी डाळ,చెన్నంగి పప్పు,செண்ணங்கி பருப்பு,ચેન્નાંગી દાળ,چینانگی دال,চেন্নাংগি ডাল,ଚେନ୍ନାଙ୍ଗି ଡାଲି,ചെന്നങ്ങി പരിപ്പ്,ਚੇਨਨਗੀ ਦਾਲ,https://cdn.kissansampurna.com/crops/chennangi_dal.png
+usr_crp_111,Cherry,Fruit,ಚೆರ್ರಿ,चेरी,चेरी,చెర్రీ,செர்ரி,ચેરી,چیری,চেরি,ଚେରି,ചെറി,ਚੈਰੀ,https://cdn.kissansampurna.com/crops/cherry.png
+usr_crp_112,Chestnut,Fruit,ಚೆಸ್ಟ್‌ನಟ್,अखरोट,चेस्टनट,చెస్ట్‌నట్,செஸ்ட்நட்,ચેસ્ટનટ,شاہ بلوط,চেস্টনাট,ଚେଷ୍ଟନଟ୍,ചെസ്റ്റ്നട്ട്,ਸ਼ਾਹਬਲੂਤ,https://cdn.kissansampurna.com/crops/chestnut.png
+usr_crp_113,Chicory,Medicinal & Aromatic,ಚಿಕೋರಿ,कासनी,चिकोरी,చికోరీ,சிக்கோரி,ચિકોરી,کاسنی,চিকোরি,ଚିକୋରି,ചിക്കറി,ਕਾਸਨੀ,https://cdn.kissansampurna.com/crops/chicory.png
+usr_crp_114,Chilli,Spice,ಮೆಣಸಿನಕಾಯಿ,मिर्च,मिरची,మిరపకాయ,மிளகாய்,મરચાં,مرچ,লঙ্কা,ଲଙ୍କା,മുളക്,ਮਿਰਚ,https://cdn.kissansampurna.com/crops/chilli.png
+usr_crp_115,Chinese Potato,Vegetable,ಸಿಹಿಗೆಣಸು,कूरी,चायनीज बटाटा,చైనీస్ బంగాళాదుంప,சீனக் கிழங்கு,ચાઇનીઝ બટાકા,چینی آلو,চাইনিজ আলু,ଚାଇନିଜ୍ ଆଳୁ,കൂർക്ക,ਚੀਨੀ ਆਲੂ,https://cdn.kissansampurna.com/crops/chinese_potato.png
+usr_crp_116,Chirata,Medicinal & Aromatic,ಚಿರಾತ,चिरायता,चिरायता,చిరత,சிராத்தை,ચિરાયતા,چرائتا,চিরাতা,ଚିରାତା,ചിരാത,ਚਿਰਾਇਤਾ,https://cdn.kissansampurna.com/crops/chirata.png
+usr_crp_117,Chironji,Fruit,ಚಾರೋಳಿ,चिरौंजी,चारोळी,చారోళి,சாரப்பருப்பு,ચારોળી,چرونجی,চিরঞ্জি,ଚାରୋଳି,ചാരോളി,ਚਿਰੌਂਜੀ,https://cdn.kissansampurna.com/crops/chironji.png
+usr_crp_118,Chives,Vegetable,ಚೈವ್ಸ್,गंधुआ,चाइव्ज,చైవ్స్,சைவ்ஸ்,ચાઇવ્સ,چائیوز,চাইভস,ଚାଇଭ୍ସ୍,ചൈവ്സ്,ਚਾਈਵਜ਼,https://cdn.kissansampurna.com/crops/chives.png
+usr_crp_119,Chow Chow,Vegetable,ಸೀಮೆ ಬದನೆ,चाउ चाउ,चाऊ चाऊ,బెంగళూరు వంకాయ,சௌ சௌ,ચાઉ ચાઉ,چاؤ چاؤ,চাউ চাউ,ଚାଉ ଚାଉ,ചൗ ചൗ,ਚਾਉ ਚਾਉ,https://cdn.kissansampurna.com/crops/chow_chow.png
+usr_crp_120,Chrysanthemum,Flower,ಸೇವಂತಿಗೆ,गुलदाउदी,शेवंती,చామంతి,சாமந்தி,ગુલદાઉદી,گل داؤدی,চন্দ্রমল্লিকা,ସେବତୀ,ജമന്തി,ਗੁਲਦਾਊਦੀ,https://cdn.kissansampurna.com/crops/chrysanthemum.png
+usr_crp_121,Cinnamon,Spice,ದಾಲ್ಚಿನ್ನಿ,दालचीनी,दालचिनी,దాల్చిన చెక్క,இலவங்கப்பட்டை,તજ,دار چینی,দারুচিনি,ଦାଲଚିନି,കറുവാപട്ട,ਦਾਲਚੀਨੀ,https://cdn.kissansampurna.com/crops/cinnamon.png
+usr_crp_122,Citronella,Medicinal & Aromatic,ಮಜ್ಜಿಗೆ ಹುಲ್ಲು,लेमनग्रास,गवती चहा,నిమ్మగడ్డి,எலுமிச்சைப்புல்,લીલી ચા,لیمن گھاس,লেমনগ্রাস,ଲେମ୍ବୁ ଘାସ,ഇഞ്ചിപ്പുല്ല്,ਲੈਮਨਗ੍ਰਾਸ,https://cdn.kissansampurna.com/crops/citronella.png
+usr_crp_123,Clove,Spice,ಲವಂಗ,लौंग,लवंग,లవంగాలు,கிராம்பு,લવિંગ,لونگ,লবঙ্গ,ଲବଙ୍ଗ,കരയാമ്പൂ,ਲੌਂਗ,https://cdn.kissansampurna.com/crops/clove.png
+usr_crp_124,Cluster bean,Vegetable,ಗೋರಿಕಾಯಿ,ग्वार फली,गवार,గోరుచిక్కుడు,கொத்தவரங்காய்,ગુવાર,گوار پھلی,গুয়ার,ଗୁଆର,കോത്തമര,ਗੁਆਰ ਫਲੀ,https://cdn.kissansampurna.com/crops/cluster_bean.png
+usr_crp_125,Coca,Other,ಕೋಕಾ,कोका,कोका,కోకా,கோகா,કોકા,کوکا,কোকা,କୋକା,കൊക്ക,ਕੋਕਾ,https://cdn.kissansampurna.com/crops/coca.png
+usr_crp_126,Cocoa,Plantation,ಕೋಕೋ,कोको,कोको,కోకో,கோகோ,કોકો,کوکو,কোকো,କୋକୋ,കൊക്കോ,ਕੋਕੋ,https://cdn.kissansampurna.com/crops/cocoa.png
+usr_crp_127,Coconut,Plantation,ತೆಂಗಿನಕಾಯಿ,नारियल,नारळ,కొబ్బరి,தேங்காய்,નાળિયેર,ناریل,নারকেল,ନଡ଼ିଆ,തേങ്ങ,ਨਾਰੀਅਲ,https://cdn.kissansampurna.com/crops/coconut.png
+usr_crp_128,Coffee,Plantation,ಕಾಫಿ,कॉफी,कॉफी,కాఫీ,காபி,કોફી,کافی,কফি,କଫି,കാപ്പി,ਕੌਫੀ,https://cdn.kissansampurna.com/crops/coffee.png
+usr_crp_129,Coleus,Medicinal & Aromatic,ಮರಗೆಣಸು,पत्थरचट्टा,कोलियस,నేలగడ్డ,ஓமவள்ளி,કોલિયસ,کولیس,কোলিয়াস,କୋଲିୟସ,കൂർക്ക,ਕੋਲਿਅਸ,https://cdn.kissansampurna.com/crops/coleus.png
+usr_crp_130,Collard Greens,Vegetable,ಹಸಿರು ಸೊಪ್ಪು,हरा साग,हिरवी पालेभाजी,ఆకుకూరలు,கீரை,લીલી ભાજી,ہری ساگ,সবুজ শাক,ସବୁଜ ଶାଗ,പച്ചക്കറി ഇല,ਹਰਾ ਸਾਗ,https://cdn.kissansampurna.com/crops/collard_greens.png
+usr_crp_131,Colocasia,Vegetable,ಕೆಸುವಿನ ಗೆಡ್ಡೆ,अरबी,अळू,చామగడ్డ,சேப்பங்கிழங்கு,અળવી,اروی,কচু,ସାରୁ,ചേമ്പ്,ਅਰਬੀ,https://cdn.kissansampurna.com/crops/colocasia.png
+usr_crp_132,Coriander,Spice,ಕೊತ್ತಂಬರಿ,धनिया,कोथिंबीर,కొత్తిమీర,கொத்தமல்லி,ધાણા,دھنیا,ধনেপাতা,ଧନିଆ,മല്ലി,ਧਨੀਆ,https://cdn.kissansampurna.com/crops/coriander.png
+usr_crp_133,Cotton,Fiber,ಹತ್ತಿ,कपास,कापूस,పత్తి,பருத்தி,કપાસ,کپاس,তুলা,କପା,പരുത്തി,ਕਪਾਹ,https://cdn.kissansampurna.com/crops/cotton.png
+usr_crp_134,Cowpea,Pulse,ಅಲಸಂದೆ,लोबिया,चवळी,బొబ్బర్లు,காராமணி,ચોળા,لوبیا,বরবটি,ବରଗୁଡ଼ି,വൻപയർ,ਲੋਬੀਆ,https://cdn.kissansampurna.com/crops/cowpea.png
+usr_crp_135,Cranberry,Fruit,ಕ್ರ್ಯಾನ್‌ಬೆರಿ,क्रैनबेरी,क्रॅनबेरी,క్రాన్‌బెర్రీ,குருதிநெல்லி,ક્રેનબેરી,کرین بیری,ক্র্যানবেরি,କ୍ରାନବେରି,ക്രാൻബെറി,ਕਰੈਨਬੇਰੀ,https://cdn.kissansampurna.com/crops/cranberry.png
+usr_crp_136,Cucumber,Vegetable,ಸೌತೆಕಾಯಿ,खीरा,काकडी,దోసకాయ,வெள்ளரிக்காய்,કાકડી,کھیرا,শসা,କାକୁଡ଼ି,വെള്ളരിക്ക,ਖੀਰਾ,https://cdn.kissansampurna.com/crops/cucumber.png
+usr_crp_137,Cumin,Spice,ಜೀರಿಗೆ,जीरा,जिरे,జీలకర్ర,சீரகம்,જીરું,زیرہ,জিরা,ଜିରା,ജീരകം,ਜੀਰਾ,https://cdn.kissansampurna.com/crops/cumin.png
+usr_crp_138,Curry leaves,Spice,ಕರಿಬೇವು,कढ़ी पत्ता,कढीपत्ता,కరివేపాకు,கறிவேப்பிலை,મીઠો લીમડો,کڑی پتہ,কারি পাতা,ଭୃସଙ୍ଗ ପତ୍ର,കറിവേപ്പില,ਕੜ੍ਹੀ ਪੱਤਾ,https://cdn.kissansampurna.com/crops/curry_leaves.png
+usr_crp_139,Custard apple,Fruit,ಸೀತಾಫಲ,सीताफल,सीताफळ,సీతాఫలం,சீதாப்பழம்,સીતાફળ,شریفہ,আতা ফল,ଆତା,ആത്തച്ചക്ക,ਸ਼ਰੀਫਾ,https://cdn.kissansampurna.com/crops/custard_apple.png
+usr_crp_140,Daila,Pulse,ಡೈಲಾ,डैला,डैला,డైలా,டைலா,ડૈલા,ڈیلا,ডাইলা,ଡାଇଲା,ഡൈല,ਡੈਲਾ,https://cdn.kissansampurna.com/crops/daila.png
+usr_crp_141,Damson Plum,Fruit,ಡ್ಯಾಮ್ಸನ್ ಪ್ಲಮ್,डैम्सन आलूबुखारा,डॅमसन प्लम,డామ్సన్ ప్లమ్,டாம்சன் பிளம்,ડેમસન પ્લમ,ڈیمسن آلوبخارا,ড্যামসন প্লাম,ଡାମସନ୍ ପ୍ଲମ୍,ഡാംസൺ പ്ലം,ਡੈਮਸਨ ਆਲੂਬੁਖਾਰਾ,https://cdn.kissansampurna.com/crops/damson_plum.png
+usr_crp_142,Date Palm,Plantation,ಖರ್ಜೂರ ಮರ,खजूर का पेड़,खजूर झाड,ఖర్జూర చెట్టు,பேரீச்ச மரம்,ખજૂર વૃક્ષ,کھجور کا درخت,খেজুর গাছ,ଖଜୁରୀ ଗଛ,ഈന്തപ്പന,ਖਜੂਰ ਦਾ ਰੁੱਖ,https://cdn.kissansampurna.com/crops/date_palm.png
+usr_crp_143,Dates,Fruit,ಖರ್ಜೂರ,खजूर,खजूर,ఖర్జూరం,பேரீச்சம்பழம்,ખજૂર,کھجور,খেজুর,ଖଜୁରୀ,ഈന്തപ്പഴം,ਖਜੂਰ,https://cdn.kissansampurna.com/crops/dates.png
+usr_crp_144,Dewberry,Fruit,ಡ್ಯೂಬೆರಿ,ड्यूबेरी,ड्यूबेरी,డ్యూబెర్రీ,டூபெர்ரி,ડ્યુબેરી,ڈیوبیری,ডিউবেরি,ଡିୟୁବେରି,ഡ്യൂബെറി,ਡਿਊਬੇਰੀ,https://cdn.kissansampurna.com/crops/dewberry.png
+usr_crp_145,Dhawai flowers,Flower,ಧವಾಯ್ ಹೂವು,धवई फूल,धवई फूल,ధవాయ్ పువ్వులు,தாவாய் பூக்கள்,ધવાઈ ફૂલ,دھوائی پھول,ধাওয়াই ফুল,ଧାୱାଇ ଫୁଲ,ധവായ് പൂക്കൾ,ਧਵਾਈ ਫੁੱਲ,https://cdn.kissansampurna.com/crops/dhawai_flowers.png
+usr_crp_146,Dill,Spice,ಸಬ್ಬಸಿಗೆ,सोया,शेपू,సోపు,சதகுப்பை,સુવા,سویا,শুলফা,ଶୁଆ,ചതകുപ്പ,ਸੋਆ,https://cdn.kissansampurna.com/crops/dill.png
+usr_crp_147,Double Beans,Vegetable,ಡಬಲ್ ಬೀನ್ಸ್,दोहरी फलियां,डबल बीन्स,డబుల్ బీన్స్,டபுள் பீன்ஸ்,ડબલ બીન્સ,ڈبل بینز,ডাবল বিনস,ଡବଲ ବିନ୍ସ,ഡബിൾ ബീൻസ്,ਡਬਲ ਬੀਨਜ਼,https://cdn.kissansampurna.com/crops/double_beans.png
+usr_crp_148,Dragon fruit,Fruit,ಡ್ರ್ಯಾಗನ್ ಹಣ್ಣು,ड्रैगन फ्रूट,ड्रॅगन फ्रूट,డ్రాగన్ ఫ్రూట్,டிராகன் பழம்,ડ્રેગન ફ્રૂટ,ڈریگن فروٹ,ড্রাগন ফল,ଡ୍ରାଗନ୍ ଫଳ,ഡ്രാഗൺ ഫ്രൂട്ട്,ਡ੍ਰੈਗਨ ਫਲ,https://cdn.kissansampurna.com/crops/dragon_fruit.png
+usr_crp_149,Drumstick,Vegetable,ನುಗ್ಗೆಕಾಯಿ,सहजन,शेवगा,మునగకాయ,முருங்கைக்காய்,સરગવો,سہانجنا,সজনে,ସଜନା,മുരിങ്ങക്കായ,ਸੁਹਾਂਜਣਾ,https://cdn.kissansampurna.com/crops/drumstick.png
+usr_crp_150,Dry Fodder,Fodder,ಒಣ ಮೇವು,सूखा चारा,सुका चारा,ఎండు మేత,உலர் தீவனம்,સૂકો ઘાસચારો,خشک چارہ,শুকনো ঘাস,ଶୁଖିଲା ଚାରା,ഉണക്കത്തീറ്റ,ਸੁੱਕਾ ਚਾਰਾ,https://cdn.kissansampurna.com/crops/dry_fodder.png
+usr_crp_151,Durian,Fruit,ಡೂರಿಯನ್,डूरियन,डुरियन,డూరియన్,டூரியன்,ડુરિયન,ڈورین,ডুরিয়ান,ଡୁରିଆନ୍,ഡൂറിയൻ,ਡੂਰੀਅਨ,https://cdn.kissansampurna.com/crops/durian.png
+usr_crp_152,Duster Beans,Vegetable,ಡಸ್ಟರ್ ಬೀನ್ಸ್,डस्टर बीन्स,डस्टर बीन्स,డస్టర్ బీన్స్,டஸ்டர் பீன்ஸ்,ડસ્ટર બીન્સ,ڈسٹر بینز,ডাস্টার বিনস,ଡଷ୍ଟର ବିନ୍ସ,ഡസ്റ്റർ ബീൻസ്,ਡਸਟਰ ਬੀਨਜ਼,https://cdn.kissansampurna.com/crops/duster_beans.png
+usr_crp_153,Egg,Other,ಮೊಟ್ಟೆ,अंडा,अंडे,గుడ్డు,முட்டை,ઈંડું,انڈا,ডিম,ଅଣ୍ଡା,മുട്ട,ਆਂਡਾ,https://cdn.kissansampurna.com/crops/egg.png
+usr_crp_154,Egg Fruit,Fruit,ಮೊಟ್ಟೆ ಹಣ್ಣು,अंडा फल,अंडे फळ,గుడ్డు పండు,முட்டை பழம்,ઈંડા ફળ,انڈے کا پھل,ডিম ফল,ଅଣ୍ଡା ଫଳ,മുട്ടപ്പഴം,ਆਂਡਾ ਫਲ,https://cdn.kissansampurna.com/crops/egg_fruit.png
+usr_crp_155,Elderberry,Fruit,ಎಲ್ಡರ್‌ಬೆರಿ,एल्डरबेरी,एल्डरबेरी,ఎల్డర్‌బెర్రీ,எல்டர்பெர்ரி,એલ્ડરબેરી,ایلڈربیری,এল্ডারবেরি,ଏଲଡରବେରୀ,എൽഡർബെറി,ਐਲਡਰਬੇਰੀ,https://cdn.kissansampurna.com/crops/elderberry.png
+usr_crp_156,Elephant foot yam,Vegetable,ಸುವರ್ಣಗೆಡ್ಡೆ,जिमीकंद,सुरण,కంద,சேனைக்கிழங்கு,સૂરણ,جمیکند,ওল,ଓଲୁଅ,ചേന,ਜ਼ਿਮੀਕੰਦ,https://cdn.kissansampurna.com/crops/elephant_foot_yam.png
+usr_crp_157,Eucalyptus,Timber,ನೀಲಗಿರಿ,नीलगिरि,नीलगिरी,యూకలిప్టస్,யூகலிப்டஸ்,નીલગિરી,نیلگری,ইউক্যালিপটাস,ନୀଳଗିରି,യൂക്കാലിപ്റ്റസ്,ਨੀਲਗਿਰੀ,https://cdn.kissansampurna.com/crops/eucalyptus.png
+usr_crp_158,Evergreen Huckleberry,Fruit,ಎವರ್‌ಗ್ರೀನ್ ಹಕಲ್‌ಬೆರಿ,एवरग्रीन हकलबेरी,एव्हरग्रीन हकलबेरी,ఎవర్‌గ్రీన్ హకల్‌బెర్రీ,எவர்கிரீன் ஹக்கிள்பெர்ரி,એવરગ્રીન હકલબેરી,ایورگرین ہکلبیری,এভারগ্রিন হাকলবেরি,ଏଭରଗ୍ରୀନ ହକଲବେରୀ,എവർഗ്രീൻ ഹക്കിൾബെറി,ਐਵਰਗ੍ਰੀਨ ਹਕਲਬੇਰੀ,https://cdn.kissansampurna.com/crops/evergreen_huckleberry.png
+usr_crp_159,Farkleberry,Fruit,ಫಾರ್ಕಲ್‌ಬೆರಿ,फार्कलबेरी,फार्कलबेरी,ఫార్కల్‌బెర్రీ,ஃபார்க்கிள்பெர்ரி,ફાર્કલબેરી,فارکلبیری,ফার্কলবেরি,ଫାର୍କଲବେରୀ,ഫാർക്കിൾബെറി,ਫਾਰਕਲਬੇਰੀ,https://cdn.kissansampurna.com/crops/farkleberry.png
+usr_crp_160,Feijoa,Fruit,ಫೈಜೋವಾ,फीजोआ,फीजोआ,ఫీజోవా,ஃபீஜோவா,ફીજોઆ,فیجوا,ফেইজোয়া,ଫେଜୋଆ,ഫീജോവ,ਫੀਜੋਆ,https://cdn.kissansampurna.com/crops/feijoa.png
+usr_crp_161,Fennel,Spice,ಸೋಂಪು,सौंफ,बडीशेप,సోంపు,பெருஞ்சீரகம்,વરિયાળી,سونف,মৌরি,ପାନ ମଧୁରି,പെരുംജീരകം,ਸੌਂਫ,https://cdn.kissansampurna.com/crops/fennel.png
+usr_crp_162,Fenugreek,Spice,ಮೆಂತ್ಯ,मेथी,मेथी,మెంతులు,வெந்தயம்,મેથી,میتھی,মেথি,ମେଥି,ഉലുവ,ਮੇਥੀ,https://cdn.kissansampurna.com/crops/fenugreek.png
+usr_crp_163,Fig,Fruit,ಅಂಜೂರ,अंजीर,अंजीर,అంజీర్,அத்திப்பழம்,અંજીર,انجیر,ডুমুর,ଡିମିରି,അത്തിപ്പഴം,ਅੰਜੀਰ,https://cdn.kissansampurna.com/crops/fig.png
+usr_crp_164,Finger Lime,Fruit,ಬೆರಳು ನಿಂಬೆ,फिंगर लाइम,फिंगर लिंबू,ఫింగర్ లైమ్,விரல் எலுமிச்சை,ફિંગર લાઈમ,فنگر لائم,ফিঙ্গার লাইম,ଫିଙ୍ଗର ଲାଇମ,ഫിംഗർ ലൈം,ਫਿੰਗਰ ਲਾਈਮ,https://cdn.kissansampurna.com/crops/finger_lime.png
+usr_crp_165,Finger millet,Cereal,ರಾಗಿ,रागी,नाचणी,రాగి,கேழ்வரகு,નાગલી,راگی,মারুয়া,ମଣ୍ଡିଆ,റാഗി,ਮੰਡੂਆ,https://cdn.kissansampurna.com/crops/finger_millet.png
+usr_crp_166,Firewood,Timber,ಸೌದೆ,जलाऊ लकड़ी,सरपण,కట్టెలు,விறகு,બળતણ લાકડું,ایندھن کی لکڑی,জ্বালানি কাঠ,ଜାଳେଣି,വിറക്,ਬਾਲਣ,https://cdn.kissansampurna.com/crops/firewood.png
+usr_crp_167,Forest Strawberry,Fruit,ಕಾಡು ಸ್ಟ್ರಾಬೆರಿ,जंगली स्ट्रॉबेरी,जंगली स्ट्रॉबेरी,అడవి స్ట్రాబెర్రీ,காட்டு ஸ்ட்ராபெர்ரி,જંગલી સ્ટ્રોબેરી,جنگلی اسٹرابیری,বন্য স্ট্রবেরি,ଜଙ୍ଗଲ ଷ୍ଟ୍ରବେରୀ,കാട്ടു സ്ട്രോബെറി,ਜੰਗਲੀ ਸਟ੍ਰਾਬੇਰੀ,https://cdn.kissansampurna.com/crops/forest_strawberry.png
+usr_crp_168,Fox Grape,Fruit,ಫಾಕ್ಸ್ ದ್ರಾಕ್ಷಿ,फॉक्स अंगूर,फॉक्स द्राक्ष,ఫాక్స్ ద్రాక్ష,ஃபாக்ஸ் திராட்சை,ફોક્સ દ્રાક્ષ,فاکس انگور,ফক্স আঙুর,ଫକ୍ସ ଅଙ୍ଗୁର,ഫോക്സ് മുന്തിരി,ਫੌਕਸ ਅੰਗੂਰ,https://cdn.kissansampurna.com/crops/fox_grape.png
+usr_crp_169,Foxtail millet,Cereal,ನವಣೆ,कंगनी,राळा,కొర్రలు,தினை,કાંગ,کنگنی,কাওন,କଙ୍ଗୁ,തിന,ਕੰਗਣੀ,https://cdn.kissansampurna.com/crops/foxtail_millet.png
+usr_crp_170,French bean,Vegetable,ಫ್ರೆಂಚ್ ಬೀನ್ಸ್,फ्रेंच बीन्स,फरसबी,ఫ్రెంచ్ బీన్స్,பிரெஞ்சு பீன்ஸ்,ફ્રેન્ચ બીન,فرانسیسی بینز,ফ্রেঞ্চ বিন,ଫ୍ରେଞ୍ଚ ବିନ୍,ഫ്രഞ്ച് ബീൻസ്,ਫ੍ਰੈਂਚ ਬੀਨ,https://cdn.kissansampurna.com/crops/french_bean.png
+usr_crp_171,Galangal,Spice,ಗಲಂಗಾಲ್,कुलंजन,कुलिंजन,దుంపరాస్త్రం,சித்தரத்தை,કુલંજન,کلنجن,কুলিঞ্জন,କୁଲଞ୍ଜନ,ചിറ്റരത്ത,ਕੁਲੰਜਨ,https://cdn.kissansampurna.com/crops/galangal.png
+usr_crp_172,Galgal,Fruit,ಗಲ್ಗಲ್,गलगल,गलगल,గల్గల్,கல்கல்,ગલગલ,گلگل,গলগল,ଗଲଗଲ,ഗൽഗൽ,ਗਲਗਲ,https://cdn.kissansampurna.com/crops/galgal.png
+usr_crp_173,Galia Melon,Fruit,ಗಾಲಿಯಾ ಕಲ್ಲಂಗಡಿ,गालिया खरबूजा,गालिया खरबूज,గాలియా పుచ్చకాయ,காலியா முலாம்பழம்,ગાલિયા તરબૂચ,گالیا خربوزہ,গালিয়া তরমুজ,ଗାଲିଆ ଖରଭୁଜ,ഗാലിയ മത്തങ്ങ,ਗਾਲੀਆ ਖਰਬੂਜਾ,https://cdn.kissansampurna.com/crops/galia_melon.png
+usr_crp_174,Garcinia,Fruit,ಮುರುಗಲು,गार्सिनिया,कोकम,గార్సీనియా,கொடம்புளி,કોકમ,گارسینیا,গার্সিনিয়া,ଗାର୍ସିନିଆ,കുടംപുളി,ਗਾਰਸੀਨੀਆ,https://cdn.kissansampurna.com/crops/garcinia.png
+usr_crp_175,Garden Cress,Medicinal & Aromatic,ಹಲೀಮ,हलीम,हळीव,అడాలసారా,ஆளிவிரை,અસાળિયો,حلیم,হালিম,ଚନ୍ଦ୍ରସୂର,ഹലീം,ਹਾਲੀਮ,https://cdn.kissansampurna.com/crops/garden_cress.png
+usr_crp_176,Garlic,Spice,ಬೆಳ್ಳುಳ್ಳಿ,लहसुन,लसूण,వెల్లుల్లి,பூண்டு,લસણ,لہسن,রসুন,ରସୁଣ,വെളുത്തുള്ളി,ਲਸਣ,https://cdn.kissansampurna.com/crops/garlic.png
+usr_crp_177,Geranium,Medicinal & Aromatic,ಜೆರೇನಿಯಂ,जेरेनियम,जिरेनियम,జెరేనియం,ஜெரேனியம்,જીરેનિયમ,جیرانیم,জেরানিয়াম,ଜେରାନିୟମ୍,ജെറേനിയം,ਜੇਰੇਨੀਅਮ,https://cdn.kissansampurna.com/crops/geranium.png
+usr_crp_178,Geru Beeja,Other,ಗೇರು ಬೀಜ,गेरु बीज,गेरु बिया,గేరు బీజ,கேரு பீஜா,ગેરુ બીજ,گیرو بیجا,গেরু বীজ,ଗେରୁ ବୀଜ,ഗേരു ബീജ,ਗੇਰੂ ਬੀਜਾ,https://cdn.kissansampurna.com/crops/geru_beeja.png
+usr_crp_179,Ghee,Other,ತುಪ್ಪ,घी,तूप,నెయ్యి,நெய்,ઘી,گھی,ঘি,ଘିଅ,നെയ്യ്,ਘਿਓ,https://cdn.kissansampurna.com/crops/ghee.png
+usr_crp_180,Gherkins,Vegetable,ಗೆರ್ಕಿನ್ಸ್,घेरकिन,घेरकिन्स,ఘెర్కిన్స్,கெர்கின்ஸ்,ઘેરકિન્સ,گھرکنز,ঘেরকিনস,ଘେରକିନ୍ସ,ഗെർക്കിൻസ്,ਘਰਕਿਨਸ,https://cdn.kissansampurna.com/crops/gherkins.png
+usr_crp_181,Giloy,Medicinal & Aromatic,ಅಮೃತಬಳ್ಳಿ,गिलोय,गुळवेल,తిప్పతీగ,சீந்தில்கொடி,ગળો,گلوئے,গুলঞ্চ,ଗୁଳୁଚି,ചിറ്റാമൃത്,ਗਿਲੋਏ,https://cdn.kissansampurna.com/crops/giloy.png
+usr_crp_182,Ginger,Spice,ಶುಂಠಿ,अदरक,आले,అల్లం,இஞ்சி,આદુ,ادرک,আদা,ଅଦା,ഇഞ്ചി,ਅਦਰਕ,https://cdn.kissansampurna.com/crops/ginger.png
+usr_crp_183,Gladiolus Cut Flower,Flower,ಗ್ಲಾಡಿಯೋಲಸ್ ಕಟ್ ಹೂವು,ग्लेडियोलस कट फूल,ग्लॅडिओलस कट फुल,గ్లాడియోలస్ కట్ పువ్వు,குலாடியோலஸ் வெட்டு மலர்,ગ્લેડીઓલસ કટ ફૂલ,گلیڈیولس کٹ پھول,গ্ল্যাডিওলাস কাট ফুল,ଗ୍ଲାଡିଓଲସ୍ କଟ୍ ଫୁଲ,ഗ്ലാഡിയോലസ് കട്ട് പൂവ്,ਗਲੈਡੀਓਲਸ ਕੱਟ ਫੁੱਲ,https://cdn.kissansampurna.com/crops/gladiolus_cut_flower.png
+usr_crp_184,Gloriosa,Medicinal & Aromatic,ಅಗ್ನಿಶಿಖೆ,कलिहारी,कळलावी,అగ్నిశిఖ,கார்த்திகைப்பூ,દુધેલી,کلہاری,উলটচণ্ডাল,ଅଗ୍ନିଶିଖା,മേന്തോന്നി,ਕਲਿਹਾਰੀ,https://cdn.kissansampurna.com/crops/gloriosa.png
+usr_crp_185,Golden Kiwi,Fruit,ಗೋಲ್ಡನ್ ಕಿವಿ,गोल्डन कीवी,गोल्डन किवी,గోల్డెన్ కివీ,கோல்டன் கிவி,ગોલ્ડન કીવી,گولڈن کیوی,গোল্ডেন কিউই,ଗୋଲ୍ଡେନ୍ କିୱି,ഗോൾഡൻ കിവി,ਗੋਲਡਨ ਕੀਵੀ,https://cdn.kissansampurna.com/crops/golden_kiwi.png
+usr_crp_186,Gongura,Vegetable,ಪುಂಡಿಸೊಪ್ಪು,पटवा,अंबाडी,గోంగూర,புளிச்சக்கீரை,અંબાડી,پٹوا,মেস্তা,ଖଟା ପାଳଙ୍ଗ,പുളിച്ചീര,ਪਟਵਾ,https://cdn.kissansampurna.com/crops/gongura.png
+usr_crp_187,Gooseberry,Fruit,ನೆಲ್ಲಿಕಾಯಿ,आंवला,आवळा,ఉసిరికాయ,நெல்லிக்காய்,આમળાં,آملہ,আমলকী,ଆଁଳା,നെല്ലിക്ക,ਆਂਵਲਾ,https://cdn.kissansampurna.com/crops/gooseberry.png
+usr_crp_188,Governor’S Plum,Fruit,ಗವರ್ನರ್ ಪ್ಲಮ್,गवर्नर प्लम,गव्हर्नर प्लम,గవర్నర్ ప్లమ్,கவர்னர் பழம்,ગવર્નર પ્લમ,گورنر بیر,গভর্নরের বরই,ଗଭର୍ନର ପ୍ଲମ,ഗവർണർ പ്ലം,ਗਵਰਨਰ ਪਲਮ,https://cdn.kissansampurna.com/crops/governors_plum.png
+usr_crp_189,Grapefruit,Fruit,ದ್ರಾಕ್ಷಿಹಣ್ಣು,चकोतरा,ग्रेपफ्रूट,గ్రేప్‌ఫ్రూట్,பம்பரமாசு,ચકોતરા,چکوترا,জাম্বুরা,ଚକୋତ୍ରା,ഗ്രേപ്പ്ഫ്രൂട്ട്,ਚਕੋਤਰਾ,https://cdn.kissansampurna.com/crops/grapefruit.png
+usr_crp_190,Grapes,Fruit,ದ್ರಾಕ್ಷಿ,अंगूर,द्राक्षे,ద్రాక్ష,திராட்சை,દ્રાક્ષ,انگور,আঙুর,ଅଙ୍ଗୁର,മുന്തിരി,ਅੰਗੂਰ,https://cdn.kissansampurna.com/crops/grapes.png
+usr_crp_191,Grass pea,Pulse,ಲಕ್ಕಿ ಕಾಳು,खेसारी दाल,लाख,లక్కసెనగలు,கெசரி பருப்பு,લાખોડી,کھیساری دال,খেসারি,ଖେସାରୀ,കേസരി പയർ,ਖੇਸਾਰੀ ਦਾਲ,https://cdn.kissansampurna.com/crops/grass_pea.png
+usr_crp_192,Greater yam,Vegetable,ಹೆಗ್ಗೆಣಸು,जिमीकंद,गोराडू,పెద్ద పెండలం,பெருங்கிழங்கு,ગરાડુ,جمیکند,গাছআলু,ଜିମିକନ୍ଦ,കാച്ചിൽ,ਜਿਮੀਕੰਦ,https://cdn.kissansampurna.com/crops/greater_yam.png
+usr_crp_193,Green Avare,Vegetable,ಹಸಿ ಅವರೇಕಾಯಿ,हरी सेम,हिरवी वाल,తోటకూర చిక్కుడు,பச்சை அவரை,લીલા વાલ,ہری سیم,সবুজ শিম,ସବୁଜ ଶିମ୍ବ,പച്ച അമര,ਹਰੀ ਸੇਮ,https://cdn.kissansampurna.com/crops/green_avare.png
+usr_crp_194,Green Fodder,Fodder,ಹಸಿರು ಮೇವು,हरा चारा,हिरवा चारा,పచ్చి మేత,பசுந்தீவனம்,લીલો ચારો,ہرا چارہ,সবুজ ঘাস,ସବୁଜ ଚାରା,പച്ചത്തീറ്റ,ਹਰਾ ਚਾਰਾ,https://cdn.kissansampurna.com/crops/green_fodder.png
+usr_crp_195,Green gram,Pulse,ಹೆಸರು ಕಾಳು,मूंग,मूग,పెసరపప్పు,பாசிப்பயறு,મગ,مونگ,মুগ,ମୁଗ,ചെറുപയർ,ਮੂੰਗੀ,https://cdn.kissansampurna.com/crops/green_gram.png
+usr_crp_196,Groundnut,Oilseed,ಕಡಲೆಕಾಯಿ,मूंगफली,भुईमूग,వేరుశెనగ,நிலக்கடலை,મગફળી,مونگ پھلی,চিনাবাদাম,ବାଦାମ,നിലക്കടല,ਮੂੰਗਫਲੀ,https://cdn.kissansampurna.com/crops/groundnut.png
+usr_crp_197,Guava,Fruit,ಪೇರಲ,अमरूद,पेरू,జామ,கொய்யா,જામફળ,امرود,পেয়ারা,ପିଜୁଳି,പേരക്ക,ਅਮਰੂਦ,https://cdn.kissansampurna.com/crops/guava.png
+usr_crp_198,Guggal,Medicinal & Aromatic,ಗುಗ್ಗುಲ,गुग्गुल,गुग्गुळ,గుగ్గిలం,குக்கில்,ગુગળ,گوگل,গুগ্গুল,ଗୁଗୁଳ,ഗുൽഗുലു,ਗੁੱਗਲ,https://cdn.kissansampurna.com/crops/guggal.png
+usr_crp_199,Gurellu,Oilseed,ಗುರೆಳ್ಳು,काला तिल,काळे तीळ,నల్ల నువ్వులు,கருப்பு எள்,કાળા તલ,کالے تل,কালো তিল,କଳା ରାଶି,കറുത്ത എള്ള്,ਕਾਲੇ ਤਿਲ,https://cdn.kissansampurna.com/crops/gurellu.png
+usr_crp_200,Gymnema,Medicinal & Aromatic,ಮಧುನಾಶಿನಿ,गुड़मार,बेडकीचा पाला,పొడపత్రి,சிறுகுறிஞ்சா,ગુરમાર,گڑمار,গুড়মার,ଗୁଡ଼ମାର,ചക്കരക്കൊല്ലി,ਗੁੜਮਾਰ,https://cdn.kissansampurna.com/crops/gymnema.png
+usr_crp_201,Harad,Medicinal & Aromatic,ಅಳಲೆಕಾಯಿ,हरड़,हिरडा,కరక్కాయ,கடுக்காய்,હરડે,ہریڑ,হরীতকী,ହରିତକୀ,കടുക്ക,ਹਰੜ,https://cdn.kissansampurna.com/crops/harad.png
+usr_crp_202,Hazelnut,Fruit,ಹೇಜಲ್‌ನಟ್,हेज़लनट,हेझलनट,హాజెల్‌నట్,ஹேசல்நட்,હેઝલનટ,ہیزل نٹ,হ্যাজেলনাট,ହେଜଲନଟ୍,ഹേസൽനട്ട്,ਹੇਜ਼ਲਨਟ,https://cdn.kissansampurna.com/crops/hazelnut.png
+usr_crp_203,Heggenasu,Vegetable,ಹೆಗ್ಗೆಣಸು,रतालू,रताळे,పెండలం,சேனைக்கிழங்கு,સુરણ,رتالو,শাকালু,ସୁଆଣି,ചേന,ਰਤਾਲੂ,https://cdn.kissansampurna.com/crops/heggenasu.png
+usr_crp_204,Hemp,Fiber,ಭಂಗಿ,भांग,भांग,గంజాయి,கஞ்சா,ભાંગ,بھنگ,গাঁজা,ଭାଙ୍ଗ,കഞ്ചാവ്,ਭੰਗ,https://cdn.kissansampurna.com/crops/hemp.png
+usr_crp_205,Henna,Medicinal & Aromatic,ಮದರಂಗಿ,मेंहदी,मेंदी,గోరింట,மருதாணி,મહેંદી,مہندی,মেহেদি,ମେହେନ୍ଦି,മൈലാഞ്ചി,ਮਹਿੰਦੀ,https://cdn.kissansampurna.com/crops/henna.png
+usr_crp_206,Heralekayi,Fruit,ಹೆರಳೆಕಾಯಿ,करेला,कारले,కాకర,பாகல்,કારેલા,کریلا,করলা,କଲରା,പാവക്ക,ਕਰੇਲਾ,https://cdn.kissansampurna.com/crops/heralekayi.png
+usr_crp_207,Hevea,Plantation,ರಬ್ಬರ್ ಮರ,रबड़ का पेड़,रबर वृक्ष,రబ్బరు చెట్టు,ரப்பர் மரம்,રબર વૃક્ષ,ربڑ کا درخت,রাবার গাছ,ରବର ଗଛ,റബ്ബർ മരം,ਰਬੜ ਦਾ ਦਰੱਖਤ,https://cdn.kissansampurna.com/crops/hevea.png
+usr_crp_208,Hibiscus,Flower,ದಾಸವಾಳ,गुड़हल,जास्वंद,మందార,செம்பருத்தி,જાસૂદ,گڑہل,জবা,ମନ୍ଦାର,ചെമ്പരത്തി,ਗੁੜਹਲ,https://cdn.kissansampurna.com/crops/hibiscus.png
+usr_crp_209,Hippe Seed,Oilseed,ಹಿಪ್ಪೆ ಬೀಜ,महुआ बीज,मोहा बी,ఇప్ప విత్తనాలు,இலுப்பை விதை,મહુડા બીજ,مہوا بیج,মহুয়া বীজ,ମହୁଲ ବୀଜ,ഇലുപ്പ വിത്ത്,ਮਹੂਆ ਬੀਜ,https://cdn.kissansampurna.com/crops/hippe_seed.png
+usr_crp_210,Honge seed,Oilseed,ಹೊಂಗೆ ಬೀಜ,करंज बीज,करंज बियाणे,కానుగ విత్తనాలు,புங்கை விதை,કરંજ બીજ,کرنج بیج,করঞ্জ বীজ,କରଞ୍ଜ ବୀଜ,ഉങ്ങ് വിത്ത്,ਕਰੰਜ ਬੀਜ,https://cdn.kissansampurna.com/crops/honge_seed.png
+usr_crp_211,Hops,Medicinal & Aromatic,ಹಾಪ್ಸ್,हॉप्स,हॉप्स,హాప్స్,ஹாப்ஸ்,હોપ્સ,ہاپس,হপস,ହପ୍ସ,ഹോപ്സ്,ਹੌਪਸ,https://cdn.kissansampurna.com/crops/hops.png
+usr_crp_212,Horse gram,Pulse,ಹುರಳಿ,कुलथी,कुळीथ,ఉలవలు,கொள்ளு,કળથી,کلتھی,কুলথি,କୋଳଥ,മുതിര,ਕੁਲਥੀ,https://cdn.kissansampurna.com/crops/horse_gram.png
+usr_crp_213,Ice Apple,Fruit,ತಾಳೆ ಹಣ್ಣು,ताड़गोला,ताडगोळा,తాటి ముంజెలు,நுங்கு,તાડગોળા,تاڑ گولہ,তালশাঁস,ତାଳ ଗୋଳା,നുങ്ങ്,ਤਾੜ ਗੋਲਾ,https://cdn.kissansampurna.com/crops/ice_apple.png
+usr_crp_248,Karanja,Timber,ಹೊಂಗೆ,करंज,करंज,కానుగ,புங்கன்,કરંજ,کرنج,করঞ্জ,କରଞ୍ଜ,ഉങ്ങ്,ਕਰੰਜ,https://cdn.kissansampurna.com/crops/karanja.png
+usr_crp_214,Illawarra Plum,Fruit,ಇಲ್ಲವಾರಾ ಪ್ಲಮ್,इलावारा प्लम,इलावारा प्लम,ఇల్లవార్రా ప్లమ్,இல்லவாரா பிளம்,ઇલાવારા પ્લમ,الاوارا پلم,ইলাওয়ারা প্লাম,ଇଲାୱାରା ପ୍ଲମ୍,ഇല്ലവാറ പ്ലം,ਇਲਾਵਾਰਾ ਪਲਮ,https://cdn.kissansampurna.com/crops/illawarra_plum.png
+usr_crp_215,Indian Beans,Vegetable,ಅವರೇಕಾಯಿ,सेम,वाल,చిక్కుడు,அவரைக்காய்,વાલ,سیم,শিম,ସିମ୍ବ,അമര,ਸੇਮ,https://cdn.kissansampurna.com/crops/indian_beans.png
+usr_crp_216,Indian Colza,Oilseed,ಸಾಸಿವೆ,तोरिया,तोरी,ఆవాలు,கடுகு,તોરિયા,توریا,তোরিয়া,ଟୋରି,കടുക്,ਤੋਰੀਆ,https://cdn.kissansampurna.com/crops/indian_colza.png
+usr_crp_217,Indian Raspberry,Fruit,ಮಯ್ಯಾ ಹಣ್ಣು,हिसालू,रसबेरी,బ్రహ్మ జెముడు,இந்திய ராஸ்பெர்ரி,રાસબેરી,ہسالو,ভারতীয় রাস্পবেরি,ଭାରତୀୟ ରାସ୍ପବେରି,മൈസൂർ റാസ്ബെറി,ਭਾਰਤੀ ਰਾਸਬੇਰੀ,https://cdn.kissansampurna.com/crops/indian_raspberry.png
+usr_crp_218,Indian fig,Fruit,ಚಪ್ಪಟೆ ಬಲ್ಲಿ,नागफनी,निवडुंग,నాగజెముడు,சப்பாத்திக்கள்ளி,નાગફણી,ناگ پھنی,নাগফণী,ନାଗଫଣୀ,ചപ്പാത്തിക്കള്ളി,ਨਾਗਫਣੀ,https://cdn.kissansampurna.com/crops/indian_fig.png
+usr_crp_219,Indigo,Other,ನೀಲಿ,नील,निळी,నీలి,அவுரி,ગળી,نیل,নীল,ନୀଳ,നീലി,ਨੀਲ,https://cdn.kissansampurna.com/crops/indigo.png
+usr_crp_220,Isabgol,Medicinal & Aromatic,ಇಸಬ್ಗೋಲ್,इसबगोल,इसबगोल,ఇసబ్‌గోల్,இசப்கோல்,ઇસબગોલ,اسپغول,ইসবগুল,ଇସବଗୋଲ,ഇസബ്ഗോൾ,ਇਸਬਗੋਲ,https://cdn.kissansampurna.com/crops/isabgol.png
+usr_crp_221,Italia Millet,Cereal,ನವಣೆ,कंगनी,राळा,కొర్రలు,தினை,કાંગ,کنگنی,কাউন,କଙ୍ଗୁ,തിന,ਕੰਗਣੀ,https://cdn.kissansampurna.com/crops/italia_millet.png
+usr_crp_222,Ivy gourd,Vegetable,ತೊಂಡೆಕಾಯಿ,कुंदरू,तोंडली,దొండకాయ,கோவைக்காய்,ટીંડોરા,کندرو,কুন্দ্রি,କୁଣ୍ଡୁରୀ,കോവക്ക,ਕੁੰਦਰੂ,https://cdn.kissansampurna.com/crops/ivy_gourd.png
+usr_crp_223,Jaboticaba,Fruit,ಜಬೋಟಿಕಾಬಾ,जबोटिकाबा,जबोटिकाबा,జబోటికాబా,ஜபோட்டிகாபா,જબોટિકાબા,جبوٹیکابا,জাবোটিকাবা,ଜାବୋଟିକାବା,ജബോട്ടിക്കാബ,ਜਬੋਟਿਕਾਬਾ,https://cdn.kissansampurna.com/crops/jaboticaba.png
+usr_crp_224,Jackfruit,Fruit,ಹಲಸಿನ ಹಣ್ಣು,कटहल,फणस,పనస,பலாப்பழம்,ફણસ,کٹھل,কাঁঠাল,ପଣସ,ചക്ക,ਕਟਹਲ,https://cdn.kissansampurna.com/crops/jackfruit.png
+usr_crp_225,Jaffri,Vegetable,ಜಾಫ್ರಿ,जाफरी,जाफरी,జాఫ్రీ,ஜாஃப்ரி,જાફરી,جافری,জাফরি,ଜାଫ୍ରି,ജാഫ്രി,ਜਾਫਰੀ,https://cdn.kissansampurna.com/crops/jaffri.png
+usr_crp_226,Jamamkhan,Vegetable,ಜಮಮ್ಖಾನ್,जमामखान,जमामखान,జమామ్‌ఖాన్,ஜமாம்கான்,જમામખાન,جمام خان,জমামখান,ଜମାମଖାନ,ജമാംഖാൻ,ਜਮਾਮਖਾਨ,https://cdn.kissansampurna.com/crops/jamamkhan.png
+usr_crp_227,Jamun,Fruit,ನೇರಳೆ ಹಣ್ಣು,जामुन,जांभूळ,నేరేడు,நாவல்,જાંબુ,جامن,জাম,ଜାମୁ,ഞാവൽ,ਜਾਮੁਣ,https://cdn.kissansampurna.com/crops/jamun.png
+usr_crp_228,Japanese Mint,Medicinal & Aromatic,ಜಪಾನೀಸ್ ಪುದೀನಾ,जापानी पुदीना,जपानी पुदिना,జపనీస్ పుదీనా,ஜப்பானிய புதினா,જાપાની ફુદીનો,جاپانی پودینہ,জাপানি পুদিনা,ଜାପାନୀ ପୁଦିନା,ജാപ്പനീസ് പുതിന,ਜਾਪਾਨੀ ਪੁਦੀਨਾ,https://cdn.kissansampurna.com/crops/japanese_mint.png
+usr_crp_229,Jarbara,Cereal,ಜರ್ಬರಾ,जरबरा,जरबरा,జర్బరా,ஜர்பரா,જરબરા,جربارا,জরবরা,ଜରବରା,ജർബറ,ਜਰਬਰਾ,https://cdn.kissansampurna.com/crops/jarbara.png
+usr_crp_230,Jasmine,Flower,ಮಲ್ಲಿಗೆ,चमेली,मोगरा,మల్లె,மல்லிகை,ચમેલી,چمیلی,বেলি,ମଲ୍ଲୀ,മുല്ല,ਚਮੇਲੀ,https://cdn.kissansampurna.com/crops/jasmine.png
+usr_crp_231,Jatamansi,Medicinal & Aromatic,ಜಟಾಮಾಂಸಿ,जटामांसी,जटामांसी,జటామాంసి,ஜடாமாஞ்சி,જટામાંસી,جٹامانسی,জটামাংসী,ଜଟାମାଂସୀ,ജടാമാഞ്ചി,ਜਟਾਮਾਂਸੀ,https://cdn.kissansampurna.com/crops/jatamansi.png
+usr_crp_232,Jatropha,Oilseed,ಜಟ್ರೋಫಾ,जट्रोफा,जट्रोफा,జట్రోఫా,ஜட்ரோபா,જટ્રોફા,جٹروفا,জ্যাট্রোফা,ଜଟ୍ରୋଫା,ജട്രോഫ,ਜੈਟਰੋਫਾ,https://cdn.kissansampurna.com/crops/jatropha.png
+usr_crp_233,Javi,Cereal,ಜವಿ,जवी,जवी,జవి,ஜவி,જવી,جوی,জভি,ଜଭି,ജവി,ਜਵੀ,https://cdn.kissansampurna.com/crops/javi.png
+usr_crp_234,Jerusalem Artichoke,Vegetable,ಜೆರುಸಲೆಮ್ ಆರ್ಟಿಚೋಕ್,हाथी चक,जेरुसलेम आर्टिचोक,జెరూసలేం ఆర్టిచోక్,ஜெருசலேம் ஆர்டிசோக்,જેરુસલેમ આર્ટિચોક,جیروسلم آرٹیچوک,জেরুজালেম আর্টিচোক,ଜେରୁସଲେମ ଆର୍ଟିଚୋକ,ജെറുസലേം ആർട്ടിചോക്ക്,ਜੇਰੂਸਲਮ ਆਰਟੀਚੋਕ,https://cdn.kissansampurna.com/crops/jerusalem_artichoke.png
+usr_crp_235,Jicama,Vegetable,ಜಿಕಾಮಾ,जिकामा,जिकामा,జికామా,ஜிக்காமா,જિકામા,جیکاما,জিকামা,ଜିକାମା,ജിക്കാമ,ਜਿਕਾਮਾ,https://cdn.kissansampurna.com/crops/jicama.png
+usr_crp_236,Jowar,Cereal,ಜೋಳ,ज्वार,ज्वारी,జొన్న,சோளம்,જુવાર,جوار,জোয়ার,ଜୁଆର,ചോളം,ਜਵਾਰ,https://cdn.kissansampurna.com/crops/jowar.png
+usr_crp_237,June Plum,Fruit,ಜೂನ್ ಪ್ಲಮ್,अमरा,अंबाडी,అంబరెళ్ల,அம்பரெல்லா,અમરા,جون پلم,আমড়া,ଅମ୍ବୁଲା,അമ്പഴം,ਅੰਬਰੇਲਾ,https://cdn.kissansampurna.com/crops/june_plum.png
+usr_crp_238,Jute,Fiber,ಸೆಣಬು,जूट,ताग,జనపనార,சணல்,શણ,جوٹ,পাট,ଝୁଣା,ചണം,ਜੂਟ,https://cdn.kissansampurna.com/crops/jute.png
+usr_crp_239,Kaadu Mavu,Fruit,ಕಾಡು ಮಾವು,जंगली आम,जंगली आंबा,అడవి మామిడి,காட்டு மாம்பழம்,જંગલી કેરી,جنگلی آم,বুনো আম,ଜଙ୍ଗଲୀ ଆମ୍ବ,കാട്ടുമാവ്,ਜੰਗਲੀ ਅੰਬ,https://cdn.kissansampurna.com/crops/kaadu_mavu.png
+usr_crp_240,Kaffir Lime,Fruit,ಕಾಫಿರ್ ನಿಂಬೆ,काफिर नींबू,काफिर लिंबू,కాఫిర్ నిమ్మ,காஃபிர் எலுமிச்சை,કાફિર લીંબુ,کافر لیموں,কাফির লেবু,କାଫିର ଲେମ୍ବୁ,കാഫിർ ചെറുനാരങ്ങ,ਕਾਫਿਰ ਨਿੰਬੂ,https://cdn.kissansampurna.com/crops/kaffir_lime.png
+usr_crp_241,Kakada,Vegetable,ಕಾಕಡ,काकड़ा,काकडा,కాకడ,காகடா,કાકડા,کاکڑا,কাকড়া,କାକଡ଼ା,കാക്കട,ਕਾਕੜਾ,https://cdn.kissansampurna.com/crops/kakada.png
+usr_crp_242,Kakadu Plum,Fruit,ಕಕಾಡು ಪ್ಲಮ್,काकाडू प्लम,काकाडू प्लम,కకాడు ప్లమ్,ககாடு பிளம்,કાકાડુ પ્લમ,کاکاڈو پلم,কাকাডু প্লাম,କାକାଡୁ ପ୍ଲମ୍,കകാഡു പ്ലം,ਕਾਕਾਡੂ ਪਲਮ,https://cdn.kissansampurna.com/crops/kakadu_plum.png
+usr_crp_243,Kale,Vegetable,ಕೇಲ್,केल,केल,కేల్,கேல்,કેલ,کیل,কেল,କେଲ୍,കെയ്ൽ,ਕੇਲ,https://cdn.kissansampurna.com/crops/kale.png
+usr_crp_244,Kalmegh,Medicinal & Aromatic,ಕಾಲ್ಮೇಘ,कालमेघ,कालमेघ,కాల్మేఘ,கால்மேக்,કાલમેઘ,کالمیگھ,কালমেঘ,କାଳମେଘ,കാൽമേഘ,ਕਾਲਮੇਘ,https://cdn.kissansampurna.com/crops/kalmegh.png
+usr_crp_245,Kankambra,Vegetable,ಕಣಕಂಬ್ರ,कंकाम्ब्रा,कांकाम्ब्रा,కంకంబ్ర,கங்கம்ப்ரா,કંકામ્બ્રા,کنکامبرا,কংকাম্ব্রা,କଙ୍କାମ୍ବ୍ରା,കങ്കാംബ്ര,ਕੰਕਾਂਬਰਾ,https://cdn.kissansampurna.com/crops/kankambra.png
+usr_crp_246,Kapok,Fiber,ಕಾಪೋಕ್,सेमल,सावर,బూరుగ,இலவம்,શીમળો,سمبل,শিমুল,ସିମିଳି,പഞ്ഞിമരം,ਸੰਬਲ,https://cdn.kissansampurna.com/crops/kapok.png
+usr_crp_247,Karamani,Pulse,ಅಲಸಂದೆ,लोबिया,चवळी,బొబ్బర్లు,காராமணி,ચોળા,لوبیا,বরবটি,ବରବଟୀ,പയർ,ਲੋਬੀਆ,https://cdn.kissansampurna.com/crops/karamani.png
+usr_crp_249,Karonda,Fruit,ಕರೊಂಡ,करौंदा,करवंद,వాకాయ,கிளாக்காய்,કરમદા,کروندہ,করমচা,କରମଙ୍ଗା,കാരക്ക,ਕਰੌਂਦਾ,https://cdn.kissansampurna.com/crops/karonda.png
+usr_crp_250,Kartali,Vegetable,ಕರ್ತಾಲಿ,कर्टाली,कर्टाली,కర్తాలి,கர்தாலி,કર્તાલી,کرتالی,কর্তালি,କର୍ତାଳି,കർതാലി,ਕਰਤਾਲੀ,https://cdn.kissansampurna.com/crops/kartali.png
+usr_crp_251,Kei Apple,Fruit,ಕೀ ಆಪಲ್,की एप्पल,की एप्पल,కీ ఆపిల్,கீ ஆப்பிள்,કી એપલ,کی ایپل,কী আপেল,କୀ ଆପଲ୍,കീ ആപ്പിൾ,ਕੀ ਐਪਲ,https://cdn.kissansampurna.com/crops/kei_apple.png
+usr_crp_252,Kinnow,Fruit,ಕಿನ್ನೋ,किन्नू,किन्नू,కిన్నో,கின்னோ,કિન્નુ,کنو,কিনু,କିନୋ,കിന്നോ,ਕਿੰਨੂ,https://cdn.kissansampurna.com/crops/kinnow.png
+usr_crp_253,Kiwi,Fruit,ಕಿವಿ,कीवी,किवी,కివీ,கிவி,કીવી,کیوی,কিউই,କିୱି,കിവി,ਕੀਵੀ,https://cdn.kissansampurna.com/crops/kiwi.png
+usr_crp_254,Kodo millet,Cereal,ಹಾರಕ,कोदो,कोद्रा,అరికెలు,வரகு,કોદરા,کوڈو,কোদো,କୋଦୋ,വരക്,ਕੋਦੋ,https://cdn.kissansampurna.com/crops/kodo_millet.png
+usr_crp_255,Kohlrabi,Vegetable,ನವಿಲುಕೋಸು,गांठ गोभी,नवलकोल,నవల్ కోసు,நூல்கோல்,ગાંઠ ગોબી,گانٹھ گوبھی,ওলকপি,ଓଲକୋବି,നൂൽക്കോൽ,ਗੰਢ ਗੋਭੀ,https://cdn.kissansampurna.com/crops/kohlrabi.png
+usr_crp_256,Kokum,Fruit,ಮುರುಗಲು,कोकम,कोकम,కోకం,கோக்கம்,કોકમ,کوکم,কোকাম,କୋକମ,കൊകും,ਕੋਕਮ,https://cdn.kissansampurna.com/crops/kokum.png
+usr_crp_257,Kooth,Medicinal & Aromatic,ಕೂತ್,कुठ,कुठ,కూత్,கோஷ்டம்,કુઠ,کٹھ,কুঠ,କୁଠ,കൂത്ത്,ਕੁੱਠ,https://cdn.kissansampurna.com/crops/kooth.png
+usr_crp_258,Kutki,Medicinal & Aromatic,ಕುಟ್ಕಿ,कुटकी,कुटकी,కుట్కి,கட்டுகரோகினி,કુટકી,کٹکی,কুটকি,କୁଟକୀ,കുട്കി,ਕੁਟਕੀ,https://cdn.kissansampurna.com/crops/kutki.png
+usr_crp_259,Lablab bean,Pulse,ಅವರೆಕಾಯಿ,सेम,शेवगा,అనుములు,அவரை,વાલ,سیم,শিম,ଶିମ୍ବ,അമര,ਸੇਮ,https://cdn.kissansampurna.com/crops/lablab_bean.png
+usr_crp_260,Lak,Other,ಲಾಕ್,लाख,लाख,లక్క,அரக்கு,લાખ,لاکھ,লাক্ষা,ଲାକ୍ଷା,അരക്ക്,ਲੱਖ,https://cdn.kissansampurna.com/crops/lak.png
+usr_crp_261,Lavender,Medicinal & Aromatic,ಲ್ಯಾವೆಂಡರ್,लैवेंडर,लॅव्हेंडर,లావెండర్,லாவெண்டர்,લેવેન્ડર,لیوینڈر,ল্যাভেন্ডার,ଲାଭେଣ୍ଡର,ലാവെൻഡർ,ਲੈਵੈਂਡਰ,https://cdn.kissansampurna.com/crops/lavender.png
+usr_crp_262,Leafy Vegetable,Vegetable,ಎಲೆ ತರಕಾರಿ,पत्तेदार सब्जी,पालेभाजी,ఆకుకూరలు,கீரை,પાંદડાવાળી શાકભાજી,پتوں والی سبزی,শাক,ପତ୍ରଯୁକ୍ତ ପନିପରିବା,ഇലക്കറി,ਪੱਤੇਦਾਰ ਸਬਜ਼ੀ,https://cdn.kissansampurna.com/crops/leafy_vegetable.png
+usr_crp_263,Leek,Vegetable,ಲೀಕ್,लीक,लीक,లీక్,லீக்,લીક,لیک,লিক,ଲିକ୍,ലീക്ക്,ਲੀਕ,https://cdn.kissansampurna.com/crops/leek.png
+usr_crp_264,Lemon,Fruit,ನಿಂಬೆ,नींबू,लिंबू,నిమ్మ,எலுமிச்சை,લીંબુ,لیموں,লেবু,ଲେମ୍ବୁ,ചെറുനാരങ്ങ,ਨਿੰਬੂ,https://cdn.kissansampurna.com/crops/lemon.png
+usr_crp_265,Lemongrass,Medicinal & Aromatic,ಮಜ್ಜಿಗೆ ಹುಲ್ಲು,लेमनग्रास,गवती चहा,నిమ్మగడ్డి,எலுமிச்சை புல்,લેમનગ્રાસ,لیمن گراس,লেমনগ্রাস,ଲେମନଗ୍ରାସ୍,ഇഞ്ചിപ്പുല്ല്,ਲੈਮਨਗ੍ਰਾਸ,https://cdn.kissansampurna.com/crops/lemongrass.png
+usr_crp_266,Lentil,Pulse,ಮಸೂರ,मसूर,मसूर,మసూర్,மசூர் பருப்பு,મસૂર,مسور,মসুর,ମସୁର,മസൂർ,ਮਸੂਰ,https://cdn.kissansampurna.com/crops/lentil.png
+usr_crp_368,Quince,Fruit,ಸೀತಾಫಲ,श्रीफल,बिही,సీమ ఆపిల్,சீமை ஆப்பிள்,બીહી,بہی,শ্রীফল,ଶ୍ରୀଫଳ,മാതളനാരകം,ਬਹੀ,https://cdn.kissansampurna.com/crops/quince.png
+usr_crp_267,Lesser Yam,Vegetable,ನೆಲಗೆಣಸು,जिमीकंद,गोराडू,చిలకడ దుంప,சேனைக்கிழங்கு,સૂરણ,جمیکند,ছোট ওল,ପିଠାଆଳୁ,ചേന,ਜਿਮੀਕੰਦ,https://cdn.kissansampurna.com/crops/lesser_yam.png
+usr_crp_268,Lettuce,Vegetable,ಲೆಟಿಸ್,सलाद पत्ता,सॅलड पान,లెట్యూస్,லெட்டூஸ்,સલાડ પત્તા,سلاد پتا,লেটুস,ଲେଟୁସ୍,ലെറ്റ്യൂസ്,ਸਲਾਦ ਪੱਤਾ,https://cdn.kissansampurna.com/crops/lettuce.png
+usr_crp_269,Lilly,Flower,ಲಿಲ್ಲಿ,कुमुदनी,लिली,లిల్లీ,லில்லி,લીલી,للی,লিলি,ଲିଲି,ലില്ലി,ਲਿਲੀ,https://cdn.kissansampurna.com/crops/lilly.png
+usr_crp_270,Lima bean,Pulse,ಲಿಮಾ ಬೀನ್ಸ್,लिमा बीन,लिमा बीन,లిమా బీన్,லிமா பீன்,લિમા બીન,لیما بین,লিমা বিন,ଲିମା ବିନ୍,ലിമ ബീൻ,ਲੀਮਾ ਬੀਨ,https://cdn.kissansampurna.com/crops/lima_bean.png
+usr_crp_271,Lime,Fruit,ನಿಂಬೆ,नींबू,लिंबू,నిమ్మ,எலுமிச்சை,લીંબુ,نیبو,লেবু,ଲେମ୍ବୁ,ചെറുനാരങ്ങ,ਨਿੰਬੂ,https://cdn.kissansampurna.com/crops/lime.png
+usr_crp_272,Linseed,Oilseed,ಅಗಸೆ,अलसी,जवस,అవిసె,ஆளி விதை,અળસી,السی,তিসি,ପେଶି,ചണവിത്ത്,ਅਲਸੀ,https://cdn.kissansampurna.com/crops/linseed.png
+usr_crp_273,Litchi,Fruit,ಲಿಚಿ,लीची,लीची,లీచి,லிச்சி,લીચી,لیچی,লিচু,ଲିଚୁ,ലിച്ചി,ਲੀਚੀ,https://cdn.kissansampurna.com/crops/litchi.png
+usr_crp_274,Little Gourd,Vegetable,ತೊಂಡೆಕಾಯಿ,कुंदरू,तोंडली,దొండకాయ,கோவைக்காய்,ટીંડોળા,کندرو,কুন্দরি,କୁନ୍ଦୁରି,കോവയ്ക്ക,ਕੁੰਦਰੂ,https://cdn.kissansampurna.com/crops/little_gourd.png
+usr_crp_275,Little millet,Cereal,ಸಾಮೆ,कुटकी,साव,సామలు,சாமை,ગજરો,کٹکی,সামা,ସୁଆଁ,ചാമ,ਕੁਟਕੀ,https://cdn.kissansampurna.com/crops/little_millet.png
+usr_crp_276,Long Melon,Vegetable,ಕಾಕಡಿ,ककड़ी,काकडी,దోసకాయ,வெள்ளரி,કાકડી,کھیرا,কাঁকড়,କାକୁଡ଼ି,വെള്ളരി,ਕਾਕੜੀ,https://cdn.kissansampurna.com/crops/long_melon.png
+usr_crp_277,Long pepper,Spice,ಹಿಪ್ಪಲಿ,पिप्पली,पिंपळी,పిప్పళ్ళు,திப்பிலி,પીપર,پپلی,পিপুল,ପିପ୍ପଳୀ,തിപ്പലി,ਪਿੱਪਲੀ,https://cdn.kissansampurna.com/crops/long_pepper.png
+usr_crp_278,Longan,Fruit,ಲಾಂಗನ್,लोंगान,लोंगन,లోంగన్,லோங்கன்,લોંગન,لونگان,লংগান,ଲଙ୍ଗାନ,ലോംഗൻ,ਲੌਂਗਨ,https://cdn.kissansampurna.com/crops/longan.png
+usr_crp_279,Loquat,Fruit,ಲೋಕಾಟ್,लोकाट,लोकाट,లోక్వాట్,லோக்வாட்,લોકાટ,لوکاٹ,লোকাট,ଲୋକାଟ,ലോക്വാട്ട്,ਲੋਕਾਟ,https://cdn.kissansampurna.com/crops/loquat.png
+usr_crp_280,Lotus,Aquatic,ತಾವರೆ,कमल,कमळ,తామర,தாமரை,કમળ,کنول,পদ্ম,ପଦ୍ମ,താമര,ਕਮਲ,https://cdn.kissansampurna.com/crops/lotus.png
+usr_crp_281,Lukad,Timber,ಲುಕಾಡ್,लुकाड,लुकाड,లుకాడ్,லுகாட்,લુકાડ,لکاڈ,লুকাড,ଲୁକାଡ,ലുകാഡ്,ਲੁਕਾਡ,https://cdn.kissansampurna.com/crops/lukad.png
+usr_crp_282,Mahedi,Medicinal & Aromatic,ಮದರಂಗಿ,मेहंदी,मेंदी,గోరింట,மருதாணி,મહેંદી,مہندی,মেহেদি,ମେହେନ୍ଦି,മൈലാഞ്ചി,ਮਹਿੰਦੀ,https://cdn.kissansampurna.com/crops/mahedi.png
+usr_crp_283,Mahua,Plantation,ಹಿಪ್ಪೆ,महुआ,मोहा,ఇప్ప,இலுப்பை,મહુડો,مہوا,মহুয়া,ମହୁଲ,ഇലിപ്പ,ਮਹੂਆ,https://cdn.kissansampurna.com/crops/mahua.png
+usr_crp_284,Maize,Cereal,ಮೆಕ್ಕೆಜೋಳ,मक्का,मका,మొక్కజొన్న,மக்காச்சோளம்,મકાઈ,مکئی,ভুট্টা,ମକା,ചോളം,ਮੱਕੀ,https://cdn.kissansampurna.com/crops/maize.png
+usr_crp_285,Malabar Cucumber,Vegetable,ಮಂಗಳೂರು ಸೌತೆ,मालाबार खीरा,मालाबार काकडी,మలబార్ దోస,மலபார் வெள்ளரி,મલબાર કાકડી,ملابار کھیرا,মালাবার শসা,ମାଲାବାର କାକୁଡ଼ି,മലബാർ വെള്ളരി,ਮਾਲਾਬਾਰ ਖੀਰਾ,https://cdn.kissansampurna.com/crops/malabar_cucumber.png
+usr_crp_286,Malabar Gourd,Vegetable,ಬೂದುಗುಂಬಳ,पेठा,कोहळा,బూడిద గుమ్మడి,சாம்பல் பூசணி,કોળું,پیٹھا,চালকুমড়া,ପାଣି କଖାରୁ,കുമ്പളങ്ങ,ਪੇਠਾ,https://cdn.kissansampurna.com/crops/malabar_gourd.png
+usr_crp_287,Malabar Spinach,Vegetable,ಬಸಳೆ,पोई साग,मायाळू,బచ్చలి,பசலைக்கீரை,પોઈ ભાજી,پوئی ساگ,পুঁই শাক,ପୋଇ ଶାଗ,വള്ളിച്ചീര,ਪੋਈ ਸਾਗ,https://cdn.kissansampurna.com/crops/malabar_spinach.png
+usr_crp_288,Mango,Fruit,ಮಾವು,आम,आंबा,మామిడి,மாம்பழம்,કેરી,آم,আম,ଆମ୍ବ,മാങ്ങ,ਅੰਬ,https://cdn.kissansampurna.com/crops/mango.png
+usr_crp_289,Mango Ginger,Spice,ಆಮ್ಲಾಳೆ,आम अदरक,आंबा हळद,మామిడి అల్లం,மாங்கா இஞ்சி,આમ્બા હળદર,آم ادرک,আম আদা,ଆମ୍ବା ଅଦା,മാങ്ങ ഇഞ്ചി,ਅੰਬ ਅਦਰਕ,https://cdn.kissansampurna.com/crops/mango_ginger.png
+usr_crp_290,Mangosteen,Fruit,ಮ್ಯಾಂಗೋಸ್ಟೀನ್,मैंगोस्टीन,मँगोस्टीन,మాంగోస్టీన్,மாங்குஸ்தான்,મેંગોસ્ટીન,مینگوسٹین,ম্যাঙ্গোস্টিন,ମାଙ୍ଗୋଷ୍ଟିନ୍,മാങ്കുസ്റ്റിൻ,ਮੈਂਗੋਸਟੀਨ,https://cdn.kissansampurna.com/crops/mangosteen.png
+usr_crp_291,Maragensu,Vegetable,ಮರಗೆಣಸು,मरगेन्सु,मरगेन्सु,మరగెన్సు,மரகெண்சு,મરગેન્સુ,مرگینسو,মরগেনসু,ମରଗେନସୁ,മരഗെൻസു,ਮਰਗੇਨਸੂ,https://cdn.kissansampurna.com/crops/maragensu.png
+usr_crp_292,Marasebu,Plantation,ಮರಸೇಬು,मरासेबु,मरासेबु,మరాసెబు,மராசெபு,મરાસેબુ,مراسیبو,মরাসেবু,ମରାସେବୁ,മരാസെബു,ਮਰਾਸੇਬੂ,https://cdn.kissansampurna.com/crops/marasebu.png
+usr_crp_293,Marget,Pulse,ಮಾರ್ಗೆಟ್,मार्गेट,मार्गेट,మార్గెట్,மார்கெட்,માર્ગેટ,مارگیٹ,মার্গেট,ମାର୍ଗେଟ,മാർഗെറ്റ്,ਮਾਰਗੇਟ,https://cdn.kissansampurna.com/crops/marget.png
+usr_crp_294,Marigold,Flower,ಚೆಂಡು ಹೂ,गेंदा,झेंडू,బంతి పువ్వు,செண்டுமல்லி,ગલગોટા,گیندا,গাঁদা,ଗେନ୍ଦା,ചെണ്ടുമല്ലി,ਗੇਂਦਾ,https://cdn.kissansampurna.com/crops/marigold.png
+usr_crp_295,Marjoram,Medicinal & Aromatic,ಮಾರ್ಜೋರಮ್,मार्जोरम,मार्जोरम,మార్జోరం,மார்ஜோரம்,મરજોરમ,مارجورم,মার্জোরাম,ମାର୍ଜୋରମ,മാർജോറം,ਮਾਰਜੋਰਮ,https://cdn.kissansampurna.com/crops/marjoram.png
+usr_crp_296,Marmalade Plum,Fruit,ಸಪೋಟ,चीकू,चिकू,సపోటా,சப்போட்டா,ચીકુ,چیکو,সবেদা,ସପେଟା,സപ്പോട്ട,ਚੀਕੂ,https://cdn.kissansampurna.com/crops/marmalade_plum.png
+usr_crp_297,Mataki,Pulse,ಮಟಕಿ,मटकी,मटकी,మఠకీ,மடக்கி,મઠ,مٹکی,মটকি,ମଟକି,മട്ടക്കി,ਮਟਕੀ,https://cdn.kissansampurna.com/crops/mataki.png
+usr_crp_298,Mayapple,Medicinal & Aromatic,ಮೇಯಾಪಲ್,मेयापल,मेयापल,మేయాపిల్,மேயாப்பிள்,મેયાપલ,میاپل,মেয়াপল,ମେୟାପଲ,മേയാപ്പിൾ,ਮੇਯਾਪਲ,https://cdn.kissansampurna.com/crops/mayapple.png
+usr_crp_299,Medlar,Fruit,ಮೆಡ್ಲರ್,मेडलर,मेडलर,మెడ్లర్,மெட்லர்,મેડલર,میڈلر,মেডলার,ମେଡଲର,മെഡ്‌ലർ,ਮੇਡਲਰ,https://cdn.kissansampurna.com/crops/medlar.png
+usr_crp_300,Mesta,Fiber,ಮೆಸ್ತಾ,मेस्ता,मेस्ता,మెస్తా,புளிச்சைக்கீரை,મેસ્ટા,میسٹا,মেস্তা,ମେସ୍ତା,മെസ്റ്റ,ਮੇਸਟਾ,https://cdn.kissansampurna.com/crops/mesta.png
+usr_crp_301,Milky Mushroom,Vegetable,ಹಾಲು ಅಣಬೆ,दूधिया मशरूम,दुधी मशरूम,పాల పుట్టగొడుగు,பால் காளான்,દૂધિયા મશરૂમ,دودھیا مشروم,দুধ মাশরুম,କ୍ଷୀର ଛତୁ,പാൽ കൂൺ,ਦੁੱਧੀਆ ਮਸ਼ਰੂਮ,https://cdn.kissansampurna.com/crops/milky_mushroom.png
+usr_crp_302,Millets,Cereal,ಸಿರಿಧಾನ್ಯಗಳು,बाजरा,भरडधान्य,చిరుధాన్యాలు,சிறுதானியங்கள்,બાજરી,باجرہ,জোয়ার বাজরা,ମିଲେଟ୍,ചെറുധാന്യങ്ങൾ,ਬਾਜਰਾ,https://cdn.kissansampurna.com/crops/millets.png
+usr_crp_303,Mint,Medicinal & Aromatic,ಪುದೀನಾ,पुदीना,पुदिना,పుదీనా,புதினா,ફુદીનો,پودینہ,পুদিনা,ପୁଦିନା,പുതിന,ਪੁਦੀਨਾ,https://cdn.kissansampurna.com/crops/mint.png
+usr_crp_304,Moath Dal,Pulse,ಮಟ್ಕಿ ಬೇಳೆ,मोठ दाल,मटकी डाळ,మోత్ పప్పు,மோத் பருப்பு,મઠ દાળ,موٹھ دال,মোঠ ডাল,ମୋଠ ଡାଲି,മോത്ത് പരിപ്പ്,ਮੋਠ ਦਾਲ,https://cdn.kissansampurna.com/crops/moath_dal.png
+usr_crp_305,Monk Fruit,Medicinal & Aromatic,ಮಾಂಕ್ ಹಣ್ಣು,मॉन्क फ्रूट,मॉन्क फळ,మాంక్ ఫ్రూట్,மாங்க் பழம்,મોન્ક ફળ,مونک فروٹ,মঙ্ক ফল,ମଙ୍କ ଫଳ,മോങ്ക് പഴം,ਮੌਂਕ ਫਰੂਟ,https://cdn.kissansampurna.com/crops/monk_fruit.png
+usr_crp_306,Morinda,Medicinal & Aromatic,ಮಡ್ಡಿ ಗಿಡ,आल,बारतोंडी,మద్ది చెట్టు,மஞ்சப்பட்டை,આલ,آل,আচ গাছ,ଆଳ,മഞ്ചട്ടി,ਆਲ,https://cdn.kissansampurna.com/crops/morinda.png
+usr_crp_307,Moth bean,Pulse,ಮಟ್ಕಿ,मोठ,मटकी,మోత్ బీన్,மோத் பீன்,મઠ,موٹھ,মোঠ,ମୋଠ,മോത്ത് ബീൻ,ਮੋਠ,https://cdn.kissansampurna.com/crops/moth_bean.png
+usr_crp_308,Mountain Apple,Fruit,ಮಲೆನಾಡು ಸೇಬು,पहाड़ी सेब,पर्वतीय सफरचंद,కొండ ఆపిల్,மலை ஆப்பிள்,પર્વતીય સફરજન,پہاڑی سیب,পাহাড়ি আপেল,ପାହାଡ଼ି ସେଓ,മലയാപ്പിൾ,ਪਹਾੜੀ ਸੇਬ,https://cdn.kissansampurna.com/crops/mountain_apple.png
+usr_crp_309,Muesli,Cereal,ಮ್ಯೂಸ್ಲಿ,म्यूसली,म्युसली,మ్యూస్లీ,மியூஸ்லி,મ્યુસલી,میوسلی,মুয়েসলি,ମୁଏସଲି,മ്യൂസ്ലി,ਮਿਊਸਲੀ,https://cdn.kissansampurna.com/crops/muesli.png
+usr_crp_310,Mulberry,Plantation,ಹಿಪ್ಪುನೇರಳೆ,शहतूत,तुती,మల్బరీ,முசுக்கட்டைப் பழம்,શેતૂર,شہتوت,তুঁত,ତୁତ,മൾബറി,ਤੂਤ,https://cdn.kissansampurna.com/crops/mulberry.png
+usr_crp_311,Mulethi,Medicinal & Aromatic,ಜೇಷ್ಠಮಧು,मुलेठी,ज्येष्ठमध,అతిమధురం,அதிமதுரம்,જેઠીમધ,ملٹھی,যষ্টিমধু,ଯଷ୍ଟିମଧୁ,ഇരട്ടിമധുരം,ਮੁਲੇਠੀ,https://cdn.kissansampurna.com/crops/mulethi.png
+usr_crp_312,Mushroom,Vegetable,ಅಣಬೆ,मशरूम,अळिंबी,పుట్టగొడుగు,காளான்,મશરૂમ,کھمبی,মাশরুম,ଛତୁ,കൂൺ,ਖੁੰਬ,https://cdn.kissansampurna.com/crops/mushroom.png
+usr_crp_313,Muskmelon,Fruit,ಕರಬೂಜ,खरबूजा,खरबूज,ఖర్బూజ,முலாம்பழம்,ટેટી,خربوزہ,খরমুজ,ଖରଭୁଜ,കിർണി,ਖਰਬੂਜਾ,https://cdn.kissansampurna.com/crops/muskmelon.png
+usr_crp_314,Mustard,Oilseed,ಸಾಸಿವೆ,सरसों,मोहरी,ఆవాలు,கடுகு,રાઈ,سرسوں,সরষে,ସୋରିଷ,കടുക്,ਸਰ੍ਹੋਂ,https://cdn.kissansampurna.com/crops/mustard.png
+usr_crp_315,Napier grass,Fodder,ನೇಪಿಯರ್ ಹುಲ್ಲು,नेपियर घास,नेपियर गवत,నేపియర్ గడ్డి,நேப்பியர் புல்,નેપિયર ઘાસ,نیپیئر گھاس,নেপিয়ার ঘাস,ନେପିଅର୍ ଘାସ,നേപ്പിയർ പുല്ല്,ਨੇਪੀਅਰ ਘਾਹ,https://cdn.kissansampurna.com/crops/napier_grass.png
+usr_crp_316,Naranjilla,Fruit,ನರಂಜಿಲ್ಲಾ,नारंजिला,नारंजिला,నరంజిల్లా,நரஞ்சில்லா,નારંજિલા,نارنجیلا,নারাঞ্জিলা,ନାରାଞ୍ଜିଲା,നരഞ്ചില്ല,ਨਰੰਜਿਲਾ,https://cdn.kissansampurna.com/crops/naranjilla.png
+usr_crp_317,Nashi Pear,Fruit,ನಾಶಿ ಪೇರು,नाशी नाशपाती,नाशी नाशपती,నాషి బేరి,நாஷி பேரிக்காய்,નાશી નાસપતી,ناشی ناشپاتی,নাশি নাশপাতি,ନାଶି ନାସପାତି,നാഷി പേരിക്ക,ਨਾਸ਼ੀ ਨਾਸ਼ਪਾਤੀ,https://cdn.kissansampurna.com/crops/nashi_pear.png
+usr_crp_318,Natal Plum,Fruit,ಕರೊಂಡ,करौंदा,करवंद,కలకాయ,கிளாக்காய்,કરમદા,کروندہ,করমচা,କରମଙ୍ଗା,കാരക്ക,ਕਰੌਂਦਾ,https://cdn.kissansampurna.com/crops/natal_plum.png
+usr_crp_319,Nectarine,Fruit,ನೆಕ್ಟರೀನ್,नेक्टरीन,नेक्टरीन,నెక్టరీన్,நெக்டரின்,નેક્ટરીન,نیکٹرین,নেকটারিন,ନେକ୍ଟାରିନ୍,നെക്ടറിൻ,ਨੈਕਟਰੀਨ,https://cdn.kissansampurna.com/crops/nectarine.png
+usr_crp_320,Neem,Timber,ಬೇವು,नीम,कडुनिंब,వేప,வேம்பு,લીમડો,نیم,নিম,ନିମ୍ବ,വേപ്പ്,ਨਿੰਮ,https://cdn.kissansampurna.com/crops/neem.png
+usr_crp_321,Nigella,Spice,ಕೃಷ್ಣ ಜೀರಿಗೆ,कलौंजी,कळवंजी,నల్ల జీలకర్ర,கருஞ்சீரகம்,કલોંજી,کلونجی,কালোজিরা,କଳାଜୀରା,കരിഞ്ചീരകം,ਕਲੌਂਜੀ,https://cdn.kissansampurna.com/crops/nigella.png
+usr_crp_322,Niger seed,Oilseed,ಹುಚ್ಚೆಳ್ಳು,रामतिल,खुरासणी,వెర్రినువ్వులు,பயற்றம்,રામતલ,رام تل,সরগুজা,କଳାସୋରିଷ,കരിയെള്ള്,ਰਾਮਤਿਲ,https://cdn.kissansampurna.com/crops/niger_seed.png
+usr_crp_323,Noni,Medicinal & Aromatic,ನೋನಿ,नोनी,नोनी,నోని,நுணா,નોની,نونی,নোনি,ନୋନି,നോണി,ਨੋਨੀ,https://cdn.kissansampurna.com/crops/noni.png
+usr_crp_324,Nutmeg,Spice,ಜಾಯಿಕಾಯಿ,जायफल,जायफळ,జాజికాయ,ஜாதிக்காய்,જાયફળ,جائفل,জায়ফল,ଜାଇଫଳ,ജാതിക്ക,ਜਾਇਫਲ,https://cdn.kissansampurna.com/crops/nutmeg.png
+usr_crp_325,Oats,Cereal,ಓಟ್ಸ್,जई,ओट्स,ఓట్స్,ஓட்ஸ்,ઓટ્સ,جئی,ওটস,ଓଟ୍ସ,ഓട്സ്,ਜਵੀ,https://cdn.kissansampurna.com/crops/oats.png
+usr_crp_326,Oil Palm,Plantation,ಎಣ್ಣೆ ತಾಳೆ,ताड़ तेल,तेल पाम,ఆయిల్ పామ్,எண்ணெய் பனை,ઓઇલ પામ,آئل پام,তেল পাম,ତେଲ ତାଳ,എണ്ണപ്പന,ਤੇਲ ਪਾਮ,https://cdn.kissansampurna.com/crops/oil_palm.png
+usr_crp_327,Okra,Vegetable,ಬೆಂಡೆಕಾಯಿ,भिंडी,भेंडी,బెండకాయ,வெண்டைக்காய்,ભીંડા,بھنڈی,ঢেঁড়স,ଭେଣ୍ଡି,വെണ്ട,ਭਿੰਡੀ,https://cdn.kissansampurna.com/crops/okra.png
+usr_crp_328,Olive,Fruit,ಆಲಿವ್,जैतून,ऑलिव्ह,ఆలివ్,ஆலிவ்,જૈતૂન,زیتون,জলপাই,ଜୈତୁନ,ഒലിവ്,ਜੈਤੂਨ,https://cdn.kissansampurna.com/crops/olive.png
+usr_crp_329,Onion,Vegetable,ಈರುಳ್ಳಿ,प्याज,कांदा,ఉల్లిపాయ,வெங்காயம்,ડુંગળી,پیاز,পেঁয়াজ,ପିଆଜ,സവോള,ਪਿਆਜ਼,https://cdn.kissansampurna.com/crops/onion.png
+usr_crp_330,Orange,Fruit,ಕಿತ್ತಳೆ,संतरा,संत्री,నారింజ,ஆரஞ்சு,નારંગી,سنترہ,কমলালেবু,କମଳା,ഓറഞ്ച്,ਸੰਤਰਾ,https://cdn.kissansampurna.com/crops/orange.png
+usr_crp_331,Orchid,Flower,ಆರ್ಕಿಡ್,ऑर्किड,ऑर्किड,ఆర్కిడ్,ஆர்க்கிட்,ઓર્કિડ,آرکڈ,অর্কিড,ଅର୍କିଡ୍,ഓർക്കിഡ്,ਆਰਕਿਡ,https://cdn.kissansampurna.com/crops/orchid.png
+usr_crp_332,Oregano,Medicinal & Aromatic,ಒರೆಗಾನೊ,अजवायन की पत्ती,ओरेगॅनो,ఒరెగానో,ஒரிகானோ,ઓરેગાનો,اوریگانو,অরেগানো,ଓରେଗାନୋ,ഒറിഗാനോ,ਓਰੈਗਨੋ,https://cdn.kissansampurna.com/crops/oregano.png
+usr_crp_333,Oregon Grape,Medicinal & Aromatic,ಒರೆಗಾನ್ ದ್ರಾಕ್ಷಿ,ओरेगन अंगूर,ओरेगन द्राक्ष,ఒరెగాన్ ద్రాక్ష,ஒரிகான் திராட்சை,ઓરેગોન દ્રાક્ષ,اوریگون انگور,ওরেগন আঙুর,ଓରେଗନ୍ ଅଙ୍ଗୁର,ഒറിഗൺ മുന്തിരി,ਓਰੇਗਨ ਅੰਗੂਰ,https://cdn.kissansampurna.com/crops/oregon_grape.png
+usr_crp_334,Otaheite Gooseberry,Fruit,ರಾಜನೆಲ್ಲಿ,हरफारेवड़ी,रायआवळा,రాచ ఉసిరి,அரைநெல்லி,રાયઆમળા,ہرفاریوڑی,হরবরই,ରାଜ ଆମ୍ବୁଲା,അരനെല്ലി,ਹਰਫਾਰੇਵੜੀ,https://cdn.kissansampurna.com/crops/otaheite_gooseberry.png
+usr_crp_350,Pigeon pea,Pulse,ತೊಗರಿ,अरहर,तूर,కంది,துவரை,તુવેર,ارہر,অড়হর,ହରଡ଼,തുവര,ਅਰਹਰ,https://cdn.kissansampurna.com/crops/pigeon_pea.png
+usr_crp_335,Other Pulses,Pulse,ಇತರ ದ್ವಿದಳ ಧಾನ್ಯಗಳು,अन्य दालें,इतर कडधान्ये,ఇతర పప్పులు,பிற பருப்புகள்,અન્ય કઠોળ,دیگر دالیں,অন্যান্য ডাল,ଅନ୍ୟ ଡାଲି,മറ്റ് പയറുകൾ,ਹੋਰ ਦਾਲਾਂ,https://cdn.kissansampurna.com/crops/other_pulses.png
+usr_crp_336,Other green and fresh vegetables,Vegetable,ಇತರ ಹಸಿರು ಮತ್ತು ತಾಜಾ ತರಕಾರಿಗಳು,अन्य हरी और ताजी सब्जियां,इतर हिरव्या आणि ताज्या भाज्या,ఇతర పచ్చి మరియు తాజా కూరగాయలు,பிற பச்சை மற்றும் புதிய காய்கறிகள்,અન્ય લીલા અને તાજા શાકભાજી,دیگر سبز اور تازہ سبزیاں,অন্যান্য সবুজ ও তাজা সবজি,ଅନ୍ୟ ସବୁଜ ଏବଂ ତାଜା ପରିବା,മറ്റ് പച്ചയും പുതിയതുമായ പച്ചക്കറികൾ,ਹੋਰ ਹਰੀਆਂ ਅਤੇ ਤਾਜ਼ੀਆਂ ਸਬਜ਼ੀਆਂ,https://cdn.kissansampurna.com/crops/other_green_and_fresh_vegetables.png
+usr_crp_337,Palash flowers,Flower,ಪಲಾಶ ಹೂವುಗಳು,पलाश के फूल,पळसाची फुले,మోదుగ పూలు,புரசு பூக்கள்,ખાખરાના ફૂલ,پلاش کے پھول,পলাশ ফুল,ପଳାଶ ଫୁଲ,പ്ലാശ് പൂക്കൾ,ਪਲਾਸ਼ ਦੇ ਫੁੱਲ,https://cdn.kissansampurna.com/crops/palash_flowers.png
+usr_crp_338,Palmarosa,Medicinal & Aromatic,ಪಾಮರೋಸಾ,पामारोजा,पामारोझा,పామరోసా,பால்மரோசா,પામારોઝા,پالماروزا,পামারোজা,ପାଲମାରୋଜା,പാൽമറോസ,ਪਾਮਰੋਜ਼ਾ,https://cdn.kissansampurna.com/crops/palmarosa.png
+usr_crp_339,Papaya,Fruit,ಪಪ್ಪಾಯಿ,पपीता,पपई,బొప్పాయి,பப்பாளி,પપૈયા,پپیتا,পেঁপে,ଅମୃତଭଣ୍ଡା,പപ്പായ,ਪਪੀਤਾ,https://cdn.kissansampurna.com/crops/papaya.png
+usr_crp_340,Para grass,Fodder,ಪ್ಯಾರಾ ಹುಲ್ಲು,पैरा घास,पॅरा गवत,పారా గడ్డి,பாரா புல்,પારા ઘાસ,پیرا گھاس,পারা ঘাস,ପାରା ଘାସ,പാറ പുല്ല്,ਪੈਰਾ ਘਾਹ,https://cdn.kissansampurna.com/crops/para_grass.png
+usr_crp_341,Parsley,Vegetable,ಪಾರ್ಸ್ಲಿ,अजमोद,पार्सले,పార్స్లీ,பார்ஸ்லி,પાર્સલી,اجمود,পার্সলে,ପାର୍ସଲି,പാർസ്ലി,ਅਜਮੋਦ,https://cdn.kissansampurna.com/crops/parsley.png
+usr_crp_342,Passion fruit,Fruit,ಪ್ಯಾಶನ್ ಹಣ್ಣು,कृष्णा फल,पॅशन फ्रूट,తీగ పండు,பேஷன் பழம்,પેશન ફ્રૂટ,کرشنا پھل,প্যাশন ফল,ପ୍ୟାସନ୍ ଫଳ,പാഷൻ ഫ്രൂട്ട്,ਕ੍ਰਿਸ਼ਨਾ ਫਲ,https://cdn.kissansampurna.com/crops/passion_fruit.png
+usr_crp_343,Patchouli,Medicinal & Aromatic,ಪಚೌಲಿ,पचौली,पचौली,పచౌలి,பட்சூலி,પચૌલી,پچولی,পাচুলি,ପାଚୌଲି,പച്ചോളി,ਪਚੌਲੀ,https://cdn.kissansampurna.com/crops/patchouli.png
+usr_crp_344,Patti Calcutta,Other,ಪಟ್ಟಿ ಕಲ್ಕತ್ತಾ,पत्ती कलकत्ता,पट्टी कलकत्ता,పట్టి కలకత్తా,பட்டி கல்கத்தா,પટ્ટી કલકત્તા,پتی کلکتہ,পাট্টি কলকাতা,ପଟ୍ଟି କଲକତ୍ତା,പട്ടി കൽക്കട്ട,ਪੱਤੀ ਕਲਕੱਤਾ,https://cdn.kissansampurna.com/crops/patti_calcutta.png
+usr_crp_345,Peach,Fruit,ಪೀಚ್,आड़ू,पीच,పీచ్,பீச்,પીચ,آڑو,পীচ,ପିଚ୍,പീച്ച്,ਆੜੂ,https://cdn.kissansampurna.com/crops/peach.png
+usr_crp_346,Pear,Fruit,ಪೇರಳೆ,नाशपाती,नाशपाती,బేరి,பேரிக்காய்,નાસપતી,ناشپاتی,নাশপাতি,ନାସପାତି,പേരയ്ക്ക,ਨਾਸ਼ਪਾਤੀ,https://cdn.kissansampurna.com/crops/pear.png
+usr_crp_347,Peas,Vegetable,ಬಟಾಣಿ,मटर,वाटाणे,బఠాణీ,பட்டாணி,વટાણા,مٹر,মটর,ମଟର,പയർ,ਮਟਰ,https://cdn.kissansampurna.com/crops/peas.png
+usr_crp_348,Persimmon,Fruit,ಪರ್ಸಿಮನ್,तेंदू फल,तेंदू,పెర్సిమాన్,பெர்சிமன்,પર્સિમોન,جاپانی پھل,পার্সিমন,ପର୍ସିମନ୍,പെർസിമൺ,ਤੇਂਦੂ ਫਲ,https://cdn.kissansampurna.com/crops/persimmon.png
+usr_crp_349,Phalsa,Fruit,ಫಲ್ಸಾ,फालसा,फालसा,ఫాల్సా,பால்சா,ફાલસા,فالسہ,ফলসা,ଫାଲସା,ഫാൽസ,ਫਾਲਸਾ,https://cdn.kissansampurna.com/crops/phalsa.png
+usr_crp_351,Pineapple,Fruit,ಅನಾನಸ್,अनानास,अननस,అనాస,அன்னாசி,અનાનસ,اناناس,আনারস,ସପୁରି,കൈതച്ചക്ക,ਅਨਾਨਾਸ,https://cdn.kissansampurna.com/crops/pineapple.png
+usr_crp_352,Pitanga,Fruit,ಪಿಟಾಂಗಾ,पिटांगा,पिटांगा,పిటాంగా,பிட்டங்கா,પિટાંગા,پٹانگا,পিটাঙ্গা,ପିଟାଙ୍ଗା,പിറ്റാംഗ,ਪਿਟਾਂਗਾ,https://cdn.kissansampurna.com/crops/pitanga.png
+usr_crp_353,Plum,Fruit,ಪ್ಲಮ್,आलूबुखारा,आलूबुखार,ప్లమ్,ஆல்பகோடா,આલુબુખારા,آلو بخارا,আলুবোখারা,ଆଳୁବୁଖାରା,പ്ലം,ਆਲੂਬੁਖਾਰਾ,https://cdn.kissansampurna.com/crops/plum.png
+usr_crp_354,Pointed gourd,Vegetable,ಪಡವಲಕಾಯಿ,परवल,परवळ,పొట్లకాయ,கோவைக்காய்,પરવળ,پرول,পটল,ପଟଳ,പോള,ਪਰਵਲ,https://cdn.kissansampurna.com/crops/pointed_gourd.png
+usr_crp_355,Pomegranate,Fruit,ದಾಳಿಂಬೆ,अनार,डाळिंब,దానిమ్మ,மாதுளை,દાડમ,انار,ডালিম,ଡାଳିମ୍ବ,മാതളനാരകം,ਅਨਾਰ,https://cdn.kissansampurna.com/crops/pomegranate.png
+usr_crp_356,Pomelo,Fruit,ಚಕ್ಕೋತ,चकोतरा,पपनस,పంపర,பம்பளிமாசு,ચકોતરા,چکوترا,জাম্বুরা,ଜମ୍ବୁରା,ബോംബാളി,ਚਕੋਤਰਾ,https://cdn.kissansampurna.com/crops/pomelo.png
+usr_crp_357,Poppy,Medicinal & Aromatic,ಗಸಗಸೆ,खसखस,खसखस,గసగసాలు,கசகசா,ખસખસ,خشخاش,পোস্ত,ପୋସ୍ତ,കസകസ,ਖਸਖਸ,https://cdn.kissansampurna.com/crops/poppy.png
+usr_crp_358,Potato,Vegetable,ಆಲೂಗಡ್ಡೆ,आलू,बटाटा,బంగాళాదుంప,உருளைக்கிழங்கு,બટાટા,آلو,আলু,ଆଳୁ,ഉരുളക്കിഴങ്ങ്,ਆਲੂ,https://cdn.kissansampurna.com/crops/potato.png
+usr_crp_359,Prickly Pear,Fruit,ಕಳ್ಳಿ ಹಣ್ಣು,नागफनी,नागफणी,నాగజెముడు పండు,சப்பாத்திக்கள்ளி,નાગફણી,ناگ پھنی,ফণীমনসা ফল,ନାଗଫେନି,കള്ളിപ്പഴം,ਨਾਗਫਣੀ,https://cdn.kissansampurna.com/crops/prickly_pear.png
+usr_crp_360,Proso millet,Cereal,ಬರಗು,चीना,वरई,వరిగెలు,பனிவரகு,ચીનો,چینا,চীনা,ଚିନା,പനിവരക്,ਚੀਨਾ,https://cdn.kissansampurna.com/crops/proso_millet.png
+usr_crp_361,Pumpkin,Vegetable,ಕುಂಬಳಕಾಯಿ,कद्दू,भोपळा,గుమ్మడికాయ,பூசணிக்காய்,કોળું,کدو,কুমড়ো,କଖାରୁ,മത്തങ്ങ,ਕੱਦੂ,https://cdn.kissansampurna.com/crops/pumpkin.png
+usr_crp_362,Pundi Seed,Other,ಪುಂಡಿ ಬೀಜ,पुंडी बीज,पुंडी बियाणे,పుండి విత్తనాలు,புண்டி விதை,પુંડી બીજ,پنڈی بیج,পুন্ডি বীজ,ପୁଣ୍ଡି ବୀଜ,പുണ്ടി വിത്ത്,ਪੁੰਡੀ ਬੀਜ,https://cdn.kissansampurna.com/crops/pundi_seed.png
+usr_crp_363,Pupadia,Other,ಪುಪಾಡಿಯಾ,पुपाड़िया,पुपाडिया,పుపాడియా,புபாடியா,પુપાડિયા,پپاڈیا,পুপাডিয়া,ପୁପାଡିଆ,പുപാഡിയ,ਪੁਪਾਡੀਆ,https://cdn.kissansampurna.com/crops/pupadia.png
+usr_crp_364,Purple yam,Vegetable,ನೇರಳೆ ಗೆಣಸು,बैंगनी रतालू,जांभळा कांदा,ఊదా చిలగడదుంప,ஊதா கிழங்கு,જાંબલી રતાળુ,جامنی شکرقندی,বেগুনি কচু,ବାଇଗଣୀ ଆଳୁ,ഊതനിറ ചേന,ਜਾਮਣੀ ਜਿਮੀਕੰਦ,https://cdn.kissansampurna.com/crops/purple_yam.png
+usr_crp_365,Purslane,Vegetable,ದೊಡ್ಡಪತ್ರೆ,कुलफा,घोळ,పెద్ద పావలకూర,பருப்புக்கீரை,લૂણી,کلفہ,নুনিয়া শাক,ପୁରୁଣି ଶାଗ,കൊഴുപ്പ,ਕੁਲਫਾ,https://cdn.kissansampurna.com/crops/purslane.png
+usr_crp_366,Pyrethrum,Medicinal & Aromatic,ಪೈರೆಥ್ರಮ್,पायरेथ्रम,पायरेथ्रम,పైరెథ్రమ్,பைரித்ரம்,પાયરેથ્રમ,پائریتھرم,পাইরেথ্রাম,ପାଇରେଥ୍ରମ,പൈറെത്രം,ਪਾਇਰੇਥਰਮ,https://cdn.kissansampurna.com/crops/pyrethrum.png
+usr_crp_367,Quandong,Fruit,ಕ್ವಾಂಡಾಂಗ್,क्वांडोंग,क्वांडोंग,క్వాండాంగ్,குவாண்டாங்,ક્વાન્ડોંગ,کوانڈونگ,কোয়ান্ডং,କ୍ୱାଣ୍ଡଙ୍ଗ,ക്വാണ്ടോങ്,ਕੁਆਂਡੋਂਗ,https://cdn.kissansampurna.com/crops/quandong.png
+usr_crp_369,Quinoa,Cereal,ಕ್ವಿನೋವಾ,क्विनोआ,क्विनोआ,క్వినోవా,குயினோவா,ક્વિનોઆ,کوئنوا,কিনোয়া,କ୍ୱିନୋଆ,ക്വിനോവ,ਕੁਇਨੋਆ,https://cdn.kissansampurna.com/crops/quinoa.png
+usr_crp_370,Radish,Vegetable,ಮೂಲಂಗಿ,मूली,मुळा,ముల్లంగి,முள்ளங்கி,મૂળો,مولی,মুলো,ମୂଳା,മുള്ളങ്കി,ਮੂਲੀ,https://cdn.kissansampurna.com/crops/radish.png
+usr_crp_371,Raibel,Other,ರೈಬೆಲ್,रैबेल,रायबेल,రైబెల్,ரைபெல்,રાઈબેલ,رائبیل,রাইবেল,ରାଇବେଲ,റൈബെൽ,ਰਾਈਬੇਲ,https://cdn.kissansampurna.com/crops/raibel.png
+usr_crp_372,Rajgir,Cereal,ರಾಜಗಿರಾ,राजगिरा,राजगिरा,రాజగిరి,ராஜகிரி,રાજગરો,راجگیرا,রাজগিরা,ରାଜଗିରା,രാജഗിരി,ਰਾਜਗਿਰਾ,https://cdn.kissansampurna.com/crops/rajgir.png
+usr_crp_373,Rajma,Pulse,ರಾಜ್ಮಾ,राजमा,राजमा,రాజ్మా,ராஜ்மா,રાજમા,راجماہ,রাজমা,ରାଜମା,രാജ്മ,ਰਾਜਮਾਂ,https://cdn.kissansampurna.com/crops/rajma.png
+usr_crp_374,Rambutan,Fruit,ರಾಂಬುಟಾನ್,रामबूटान,रामबुटन,రాంబుటాన్,ரம்புட்டான்,રામબુટાન,رامبوٹان,রামবুটান,ରାମ୍ବୁଟାନ,റാംബുട്ടാൻ,ਰਾਮਬੂਟਾਨ,https://cdn.kissansampurna.com/crops/rambutan.png
+usr_crp_375,Ramie,Fiber,ರೇಮಿ,रेमी,रेमी,రామీ,ராமி,રેમી,ریمی,রেমি,ରେମି,റാമി,ਰੇਮੀ,https://cdn.kissansampurna.com/crops/ramie.png
+usr_crp_376,Rapeseed,Oilseed,ಸಾಸಿವೆ,सरसों,मोहरी,ఆవాలు,கடுகு,રાયડો,سرسوں,সরিষা,ସୋରିଷ,കടുക്,ਸਰ੍ਹੋਂ,https://cdn.kissansampurna.com/crops/rapeseed.png
+usr_crp_377,Raspberry,Fruit,ರಾಸ್ಪ್ಬೆರಿ,रसभरी,रास्पबेरी,రాస్ప్‌బెర్రీ,ராஸ்பெர்ரி,રાસ્પબેરી,رس بھری,রাস্পবেরি,ରାସ୍ପବେରୀ,റാസ്ബെറി,ਰਸਭਰੀ,https://cdn.kissansampurna.com/crops/raspberry.png
+usr_crp_378,Rat Tail Radish,Vegetable,ಮೊಗ್ಗು ಮೂಲಂಗಿ,मूंगरा,शेंगा मुळा,ముల్లంగి కాయ,முள்ளங்கி காய்,મૂળાની શીંગ,چوہے کی دم مولی,মুগরি মুলো,ମୂଳା ଛୁଇଁ,മുള്ളങ്കി കായ,ਮੂਲੀ ਦੀ ਫਲੀ,https://cdn.kissansampurna.com/crops/rat_tail_radish.png
+usr_crp_379,Ratanjot,Medicinal & Aromatic,ರತನಜೋತ್,रतनजोत,रतनजोत,రతన్‌జోత్,ரத்தன்ஜோத்,રતનજોત,رتن جوت,রতনজ্যোত,ରତନଜୋତ,രത്തൻജോത്,ਰਤਨਜੋਤ,https://cdn.kissansampurna.com/crops/ratanjot.png
+usr_crp_380,Rauwolfia,Medicinal & Aromatic,ಸರ್ಪಗಂಧಾ,सर्पगंधा,सर्पगंधा,సర్పగంధ,சர்ப்பகந்தா,સર્પગંધા,اسرول,সর্পগন্ধা,ସର୍ପଗନ୍ଧା,സർപ്പഗന്ധ,ਸਰਪਗੰਧਾ,https://cdn.kissansampurna.com/crops/rauwolfia.png
+usr_crp_381,Red Currant,Fruit,ಕೆಂಪು ಕರಂಟ್,लाल करंट,लाल करंट,ఎర్ర కర్రంట్,சிவப்பு கரண்ட்,લાલ કરન્ટ,سرخ کرینٹ,লাল কারেন্ট,ଲାଲ କରଣ୍ଟ,ചുവന്ന കറന്റ്,ਲਾਲ ਕਰੰਟ,https://cdn.kissansampurna.com/crops/red_currant.png
+usr_crp_382,Resinwood,Timber,ರಾಳದ ಮರ,राल की लकड़ी,राळ लाकूड,రెసిన్ చెక్క,பிசின் மரம்,રાળ લાકડું,رال کی لکڑی,রেজিন কাঠ,ରଜନୀ କାଠ,റെസിൻ മരം,ਰਾਲ ਦੀ ਲੱਕੜ,https://cdn.kissansampurna.com/crops/resinwood.png
+usr_crp_383,Rhubarb,Vegetable,ರೆವಂಚಿನಿ,रेवंचीनी,रेवंचीनी,రేవాచిని,ரேவல் சீனி,રેવાચીની,ریوند چینی,রেওয়ান্দচীনি,ରେଭାଚିନି,റൂബാർബ്,ਰੇਵੰਦਚੀਨੀ,https://cdn.kissansampurna.com/crops/rhubarb.png
+usr_crp_384,Rice,Cereal,ಅಕ್ಕಿ,चावल,तांदूळ,బియ్యం,அரிசி,ચોખા,چاول,চাল,ଚାଉଳ,അരി,ਚੌਲ,https://cdn.kissansampurna.com/crops/rice.png
+usr_crp_385,Ridge gourd,Vegetable,ಹೀರೆಕಾಯಿ,तोरई,दोडका,బీరకాయ,பீர்க்கங்காய்,તુરિયા,توری,ঝিঙে,ଜହ୍ନି,പീച്ചിങ്ങ,ਤੋਰੀ,https://cdn.kissansampurna.com/crops/ridge_gourd.png
+usr_crp_386,Rose,Flower,ಗುಲಾಬಿ,गुलाब,गुलाब,గులాబి,ரோஜா,ગુલાબ,گلاب,গোলাপ,ଗୋଲାପ,റോസ്,ਗੁਲਾਬ,https://cdn.kissansampurna.com/crops/rose.png
+usr_crp_387,Rose apple,Fruit,ಪನ್ನೇರಳೆ,जामुन,जांभूळ,జంబూఫలం,நாவல் பழம்,જાંબુ,جامن,জামরুল,ଜାମୁକୋଳି,ചാമ്പ,ਜਾਮਣ,https://cdn.kissansampurna.com/crops/rose_apple.png
+usr_crp_388,Roselle,Fiber,ಪುಂಡಿ,पटुआ,अंबाडी,గోంగూర,புளிச்சக்கீரை,અંબાડી,کھٹی بھاجی,মেস্তা,ଖଟା ପାଳଙ୍ଗ,പുളിച്ചക്കീര,ਪਟੁਆ,https://cdn.kissansampurna.com/crops/roselle.png
+usr_crp_389,Rosemary,Medicinal & Aromatic,ರೋಸ್ಮೆರಿ,रोज़मेरी,रोझमेरी,రోజ్‌మెరీ,ரோஸ்மேரி,રોઝમેરી,روزمیری,রোজমেরি,ରୋଜମେରୀ,റോസ്മേരി,ਰੋਜ਼ਮੇਰੀ,https://cdn.kissansampurna.com/crops/rosemary.png
+usr_crp_390,Round Gourd,Vegetable,ತಿಂಡ,टिंडा,ढेमसे,టిండా,தக்காளி வெள்ளரி,ટીંડોળા,ٹنڈا,টিন্ডা,ଟିଣ୍ଡା,തിണ്ട,ਟਿੰਡਾ,https://cdn.kissansampurna.com/crops/round_gourd.png
+usr_crp_391,Rowan Berry,Fruit,ರೋವನ್ ಬೆರ್ರಿ,रोवन बेरी,रोवन बेरी,రోవన్ బెర్రీ,ரோவன் பெர்ரி,રોવન બેરી,روون بیری,রোয়ান বেরি,ରୋୱାନ୍ ବେରି,റോവൻ ബെറി,ਰੋਵਨ ਬੇਰੀ,https://cdn.kissansampurna.com/crops/rowan_berry.png
+usr_crp_392,Rubber,Plantation,ರಬ್ಬರ್,रबड़,रबर,రబ్బరు,ரப்பர்,રબર,ربڑ,রাবার,ରବର,റബ്ബർ,ਰਬੜ,https://cdn.kissansampurna.com/crops/rubber.png
+usr_crp_393,Rye,Cereal,ರೈ,राई,राय,రై,கம்பு கோதுமை,રાઈ,رائی,রাই,ରାଇ,റൈ,ਰਾਈ,https://cdn.kissansampurna.com/crops/rye.png
+usr_crp_394,Safed musli,Medicinal & Aromatic,ಸಫೇದ್ ಮೂಸ್ಲಿ,सफेद मूसली,सफेद मुसळी,సఫేద్ ముస్లీ,தண்ணீர்விட்டான் கிழங்கு,સફેદ મૂસળી,سفید موصلی,সফেদ মুসলি,ସଫେଦ ମୁସଲି,സഫേദ് മുസ്ലി,ਸਫੇਦ ਮੂਸਲੀ,https://cdn.kissansampurna.com/crops/safed_musli.png
+usr_crp_395,Safflower,Oilseed,ಕುಸುಮೆ,कुसुम,करडई,కుసుమ,குசும்பா,કુસુમ,کسم,কুসুম,କୁସୁମ,കുസുംഭം,ਕੁਸੁਮ,https://cdn.kissansampurna.com/crops/safflower.png
+usr_crp_396,Saffron,Spice,ಕೇಸರಿ,केसर,केशर,కుంకుమపువ్వు,குங்குமப்பூ,કેસર,زعفران,জাফরান,କେଶର,കുങ്കുമപ്പൂവ്,ਕੇਸਰ,https://cdn.kissansampurna.com/crops/saffron.png
+usr_crp_397,Sage,Medicinal & Aromatic,ಸೇಜ್,सेज,सेज,సేజ్,சேஜ்,સેજ,سیج,সেজ,ସେଜ୍,സേജ്,ਸੇਜ,https://cdn.kissansampurna.com/crops/sage.png
+usr_crp_398,Sago palm,Plantation,ಸಾಬುದಾನ ಮರ,साबूदाना पेड़,साबुदाणा झाड,సగ్గుబియ్యం చెట్టు,சவ்வரிசி மரம்,સાબુદાણા વૃક્ષ,ساگو پام,সাগু গাছ,ସାବୁଦାନା ଗଛ,ചവ്വരി മരം,ਸਾਬੂਦਾਣਾ ਦਰੱਖਤ,https://cdn.kissansampurna.com/crops/sago_palm.png
+usr_crp_399,Sajje,Cereal,ಸಜ್ಜೆ,बाजरा,बाजरी,సజ్జలు,கம்பு,બાજરી,باجرا,বাজরা,ବାଜରା,കമ്പം,ਬਾਜਰਾ,https://cdn.kissansampurna.com/crops/sajje.png
+usr_crp_400,Same-Savi,Vegetable,ಸಮೆ-ಸಾವಿ,सांवा,सावा,సామలు,சாமை,સામો,ساوا,সাওয়া,ସାମା,ചാമ,ਸਾਵਾਂ,https://cdn.kissansampurna.com/crops/same_savi.png
+usr_crp_401,Sandalwood,Timber,ಶ್ರೀಗಂಧ,चंदन,चंदन,చందనం,சந்தனம்,ચંદન,صندل,চন্দন,ଚନ୍ଦନ,ചന്ദനം,ਚੰਦਨ,https://cdn.kissansampurna.com/crops/sandalwood.png
+usr_crp_402,Sapota,Fruit,ಸಪೋಟ,चीकू,चिक्कू,సపోట,சப்போட்டா,ચીકુ,چیکو,সবেদা,ସପୁରି,സപ്പോട്ട,ਚੀਕੂ,https://cdn.kissansampurna.com/crops/sapota.png
+usr_crp_403,Scarlet Gourd,Vegetable,ಕೆಂಪು ಸೋರೆಕಾಯಿ,कुंदरू,तोंडली,దొండకాయ,கோவைக்காய்,તીંડોરા,کندرو,কুন্দ্রি,କୁନ୍ଦୁରି,കോവൽ,ਕੁੰਦਰੂ,https://cdn.kissansampurna.com/crops/scarlet_gourd.png
+usr_crp_404,Sea buckthorn,Fruit,ಸೀ ಬಕ್ಥಾರ್ನ್,आमला खट्टा,सी बकथॉर्न,సీ బక్థార్న్,சீ பக்தோர்ன்,સી બકથોર્ન,سی بکتھورن,সী বাকথর্ন,ସୀ ବକଥର୍ନ,സീ ബക്തോൺ,ਸੀ ਬਕਥੋਰਨ,https://cdn.kissansampurna.com/crops/sea_buckthorn.png
+usr_crp_405,Season Leaves,Vegetable,ಕರಿಬೇವು,कढ़ी पत्ता,कडीपत्ता,కరివేపాకు,கறிவேப்பிலை,મીઠો લીમડો,کڑی پتہ,কারি পাতা,କଡ଼ି ପତ୍ର,കറിവേപ്പില,ਕੜੀ ਪੱਤਾ,https://cdn.kissansampurna.com/crops/season_leaves.png
+usr_crp_406,Seemebadnekai,Vegetable,ಸೀಮೆಬದನೆಕಾಯಿ,टमाटर,टोमॅटो,టమాటా,தக்காளி,ટામેટું,ٹماٹر,টমেটো,ଟମାଟୋ,തക്കാളി,ਟਮਾਟਰ,https://cdn.kissansampurna.com/crops/seemebadnekai.png
+usr_crp_407,Seetapal,Fruit,ಸೀತಾಫಲ,सीताफल,सीताफळ,సీతాఫలం,சீதாப்பழம்,સીતાફળ,سیتافل,আতা ফল,ସୀତାଫଳ,സീതപ്പഴം,ਸੀਤਾਫਲ,https://cdn.kissansampurna.com/crops/seetapal.png
+usr_crp_408,Sesame,Oilseed,ಎಳ್ಳು,तिल,तीळ,నువ్వులు,எள்ளு,તલ,تل,তিল,ରାଶି,എള്ള്,ਤਿਲ,https://cdn.kissansampurna.com/crops/sesame.png
+usr_crp_409,Sesbania,Fodder,ಅಗಸೆ,सेसबेनिया,शेवरी,అవిసె,அகத்தி,અગથિયો,جنتر,বকফুল,ଜୟନ୍ତୀ,അകത്തി,ਜੰਤਰ,https://cdn.kissansampurna.com/crops/sesbania.png
+usr_crp_410,Shatavari,Medicinal & Aromatic,ಶತಾವರಿ,शतावरी,शतावरी,శతావరి,சதாவரி,શતાવરી,شتاوری,শতমূলী,ଶତାବରୀ,ശതാവരി,ਸ਼ਤਾਵਰੀ,https://cdn.kissansampurna.com/crops/shatavari.png
+usr_crp_411,Shikakai,Medicinal & Aromatic,ಶಿಕೆಕಾಯಿ,शिकाकाई,शिकेकाई,శీకాకాయ,சீயக்காய்,શીકાકાઈ,شیکاکائی,শিকাকাই,ଶିକାକାଇ,ശീയക്കായ,ਸ਼ਿਕਾਕਾਈ,https://cdn.kissansampurna.com/crops/shikakai.png
+usr_crp_412,Sisal,Fiber,ಸೈಸಲ್,सीसल,सिसल,సైసల్,சைசல்,સીસલ,سیسل,সিসাল,ସିସାଲ,സൈസൽ,ਸੀਸਲ,https://cdn.kissansampurna.com/crops/sisal.png
+usr_crp_413,Snake gourd,Vegetable,ಪಡವಲಕಾಯಿ,चिचिंडा,पडवळ,పొట్లకాయ,புடலங்காய்,પડવળ,چچنڈا,চিচিঙ্গা,ଚଚିନ୍ଦ୍ରା,പടവലങ്ങ,ਚਿਚਿੰਡਾ,https://cdn.kissansampurna.com/crops/snake_gourd.png
+usr_crp_414,Soapnut,Medicinal & Aromatic,ಅಂಟುವಾಳಕಾಯಿ,रीठा,रिठा,కుంకుడుకాయ,பூந்திக்கொட்டை,અરીઠા,ریٹھا,রিঠা,ରିଠା,പൂവന്തി കായ,ਰੀਠਾ,https://cdn.kissansampurna.com/crops/soapnut.png
+usr_crp_415,Sorrel,Vegetable,ಪುಂಡಿಪಲ್ಯ,खट्टी पालक,आंबट चुका,గోంగూర,புளிச்சகீரை,ખાટી ભાજી,کھٹی پالک,টক পালং,ଖଟା ପାଳଙ୍ଗ,പുളിയരി കീര,ਖੱਟੀ ਪਾਲਕ,https://cdn.kissansampurna.com/crops/sorrel.png
+usr_crp_416,Soursop,Fruit,ಲಕ್ಷ್ಮಣ ಫಲ,लक्ष्मण फल,लक्ष्मण फळ,లక్ష్మణ ఫలం,முள்ளு சீதா,લક્ષ્મણ ફળ,لکشمن پھل,শুল আতা,ଲକ୍ଷ୍ମଣ ଫଳ,മുള്ളാത്ത,ਲਕਸ਼ਮਣ ਫਲ,https://cdn.kissansampurna.com/crops/soursop.png
+usr_crp_417,Soybean,Oilseed,ಸೋಯಾ ಬೀನ್,सोयाबीन,सोयाबीन,సోయాబీన్,சோயாபீன்,સોયાબીન,سویابین,সয়াবিন,ସୋୟାବିନ,സോയാബീൻ,ਸੋਇਆਬੀਨ,https://cdn.kissansampurna.com/crops/soybean.png
+usr_crp_418,Spikenard,Medicinal & Aromatic,ಜಟಾಮಾಂಸಿ,जटामांसी,जटामांसी,జటామాంసి,ஜடாமாஞ்சி,જટામાંસી,جٹامانسی,জটামাংসী,ଜଟାମାଂସୀ,ജടാമാഞ്ചി,ਜਟਾਮਾਂਸੀ,https://cdn.kissansampurna.com/crops/spikenard.png
+usr_crp_419,Spinach,Vegetable,ಪಾಲಕ್,पालक,पालक,పాలకూర,பசலைக்கீரை,પાલક,پالک,পালং শাক,ପାଳଙ୍ଗ,ചീര,ਪਾਲਕ,https://cdn.kissansampurna.com/crops/spinach.png
+usr_crp_420,Spine gourd,Vegetable,ಕರ್ಟುಲೆ,ककोड़ा,कंटोला,ఆగాకర,எலிப்பாகல்,કંટોલા,ککوڑا,কাঁকরোল,କଙ୍କଡ଼,ആകാശഗരുഡൻ,ਕੰਕੋੜਾ,https://cdn.kissansampurna.com/crops/spine_gourd.png
+usr_crp_421,Sponge Gourd,Vegetable,ತುಪ್ಪದ ಹೀರೆಕಾಯಿ,तोरई,घोसाळे,బీరకాయ,பீர்க்கங்காய்,તુરિયા,توری,ধুন্দুল,ଜହ୍ନି,പീച്ചിങ്ങ,ਤੋਰੀ,https://cdn.kissansampurna.com/crops/sponge_gourd.png
+usr_crp_422,Squash,Vegetable,ಸ್ಕ್ವಾಶ್,कद्दू,भोपळा,గుమ్మడికాయ,சதுரப்பூசணி,કોળું,کدو,স্কোয়াশ,ସ୍କ୍ୱାସ୍,സ്ക്വാഷ്,ਕੱਦੂ,https://cdn.kissansampurna.com/crops/squash.png
+usr_crp_423,Star Gooseberry,Fruit,ಕಿರುನೆಲ್ಲಿ,हरफारेवड़ी,राई आवळा,రాచ ఉసిరి,அரைநெல்லி,સ્ટાર ગૂસબેરી,ستارہ آملہ,লতা আমলকী,ଛୋଟ ଅଁଳା,ചീരനെല്ലി,ਸਟਾਰ ਆਂਵਲਾ,https://cdn.kissansampurna.com/crops/star_gooseberry.png
+usr_crp_424,Star anise,Spice,ಬಾದಿಯಾನ,चक्र फूल,बाद्यान,అనాసపువ్వు,அன்னாசிப்பூ,બાદિયાન,بادیان,চক্রফুল,ଚକ୍ର ଫୁଲ,തക്കോലം,ਚੱਕਰ ਫੁੱਲ,https://cdn.kissansampurna.com/crops/star_anise.png
+usr_crp_425,Star fruit,Fruit,ಕಮರಕ,कमरख,कमरख,అమ్బెరల్లా,தமிழ்நாடு புளி,કમરખ,کمرکھ,কামরাঙা,କରମଙ୍ଗା,വളിച്ചിങ്ങ,ਕਮਰਖ,https://cdn.kissansampurna.com/crops/star_fruit.png
+usr_crp_426,Stevia,Medicinal & Aromatic,ಸ್ಟೀವಿಯಾ,स्टीविया,स्टीव्हिया,స్టీవియా,ஸ்டீவியா,સ્ટીવિયા,سٹیویا,স্টেভিয়া,ଷ୍ଟେଭିଆ,സ്റ്റീവിയ,ਸਟੀਵੀਆ,https://cdn.kissansampurna.com/crops/stevia.png
+usr_crp_427,Strawberry,Fruit,ಸ್ಟ್ರಾಬೆರಿ,स्ट्रॉबेरी,स्ट्रॉबेरी,స్ట్రాబెర్రీ,ஸ்ட்ராபெரி,સ્ટ્રોબેરી,اسٹرابیری,স্ট্রবেরি,ଷ୍ଟ୍ରବେରୀ,സ്ട്രോബെറി,ਸਟ੍ਰਾਬੇਰੀ,https://cdn.kissansampurna.com/crops/strawberry.png
+usr_crp_428,Stylosanthes,Fodder,ಸ್ಟೈಲೋಸಾಂಥೆಸ್,स्टाइलोसैंथिस,स्टायलोसॅंथिस,స్టైలోసాంథెస్,ஸ்டைலோசாந்தஸ்,સ્ટાયલોસેન્થીસ,سٹائلوسینتھس,স্টাইলোস্যান্থেস,ଷ୍ଟାଇଲୋସାନ୍ଥେସ୍,സ്റ്റൈലോസാന്തസ്,ਸਟਾਈਲੋਸੈਂਥਸ,https://cdn.kissansampurna.com/crops/stylosanthes.png
+usr_crp_429,Subabul,Fodder,ಸುಬಾಬುಲ್,सुबबूल,सुबाभूळ,సుబాబుల్,சுபாபுல்,સુબાબુલ,سببول,সুবাবুল,ସୁବାବୁଲ,സുബാബുൾ,ਸੁਬਾਬੁਲ,https://cdn.kissansampurna.com/crops/subabul.png
+usr_crp_430,Sudan grass,Fodder,ಸುಡಾನ್ ಹುಲ್ಲು,सूडान घास,सुदान गवत,సూడాన్ గడ్డి,சூடான் புல்,સુદાન ઘાસ,سوڈان گھاس,সুদান ঘাস,ସୁଦାନ ଘାସ,സുഡാൻ പുല്ല്,ਸੂਡਾਨ ਘਾਹ,https://cdn.kissansampurna.com/crops/sudan_grass.png
+usr_crp_431,Sugarcane,Plantation,ಕಬ್ಬು,गन्ना,ऊस,చెరకు,கரும்பு,શેરડી,گنا,আখ,ଆଖୁ,കരിമ്പ്,ਗੰਨਾ,https://cdn.kissansampurna.com/crops/sugarcane.png
+usr_crp_432,Sundekayi,Vegetable,ಸುಂಡೆಕಾಯಿ,कंटोला,कांटोळा,బొడ్డుకాకర,ஆகாகரா,કંટોલા,کنٹولا,কাঁকরোল,କଣ୍ଟୋଳା,ആഗാകാര,ਕੰਟੋਲਾ,https://cdn.kissansampurna.com/crops/sundekayi.png
+usr_crp_433,Sunflower,Oilseed,ಸೂರ್ಯಕಾಂತಿ,सूरजमुखी,सूर्यफूल,పొద్దుతిరుగుడు,சூரியகாந்தி,સૂર્યમુખી,سورج مکھی,সূর্যমুখী,ସୂର୍ଯ୍ୟମୁଖୀ,സൂര്യകാന്തി,ਸੂਰਜਮੁਖੀ,https://cdn.kissansampurna.com/crops/sunflower.png
+usr_crp_434,Sunn hemp,Fiber,ಸಣಬು,सनई,टाग,జనుము,சணப்பு,શણ,سن,শন,ଶଣ,ചണ,ਸਣ,https://cdn.kissansampurna.com/crops/sunn_hemp.png
+usr_crp_435,Surat Beans,Vegetable,ಸೂರತ್ ಅವರೆ,सूरत बीन्स,सुरत पापडी,సూరత్ చిక్కుడు,சூரத் அவரை,સુરતી પાપડી,سورت بینز,সুরাত সিম,ସୁରଟ ବିନ୍ସ,സൂറത്ത് ബീൻസ്,ਸੂਰਤ ਬੀਨਜ਼,https://cdn.kissansampurna.com/crops/surat_beans.png
+usr_crp_454,Tobacco,Other,ತಂಬಾಕು,तम्बाकू,तंबाखू,పొగాకు,புகையிலை,તમાકુ,تمباکو,তামাক,ତମାଖୁ,പുകയില,ਤੰਬਾਕੂ,https://cdn.kissansampurna.com/crops/tobacco.png
+usr_crp_436,Suvarna Gadde,Vegetable,ಸುವರ್ಣ ಗೆಡ್ಡೆ,सुवर्णा गड्डे,सुवर्णा गड्डे,సువర్ణ గడ్డ,சுவர்ணா கிழங்கு,સુવર્ણા ગડ્ડે,سوورنا گڈے,সুবর্ণ গাড্ডে,ସୁବର୍ଣ ଗଡ଼େ,സുവർണ ഗഡ്ഡെ,ਸੁਵਰਨਾ ਗੱਡੇ,https://cdn.kissansampurna.com/crops/suvarna_gadde.png
+usr_crp_437,Sweet Cherry,Fruit,ಸಿಹಿ ಚೆರ್ರಿ,मीठी चेरी,गोड चेरी,తీపి చెర్రీ,இனிப்பு செர்ரி,મીઠી ચેરી,میٹھی چیری,মিষ্টি চেরি,ମିଠା ଚେରୀ,മധുര ചെറി,ਮਿੱਠੀ ਚੈਰੀ,https://cdn.kissansampurna.com/crops/sweet_cherry.png
+usr_crp_438,Sweet Lime,Fruit,ಮೋಸಂಬಿ,मौसंबी,मोसंबी,బత్తాయి,சாத்துக்குடி,મોસંબી,موسمبی,মোসাম্বি,ମୌସୁମ୍ବି,മോസംബി,ਮੌਸੰਬੀ,https://cdn.kissansampurna.com/crops/sweet_lime.png
+usr_crp_439,Sweet flag,Medicinal & Aromatic,ಬಜೆ,वच,वेखंड,వస,வசம்பு,ગોરબચ,وچ,বচ,ବଚ,വയമ്പ്,ਵੱਚ,https://cdn.kissansampurna.com/crops/sweet_flag.png
+usr_crp_440,Sweet potato,Vegetable,ಸಿಹಿ ಗೆಣಸು,शकरकंद,रताळे,చిలకడ దుంప,சர்க்கரைவள்ளிக்கிழங்கு,શક્કરિયા,شکرقندی,মিষ্টি আলু,କନ୍ଦମୂଳ,മധുരക്കിഴങ്ങ്,ਸ਼ਕਰਕੰਦੀ,https://cdn.kissansampurna.com/crops/sweet_potato.png
+usr_crp_441,Swiss chard,Vegetable,ಸ್ವಿಸ್ ಚಾರ್ಡ್,स्विस चार्ड,स्विस चार्ड,స్విస్ చార్డ్,ஸ்விஸ் சார்ட்,સ્વિસ ચાર્ડ,سوئس چارڈ,সুইস চার্ড,ସ୍ୱିସ୍ ଚାର୍ଡ,സ്വിസ് ചാർഡ്,ਸਵਿਸ ਚਾਰਡ,https://cdn.kissansampurna.com/crops/swiss_chard.png
+usr_crp_442,Sword bean,Vegetable,ತಂಬಟೆ ಅವರೆ,तलवार सेम,अब्बी,తంగేడు చిక్కుడు,வாளவரை,તલવાર સેમ,تلوار سیم,মখন সিম,ଖଣ୍ଡା ଶିମ୍ବ,വാളരി,ਤਲਵਾਰ ਬੀਨ,https://cdn.kissansampurna.com/crops/sword_bean.png
+usr_crp_443,Tamarind,Fruit,ಹುಣಸೆ,इमली,चिंच,చింతపండు,புளி,આમલી,املی,তেঁতুল,ତେନ୍ତୁଳି,പുളി,ਇਮਲੀ,https://cdn.kissansampurna.com/crops/tamarind.png
+usr_crp_444,Tangerine,Fruit,ಕಿತ್ತಳೆ,संतरा,संत्रा,కమలాపండు,கமலா ஆரஞ்சு,સંતરા,سنترہ,কমলা,କମଳା,ഓറഞ്ച്,ਸੰਤਰਾ,https://cdn.kissansampurna.com/crops/tangerine.png
+usr_crp_445,Taramira,Oilseed,ತಾರಾಮಿರಾ,तारामीरा,तारामिरा,తారామిరా,தாரமிரா,તારામીરા,تارامیرا,তারামিরা,ତାରାମିରା,താരാമിര,ਤਾਰਾਮੀਰਾ,https://cdn.kissansampurna.com/crops/taramira.png
+usr_crp_446,Tea,Plantation,ಚಹಾ,चाय,चहा,టీ,தேநீர்,ચા,چائے,চা,ଚା,ചായ,ਚਾਹ,https://cdn.kissansampurna.com/crops/tea.png
+usr_crp_447,Teak,Timber,ತೇಗ,सागौन,साग,టేకు,தேக்கு,સાગ,ساگوان,সেগুন,ସାଗୁଆନ,തേക്ക്,ਸਾਗਵਾਨ,https://cdn.kissansampurna.com/crops/teak.png
+usr_crp_448,Teasel gourd,Vegetable,ಕಾಡು ಹೀರೆಕಾಯಿ,ककोड़ा,कंटोळा,ఆకాకర,ஆகாகரா,કંટોલા,کنٹولا,কাঁকরোল,କାଁକଡ଼,ആഗാകാര,ਕੰਟੋਲਾ,https://cdn.kissansampurna.com/crops/teasel_gourd.png
+usr_crp_449,Thinai,Cereal,ನವಣೆ,कांगनी,राळा,కొర్రలు,தினை,કાંગ,کنگنی,কাওন,କାଙ୍ଗୁ,തിന,ਕੰਗਣੀ,https://cdn.kissansampurna.com/crops/thinai.png
+usr_crp_450,Thogrikai,Vegetable,ತೊಗರಿ,अरहर,तूर,కంది,துவரை,તુવેર,ارہر,অড়হর,ହରଡ଼,തുവര,ਅਰਹਰ,https://cdn.kissansampurna.com/crops/thogrikai.png
+usr_crp_451,Thondekai,Vegetable,ತೊಂಡೆಕಾಯಿ,कुंदरू,तोंडली,దొండకాయ,கோவைக்காய்,તીંડોરા,کندرو,কুন্দরি,କୁନ୍ଦୁରି,കോവയ്ക്ക,ਕੁੰਦਰੂ,https://cdn.kissansampurna.com/crops/thondekai.png
+usr_crp_452,Thyme,Spice,ಥೈಮ್,अजवायन के फूल,थाइम,థైమ్,தைம்,થાઇમ,تھائم,থাইম,ଥାଇମ୍,തൈം,ਥਾਈਮ,https://cdn.kissansampurna.com/crops/thyme.png
+usr_crp_453,Tinda,Vegetable,ಟಿಂಡಾ,टिंडा,टिंडा,టిండా,டிண்டா,ટીંડા,ٹنڈا,টিন্ডা,ଟିଣ୍ଡା,ടിൻഡ,ਟਿੰਡਾ,https://cdn.kissansampurna.com/crops/tinda.png
+usr_crp_455,Tomatillo,Vegetable,ಟೊಮಾಟಿಲೊ,टोमाटिलो,टोमॅटिलो,టొమాటిల్లో,டொமாட்டில்லோ,ટોમેટિલો,ٹوماٹیلو,টমাটিলো,ଟୋମାଟିଲୋ,ടൊമാറ്റില്ലോ,ਟੋਮਾਟਿਲੋ,https://cdn.kissansampurna.com/crops/tomatillo.png
+usr_crp_456,Tomato,Vegetable,ಟೊಮೆಟೊ,टमाटर,टोमॅटो,టమాటో,தக்காளி,ટામેટું,ٹماٹر,টমেটো,ଟମାଟୋ,തക്കാളി,ਟਮਾਟਰ,https://cdn.kissansampurna.com/crops/tomato.png
+usr_crp_457,Torchwood,Timber,ಟಾರ್ಚ್‌ವುಡ್,टॉर्चवुड,टॉर्चवुड,టార్చ్‌వుడ్,டார்ச்வுட்,ટોર્ચવુડ,ٹارچ ووڈ,টর্চউড,ଟର୍ଚଉଡ଼,ടോർച്ച്‌വുഡ്,ਟਾਰਚਵੁੱਡ,https://cdn.kissansampurna.com/crops/torchwood.png
+usr_crp_458,Toria,Oilseed,ತೋರಿಯಾ,तोरिया,तोरिया,తోరియా,தோரியா,તોરિયા,توریا,তোরিয়া,ତୋରିଆ,തോരിയ,ਤੋਰੀਆ,https://cdn.kissansampurna.com/crops/toria.png
+usr_crp_459,Tree Tomato,Fruit,ಮರ ಟೊಮೆಟೊ,पेड़ टमाटर,झाड टोमॅटो,చెట్టు టమాటో,மரத் தக்காளி,ઝાડ ટામેટું,درخت ٹماٹر,গাছ টমেটো,ଗଛ ଟମାଟୋ,മരത്തക്കാളി,ਰੁੱਖ ਟਮਾਟਰ,https://cdn.kissansampurna.com/crops/tree_tomato.png
+usr_crp_460,Tube Flower,Flower,ಟ್ಯೂಬ್ ಹೂವು,नलिका फूल,नळी फूल,గొట్టం పువ్వు,குழாய் மலர்,ટ્યુબ ફૂલ,ٹیوب پھول,টিউব ফুল,ଟ୍ୟୁବ୍ ଫୁଲ,ട്യൂബ് പൂവ്,ਟਿਊਬ ਫੁੱਲ,https://cdn.kissansampurna.com/crops/tube_flower.png
+usr_crp_461,Tube Rose,Flower,ಸುಗಂಧರಾಜ,रजनीगंधा,रजनीगंधा,సుగంధరాజం,சுகந்தராஜா,રજનીગંધા,رجنی گندھا,রজনীগন্ধা,ରଜନୀଗନ୍ଧା,സുഗന്ധരാജ,ਰਜਨੀਗੰਧਾ,https://cdn.kissansampurna.com/crops/tube_rose.png
+usr_crp_462,Tulip,Flower,ಟ್ಯೂಲಿಪ್,ट्यूलिप,ट्युलिप,ట్యూలిప్,டுலிப்,ટ્યુલિપ,ٹیولپ,টিউলিপ,ଟୁଲିପ୍,ട്യൂലിപ്,ਟਿਊਲਿਪ,https://cdn.kissansampurna.com/crops/tulip.png
+usr_crp_463,Turmeric,Spice,ಅರಿಶಿನ,हल्दी,हळद,పసుపు,மஞ்சள்,હળદર,ہلدی,হলুদ,ହଳଦୀ,മഞ്ഞൾ,ਹਲਦੀ,https://cdn.kissansampurna.com/crops/turmeric.png
+usr_crp_464,Turnip,Vegetable,ಟರ್ನಿಪ್,शलजम,सलगम,టర్నిప్,டர்னிப்,શલગમ,شلجم,শালগম,ଶାଲଗମ,ടർണിപ്,ਸ਼ਲਗਮ,https://cdn.kissansampurna.com/crops/turnip.png
+usr_crp_465,Ugli Fruit,Fruit,ಉಗ್ಲಿ ಹಣ್ಣು,उगली फल,उगली फळ,ఉగ్లీ పండు,உக்லி பழம்,ઉગ્લી ફળ,اگلی پھل,উগলি ফল,ଉଗଲି ଫଳ,ഉഗ്ലി പഴം,ਉਗਲੀ ਫਲ,https://cdn.kissansampurna.com/crops/ugli_fruit.png
+usr_crp_466,Ugni Berry,Fruit,ಉಗ್ನಿ ಬೆರ್ರಿ,उग्नी बेरी,उग्नी बेरी,ఉగ్ని బెర్రీ,உக்னி பெர்ரி,ઉગ્ની બેરી,یوگنی بیری,উগনি বেরি,ଉଗ୍ନି ବେରି,ഉഗ്നി ബെറി,ਉਗਨੀ ਬੇਰੀ,https://cdn.kissansampurna.com/crops/ugni_berry.png
+usr_crp_467,Umbu,Fruit,ಉಂಬು,उम्बू,उंबू,ఉంబు,உம்பு,ઉમ્બુ,امبو,উম্বু,ଉମ୍ବୁ,ഉംബു,ਉੰਬੂ,https://cdn.kissansampurna.com/crops/umbu.png
+usr_crp_468,Vadang,Fruit,ವಡಂಗ,वायविडंग,वावडिंग,వాయువిడంగం,வாய்விடங்கம்,વાયવિડંગ,وائی ویڈنگ,বিড়ং,ବାୟବିଡଙ୍ଗ,വിഴലരി,ਵਾਯਵਿਡੰਗ,https://cdn.kissansampurna.com/crops/vadang.png
+usr_crp_469,Vanilla,Spice,ವೆನಿಲಾ,वनीला,व्हॅनिला,వెనిల్లా,வெண்ணிலா,વેનીલા,ونیلا,ভ্যানিলা,ଭାନିଲା,വാനില,ਵਨੀਲਾ,https://cdn.kissansampurna.com/crops/vanilla.png
+usr_crp_470,Velvet Apple,Fruit,ವೆಲ್ವೆಟ್ ಸೇಬು,वेलवेट सेब,वेलवेट सफरचंद,వెల్వెట్ ఆపిల్,வெல்வெட் ஆப்பிள்,વેલ્વેટ સફરજન,ویلویٹ سیب,ভেলভেট আপেল,ଭେଲଭେଟ୍ ଆପଲ୍,വെൽവെറ്റ് ആപ്പിൾ,ਵੈਲਵੇਟ ਸੇਬ,https://cdn.kissansampurna.com/crops/velvet_apple.png
+usr_crp_471,Velvet bean,Pulse,ನಸುಗುನ್ನಿ,कौंच के बीज,खाजकुईरी,దూలగొండి,பூனைக்காலி,કૌંચ,کونچ,আলকুশি,ବାଇଦଙ୍କା,നായ്ക്കുരണ,ਕੌਂਚ,https://cdn.kissansampurna.com/crops/velvet_bean.png
+usr_crp_472,Vetiver,Medicinal & Aromatic,ಲಾವಂಚ,खस,वाळा,వట్టివేరు,வெட்டிவேர்,ખસ,کھس,খসখস,ଖସଖସ,രാമച്ചം,ਖਸ,https://cdn.kissansampurna.com/crops/vetiver.png
+usr_crp_473,Voavanga,Fruit,ವೋವಾಂಗ,वोवांगा,वोवांगा,వోవాంగ,வோவாங்கா,વોવાંગા,ووآنگا,ভোভাঙ্গা,ଭୋଭାଙ୍ଗା,വോവാംഗ,ਵੋਵਾਂਗਾ,https://cdn.kissansampurna.com/crops/voavanga.png
+usr_crp_474,Walnut,Fruit,ಅಕ್ರೋಟ್,अखरोट,अक्रोड,అక్రోట్,அக்ரூட்,અખરોટ,اخروٹ,আখরোট,ଅଖରୋଟ,അക്രോട്ട്,ਅਖਰੋਟ,https://cdn.kissansampurna.com/crops/walnut.png
+usr_crp_475,Water chestnut,Aquatic,ಸಿಂಘಾಡ,सिंघाड़ा,शिंगाडा,సింఘాడ,சிங்காரா,શીંગોડા,سنگھاڑا,পানিফল,ସିଂଘାଡ଼ା,കരിമ്പൊളം,ਸਿੰਘਾੜਾ,https://cdn.kissansampurna.com/crops/water_chestnut.png
+usr_crp_476,Water spinach,Vegetable,ನೀರು ಬಸಳೆ,कलमी साग,नाळीची भाजी,తూటికూర,வெள்ளைக் கீரை,કલમી ભાજી,کلمی ساگ,কলমি শাক,କଲମ ଶାଗ,വയൽച്ചീര,ਕਲਮੀ ਸਾਗ,https://cdn.kissansampurna.com/crops/water_spinach.png
+usr_crp_477,Watercress,Vegetable,ಜಲಕುಸುಮ,जलकुम्भी,जलकुंभी,నీటి తామర,நீர்க் கீரை,જળકુંભી,جل کمبھی,জলকুম্ভী,ଜଳକୁମ୍ଭୀ,നീർക്കീര,ਜਲਕੁੰਭੀ,https://cdn.kissansampurna.com/crops/watercress.png
+usr_crp_478,Watermelon,Fruit,ಕಲ್ಲಂಗಡಿ,तरबूज,कलिंगड,పుచ్చకాయ,தர்பூசணி,તરબૂચ,تربوز,তরমুজ,ତରଭୁଜ,തണ്ണിമത്തൻ,ਤਰਬੂਜ,https://cdn.kissansampurna.com/crops/watermelon.png
+usr_crp_479,Wheat,Cereal,ಗೋಧಿ,गेहूं,गहू,గోధుమ,கோதுமை,ઘઉં,گندم,গম,ଗହମ,ഗോതമ്പ്,ਕਣਕ,https://cdn.kissansampurna.com/crops/wheat.png
+usr_crp_480,White Muesli,Medicinal & Aromatic,ಬಿಳಿ ಮೂಸ್ಲಿ,सफेद मूसली,सफेद मुसळी,తెల్ల ముస్లీ,வெள்ளை முஸ்லி,સફેદ મુસળી,سفید موصلی,সাদা মুসলি,ଧଳା ମୁସଲୀ,വെളുത്ത മുസ്ലി,ਸਫੇਦ ਮੂਸਲੀ,https://cdn.kissansampurna.com/crops/white_muesli.png
+usr_crp_481,Winged Bean,Vegetable,ಚತುರ್ಭುಜ ಅವರೆ,चार फली वाली सेम,चौकोनी शेंगा,నాలుగు రెక్కల చిక్కుడు,சிறகு அவரை,ચાર ખૂણાવાળા વાલ,پروں والی پھلی,উইংড বিন,ଚାରି କୋଣିଆ ଶିମ୍ବ,നാലു മൂല പയർ,ਖੰਭ ਵਾਲੀ ਫਲੀ,https://cdn.kissansampurna.com/crops/winged_bean.png
+usr_crp_482,Wood apple,Fruit,ಬೇಲದ ಹಣ್ಣು,कैथा,कवठ,వెలగ పండు,விளாம் பழம்,કોઠું,کیتھا,কদবেল,କଇଥ,വിളാമ്പഴം,ਕੈਥਾ,https://cdn.kissansampurna.com/crops/wood_apple.png
+usr_crp_483,Xanthosoma,Vegetable,ಕ್ಸಾಂಥೋಸೋಮಾ,जंथोसोमा,झँथोसोमा,జాంథోసోమా,சாந்தோசோமா,ઝેન્થોસોમા,زینتھوسوما,জ্যান্থোসোমা,ଜାନ୍ଥୋସୋମା,സാന്തോസോമ,ਜ਼ੈਂਥੋਸੋਮਾ,https://cdn.kissansampurna.com/crops/xanthosoma.png
+usr_crp_484,Xigua,Fruit,ತರಬೂಜ,तरबूज,कलिंगड,పుచ్చకాయ,தர்பூசணி,તરબૂચ,تربوز,তরমুজ,ତରଭୂଜ,തണ്ണിമത്തൻ,ਤਰਬੂਜ਼,https://cdn.kissansampurna.com/crops/xigua.png
+usr_crp_485,Ximenia,Fruit,ಕ್ಸಿಮೆನಿಯಾ,जिमेनिया,झिमेनिया,జిమేనియా,சிமேனியா,ઝિમેનિયા,زیمینیا,জিমেনিয়া,ଜିମେନିଆ,സിമേനിയ,ਜ਼ਿਮੇਨੀਆ,https://cdn.kissansampurna.com/crops/ximenia.png
+usr_crp_486,Xylocarpus Granatum,Timber,ಸುಂದರಿ,पुज्जल,झायलोकार्पस,పొలాసు,உப்புக்கண்டல்,ઝાયલોકાર્પસ,پُجل,সুন্দরী,ସୁନ୍ଦରୀ,പൂവരശ്,ਜ਼ਾਈਲੋਕਾਰਪਸ,https://cdn.kissansampurna.com/crops/xylocarpus_granatum.png
+usr_crp_487,Xylopia,Spice,ಕಾಡು ಮೆಣಸು,जंगली मिर्च,जंगली मिरची,అడవి మిరియాలు,காட்டு மிளகு,જંગલી મરી,جنگلی مرچ,বনমরিচ,ଜଙ୍ଗଲି ଗୋଲମରିଚ,കാട്ടുകുരുമുളക്,ਜੰਗਲੀ ਮਿਰਚ,https://cdn.kissansampurna.com/crops/xylopia.png
+usr_crp_488,Yam,Vegetable,ಸುವರ್ಣಗೆಡ್ಡೆ,जिमीकंद,सुरण,కంద,சேனைக்கிழங்கு,સૂરણ,جمیکند,ওল,ଓଲୁଅ,ചേന,ਜਿਮੀਕੰਦ,https://cdn.kissansampurna.com/crops/yam.png
+usr_crp_489,Yam Bean,Vegetable,ಮಿಶ್ರಿಕಂದ,मिश्रीकंद,मिसरकंद,మిశ్రీకంద,வெங்காயக்கிழங்கு,સાકરિયું,مشری کند,শাকালু,ମିଶ୍ରିକନ୍ଦ,മധുരക്കിഴങ്ങ്,ਮਿਸ਼ਰੀਕੰਦ,https://cdn.kissansampurna.com/crops/yam_bean.png
+usr_crp_490,Yardlong bean,Vegetable,ಅಲಸಂದೆ,लोबिया,चवळी,అలసందలు,தட்டைப்பயிறு,ચોળી,لوبیا,বরবটি,ଲଙ୍ଗ ଶିମ୍ବ,പയർ,ਲੋਬੀਆ,https://cdn.kissansampurna.com/crops/yardlong_bean.png
+usr_crp_491,Zucchini,Vegetable,ಜುಕಿನಿ,तोरी,झुकिनी,జుకీని,சுரைக்காய்,ઝુકીની,زکینی,জুকিনি,ଜୁକିନି,സുക്കിനി,ਜ਼ੁਕੀਨੀ,https://cdn.kissansampurna.com/crops/zucchini.png

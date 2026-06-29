@@ -10,6 +10,8 @@ basedir = Path(__file__).parents[1]
 load_dotenv(basedir / ".env")
 
 _DEFAULT_DASHBOARD = str(Path(__file__).parent / "assets" / "crop_dashboard.csv")
+_DEFAULT_SEASON_ADVISOR_XLSX = str(Path(__file__).parent / "assets" / "season_advisor" / "Crop_Recommendation_AllPincodes_2026 (1).xlsx")
+_DEFAULT_CROP_PREFERENCES_CSV = str(Path(__file__).parent / "assets" / "season_advisor" / "my_crops_user_preferences_202606291509.csv")
 
 
 class Settings(BaseSettings):
@@ -69,6 +71,16 @@ class Settings(BaseSettings):
         "KISSAN_SAMPURNA_ORC_URL", "https://dev-orchestrator.kissansampurna.com"
     )
     users_read_api_key: str = os.getenv("USERS_READ_API_KEY", "")
+
+    # Google Maps Geocoding API
+    google_maps_api_key: str = os.getenv("GOOGLE_MAPS_API_KEY", "")
+    google_maps_base_url: str = os.getenv(
+        "GOOGLE_MAPS_BASE_URL", "https://maps.googleapis.com/maps/api/geocode/json"
+    )
+
+    # Season Advisor data files
+    season_advisor_xlsx_path: str = os.getenv("SEASON_ADVISOR_XLSX_PATH", _DEFAULT_SEASON_ADVISOR_XLSX)
+    crop_preferences_csv_path: str = os.getenv("CROP_PREFERENCES_CSV_PATH", _DEFAULT_CROP_PREFERENCES_CSV)
 
     class subservices:  # noqa
         pass
