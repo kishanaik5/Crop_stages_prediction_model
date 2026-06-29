@@ -41,6 +41,7 @@ router = APIRouter(prefix="/season-advisor", tags=["Season Advisor"])
 async def get_season_advisor(
     lat:  float           = Query(..., description="Latitude of the field / location"),
     long: float           = Query(..., description="Longitude of the field / location"),
+    lang: str             = Query(default="en", description="Language code for the response (e.g. en, hi, kn). Defaults to English."),
     date: Optional[str]   = Query(None, description="Optional ISO date (YYYY-MM-DD). Reserved for future seasonal filters."),
 ):
     """
@@ -79,6 +80,7 @@ async def get_season_advisor(
     response = await build_season_advisor_response(
         pincode=pincode,
         location=location or "Unknown Location",
+        lang=lang,
         pincode_manager=_pincode_manager,
         image_manager=_image_manager,
     )

@@ -122,11 +122,16 @@ async def build_season_advisor_response(
     pincode: str,
     location: str,
     *,
+    lang: str = "en",
     pincode_manager: SeasonAdvisorPincodeManager,
     image_manager: CropImageManager,
 ) -> Optional[SeasonAdvisorResponse]:
     """
     Core builder.  Returns None if the pincode is not present in the DB.
+
+    ``lang`` selects the response language (ISO code, default "en").  Only
+    English data exists today, so non-English requests currently return the
+    English content unchanged; translation will be wired in later.
     """
     pin = _clean(pincode)
     if not pin:
